@@ -46,6 +46,7 @@ class AppFlowTest {
 
     @Before
     fun start() {
+        unlockDevice()
         Vault(InstrumentationRegistry.getInstrumentation().targetContext).wipe()
         scenario = ActivityScenario.launch(MainActivity::class.java)
     }
@@ -173,6 +174,24 @@ class AppFlowTest {
         click("Weiter")
         click("Sichern und verbinden", button = true)
         enterDevicePin("Zugangsdaten sichern")
+    }
+
+    /** Weckt das Gerät und entsperrt den Sperrbildschirm (frischer CI-Emulator steht nach dem PIN-Setzen gesperrt da). */
+    private fun unlockDevice() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val keyguard = context.getSystemService(android.app.KeyguardManager::class.java)
+        device.wakeUp()
+        repeat(3) {
+            if (!keyguard.isKeyguardLocked) return
+            device.executeShellCommand("wm dismiss-keyguard")
+            Thread.sleep(1_000)
+            if (keyguard.isDeviceLocked) {
+                device.executeShellCommand("input text $DEVICE_PIN")
+                device.executeShellCommand("input keyevent 66")
+            }
+            Thread.sleep(1_500)
+        }
+        check(!keyguard.isKeyguardLocked) { "Sperrbildschirm ließ sich nicht entsperren" }
     }
 
     /** Bedient die System-Abfrage (Geräte-PIN), die außerhalb der App-Oberfläche liegt. */
