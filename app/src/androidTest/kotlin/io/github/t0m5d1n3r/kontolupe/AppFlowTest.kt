@@ -1,15 +1,21 @@
 package io.github.t0m5d1n3r.kontolupe
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -51,32 +57,34 @@ class AppFlowTest {
 
     @Test
     fun demoShowsOverviewAndAllTabs() {
-        compose.onNodeWithText("Erst einmal mit Beispieldaten ansehen").performClick()
+        click("Erst einmal mit Beispieldaten ansehen")
         waitFor("28.500,50", substring = true)
         tab("Umsätze")
-        compose.onNodeWithText("Hausverwaltung Schmidt", useUnmergedTree = true, substring = true).assertExists()
+        // Die Liste baut nur Sichtbares auf: hinscrollen statt nur suchen
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
         tab("Depot")
         compose.onNodeWithText("iShares Core MSCI World UCITS ETF").assertExists()
         tab("Mehr")
-        compose.onNodeWithText("Demo beenden").performClick()
+        click("Demo beenden")
         compose.onNodeWithText("Willkommen bei Kontolupe").assertExists()
     }
 
     @Test
     fun wizardOnlyContinuesWithPlausibleInput() {
-        compose.onNodeWithText("Einrichten").performClick()
-        compose.onNodeWithText("Ja, ist eingerichtet").performClick()
-        compose.onNodeWithText("Weiter").performClick()
+        click("Einrichten")
+        click("Ja, ist eingerichtet")
+        click("Weiter")
         compose.onNodeWithText("Weiter").assertIsNotEnabled()
-        compose.onNodeWithText("Client-ID").performTextInput("User 12 3") // Leerzeichen werden entfernt
-        compose.onNodeWithText("Client-Secret").performTextInput("geheim123")
+        input("Client-ID", "User 12 3") // Leerzeichen werden entfernt
+        input("Client-Secret", "geheim123")
         compose.onNodeWithText("User123", useUnmergedTree = true).assertExists()
-        compose.onNodeWithText("Weiter").assertIsEnabled().performClick()
-        compose.onNodeWithText("Zugangsnummer").performTextInput("12 ab")
+        compose.onNodeWithText("Weiter").assertIsEnabled()
+        click("Weiter")
+        input("Zugangsnummer", "12 ab")
         compose.onNodeWithText("Weiter").assertIsNotEnabled() // nur Ziffern übrig, zu kurz
-        compose.onNodeWithText("Zugangsnummer").performTextInput("34 5678") // wie aus der Zwischenablage
+        input("Zugangsnummer", "34 5678") // wie aus der Zwischenablage
         compose.onNodeWithText("12345678", useUnmergedTree = true).assertExists()
-        compose.onNodeWithText("PIN").performTextInput("5555")
+        input("PIN", "5555")
         compose.onNodeWithText("Weiter").assertIsEnabled()
     }
 
@@ -87,7 +95,7 @@ class AppFlowTest {
         compose.onNodeWithText("Girokonto").assertExists()
 
         tab("Mehr")
-        compose.onNodeWithText("App sperren").performScrollTo().performClick()
+        click("App sperren")
         // Der Sperrbildschirm fragt von selbst nach dem Entsperren
         enterDevicePin("Kontolupe entsperren")
         waitFor("Nicht verbunden")
@@ -98,10 +106,10 @@ class AppFlowTest {
     fun wrongPinTwiceBlocksFurtherAttempts() {
         setUp(pin = "0000")
         waitFor("Zugangsnummer oder PIN stimmen nicht", substring = true)
-        compose.onNodeWithText("OK").performClick()
-        compose.onNode(hasText("Verbinden und aktualisieren") and hasClickAction()).performClick()
+        click("OK")
+        click("Verbinden und aktualisieren", button = true)
         waitFor("Zugangsnummer oder PIN stimmen nicht", substring = true)
-        compose.onNodeWithText("OK").performClick()
+        click("OK")
         waitFor("versucht die App keine weitere Anmeldung", substring = true)
         compose.onNode(hasText("Verbinden und aktualisieren") and hasClickAction()).assertIsNotEnabled()
     }
@@ -112,12 +120,40 @@ class AppFlowTest {
         waitFor("TAN eingeben", 15_000)
         compose.onNodeWithContentDescription("photoTAN-Grafik").assertExists()
         compose.onNodeWithText("Noch 2 Versuche", substring = true).assertExists()
-        compose.onNodeWithText("TAN").performTextInput("123456")
-        compose.onNodeWithText("TAN senden").performClick()
+        input("TAN", "123456")
+        click("TAN senden")
         waitFor("Mit comdirect verbunden", 30_000)
     }
 
     // ------------------------------------------------------------------ Hilfen
+
+    /** Klickt erst nach dem Hinscrollen – auf kleinen Bildschirmen liegt vieles außerhalb des Sichtbaren. */
+    private fun click(text: String, button: Boolean = false) {
+        val node = if (button) compose.onNode(hasText(text) and hasClickAction()) else compose.onNodeWithText(text)
+        scrollIfPossible(node)
+        // Knöpfe werden erst nach Prüfung der Eingaben aktiv
+        compose.waitUntil(5_000) {
+            runCatching { node.fetchSemanticsNode().config.getOrNull(SemanticsProperties.Disabled) == null }.getOrDefault(false)
+        }
+        // Über die Klick-Aktion statt Fingertipp: unabhängig davon, ob die Tastatur das Layout gerade verschiebt
+        node.performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+    }
+
+    /** Scrollt hin, falls das Element in einem scrollbaren Bereich liegt. */
+    private fun scrollIfPossible(node: androidx.compose.ui.test.SemanticsNodeInteraction) {
+        try {
+            node.performScrollTo()
+        } catch (_: AssertionError) {
+            // kein scrollbarer Vorfahr: Element ist ohnehin sichtbar
+        }
+    }
+
+    private fun input(label: String, value: String) {
+        val node = compose.onNodeWithText(label)
+        scrollIfPossible(node)
+        node.performTextInput(value)
+    }
 
     private fun tab(label: String) {
         // Der Reiter ist der letzte Treffer (die Übersicht enthält dieselben Wörter)
@@ -126,16 +162,16 @@ class AppFlowTest {
     }
 
     private fun setUp(pin: String) {
-        compose.onNodeWithText("Einrichten").performClick()
-        compose.onNodeWithText("Ja, ist eingerichtet").performClick()
-        compose.onNodeWithText("Weiter").performClick()
-        compose.onNodeWithText("Client-ID").performTextInput("User_mock123")
-        compose.onNodeWithText("Client-Secret").performTextInput("geheim123")
-        compose.onNodeWithText("Weiter").performClick()
-        compose.onNodeWithText("Zugangsnummer").performTextInput("12345678")
-        compose.onNodeWithText("PIN").performTextInput(pin)
-        compose.onNodeWithText("Weiter").performClick()
-        compose.onNode(hasText("Sichern und verbinden") and hasClickAction()).performClick()
+        click("Einrichten")
+        click("Ja, ist eingerichtet")
+        click("Weiter")
+        input("Client-ID", "User_mock123")
+        input("Client-Secret", "geheim123")
+        click("Weiter")
+        input("Zugangsnummer", "12345678")
+        input("PIN", pin)
+        click("Weiter")
+        click("Sichern und verbinden", button = true)
         enterDevicePin("Zugangsdaten sichern")
     }
 

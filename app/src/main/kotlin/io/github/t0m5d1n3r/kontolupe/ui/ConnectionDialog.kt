@@ -10,7 +10,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
@@ -28,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
@@ -40,21 +44,33 @@ import kotlinx.coroutines.delay
 @Composable
 fun ConnectionDialog(connection: Connection, onCancel: () -> Unit, onSubmitTan: (String) -> Unit) {
     val step = (connection as? Connection.Connecting)?.step ?: return
+    // Neue TAN-Abfrage (z. B. nach falscher TAN) beginnt mit leerem Feld
+    var tan by remember(step) { mutableStateOf("") }
+    val canSend = step is LoginStep.AwaitingTan && tan.length >= 4
 
     AlertDialog(
         onDismissRequest = {},
         properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
         title = { Text(if (step is LoginStep.AwaitingTan) "TAN eingeben" else "Anmeldung bei comdirect") },
         text = {
-            when (step) {
-                is LoginStep.AwaitingPush -> PushWait(step.deadlineMillis)
-                is LoginStep.AwaitingTan -> TanEntry(step.challenge, step.attemptsLeft, onSubmitTan)
-                LoginStep.CheckingCredentials -> Progress("Zugangsdaten werden geprüft …")
-                LoginStep.RequestingTan -> Progress("Freigabe wird angefordert …")
-                LoginStep.Finishing -> Progress("Freigabe erhalten, Verbindung wird hergestellt …")
+            // Scrollbar, damit Grafik, Feld und Hinweise auch auf kleinen Bildschirmen erreichbar sind
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                when (step) {
+                    is LoginStep.AwaitingPush -> PushWait(step.deadlineMillis)
+                    is LoginStep.AwaitingTan -> TanEntry(step.challenge, step.attemptsLeft, tan, { tan = it }) {
+                        if (canSend) onSubmitTan(tan)
+                    }
+                    LoginStep.CheckingCredentials -> Progress("Zugangsdaten werden geprüft …")
+                    LoginStep.RequestingTan -> Progress("Freigabe wird angefordert …")
+                    LoginStep.Finishing -> Progress("Freigabe erhalten, Verbindung wird hergestellt …")
+                }
             }
         },
-        confirmButton = {},
+        confirmButton = {
+            if (step is LoginStep.AwaitingTan) {
+                TextButton(onClick = { onSubmitTan(tan) }, enabled = canSend) { Text("TAN senden") }
+            }
+        },
         dismissButton = {
             if (step !is LoginStep.Finishing) TextButton(onClick = onCancel) { Text("Abbrechen") }
         },
@@ -96,8 +112,13 @@ private fun PushWait(deadlineMillis: Long) {
 }
 
 @Composable
-private fun TanEntry(challenge: TanChallenge, attemptsLeft: Int, onSubmit: (String) -> Unit) {
-    var tan by remember { mutableStateOf("") }
+private fun TanEntry(
+    challenge: TanChallenge,
+    attemptsLeft: Int,
+    tan: String,
+    onTanChange: (String) -> Unit,
+    onDone: () -> Unit,
+) {
     val image = remember(challenge.challenge) {
         if (challenge.type != TanChallenge.TYPE_PHOTO) null
         else runCatching {
@@ -124,10 +145,15 @@ private fun TanEntry(challenge: TanChallenge, attemptsLeft: Int, onSubmit: (Stri
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(
             value = tan,
-            onValueChange = { v -> tan = v.filter { it.isLetterOrDigit() }.take(12) },
+            onValueChange = { v -> onTanChange(v.filter { it.isLetterOrDigit() }.take(12)) },
             label = { Text("TAN") },
             singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, autoCorrectEnabled = false),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Number,
+                autoCorrectEnabled = false,
+                imeAction = ImeAction.Done,
+            ),
+            keyboardActions = KeyboardActions(onDone = { onDone() }),
             modifier = Modifier.fillMaxWidth(),
         )
         Text(
@@ -135,7 +161,5 @@ private fun TanEntry(challenge: TanChallenge, attemptsLeft: Int, onSubmit: (Stri
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
         )
-        Spacer(Modifier.height(8.dp))
-        TextButton(onClick = { onSubmit(tan) }, enabled = tan.length >= 4, modifier = Modifier.align(Alignment.End)) { Text("TAN senden") }
     }
 }
