@@ -111,9 +111,15 @@ private fun TanEntry(challenge: TanChallenge, attemptsLeft: Int, onSubmit: (Stri
             TanChallenge.TYPE_SMS -> Text("Bitte geben Sie die TAN aus der SMS ein${challenge.challenge?.let { " (gesendet an $it)" } ?: ""}.")
             else -> Text("Bitte geben Sie die TAN ein (Verfahren: ${challenge.type}).")
         }
-        image?.let {
+        if (image != null) {
             Spacer(Modifier.height(12.dp))
-            Image(it, contentDescription = "photoTAN-Grafik", modifier = Modifier.size(220.dp).align(Alignment.CenterHorizontally))
+            Image(image, contentDescription = "photoTAN-Grafik", modifier = Modifier.size(220.dp).align(Alignment.CenterHorizontally))
+        } else if (challenge.type == TanChallenge.TYPE_PHOTO) {
+            Spacer(Modifier.height(12.dp))
+            Text(
+                "Die Grafik der Bank ließ sich nicht anzeigen. Bitte brechen Sie ab und versuchen Sie es später erneut. Geben Sie keine geratene TAN ein.",
+                color = MaterialTheme.colorScheme.error,
+            )
         }
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(

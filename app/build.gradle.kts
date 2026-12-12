@@ -18,7 +18,11 @@ android {
         targetSdk = 37
         versionCode = 2
         versionName = "0.2.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    // Oberflächentests laufen gegen die Testvariante mit nachgebauter comdirect.
+    testBuildType = "mock"
 
     signingConfigs {
         // Öffentlich bekannter Test-Schlüssel (Passwort "android"), damit jede CI-Testversion
@@ -35,6 +39,14 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+        }
+        // Testvariante: nachgebaute comdirect im Gerät, kein Internet nötig, Bildschirmfotos erlaubt.
+        // Nur für Tests im Emulator und in der CI; wird nie veröffentlicht.
+        create("mock") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".mock"
+            versionNameSuffix = "-mock"
+            matchingFallbacks += "debug"
         }
         release {
             isMinifyEnabled = true
@@ -74,4 +86,11 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.lifecycle.process)
     debugImplementation(libs.compose.ui.tooling)
+
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.uiautomator)
 }

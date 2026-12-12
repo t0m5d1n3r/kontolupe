@@ -13,7 +13,10 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Keine Kontodaten in der Liste der letzten Apps und keine Bildschirmfotos.
-        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        // Nur die Testvariante "mock" erlaubt Bildschirmfotos.
+        if (BuildEnvironment.SECURE_WINDOW) {
+            window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        }
         enableEdgeToEdge()
 
         setContent {

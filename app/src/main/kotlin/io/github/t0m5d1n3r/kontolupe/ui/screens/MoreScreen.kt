@@ -114,7 +114,7 @@ fun MoreScreen(
 
 @Composable
 private fun InfoCard(text: String, actions: @Composable () -> Unit = {}) {
-    Card(Modifier.fillMaxWidth()) {
+    AppCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Text(text, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(4.dp))

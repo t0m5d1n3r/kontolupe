@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.t0m5d1n3r.kontolupe.AppViewModel
+import io.github.t0m5d1n3r.kontolupe.BuildEnvironment
 import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.Screen
 import io.github.t0m5d1n3r.kontolupe.UiState
@@ -90,7 +91,11 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
             TopAppBar(
                 title = { Text(if (tab == Tab.OVERVIEW) "Kontolupe" else tab.label) },
                 actions = {
-                    if (state.demo) AssistChip(onClick = { tab = Tab.MORE }, label = { Text("Demo") }, modifier = Modifier.padding(end = 12.dp))
+                    if (state.demo) {
+                        AssistChip(onClick = { tab = Tab.MORE }, label = { Text("Demo") }, modifier = Modifier.padding(end = 12.dp))
+                    } else if (BuildEnvironment.TEST_BANK) {
+                        AssistChip(onClick = {}, label = { Text("Testbank") }, modifier = Modifier.padding(end = 12.dp))
+                    }
                 },
             )
         },

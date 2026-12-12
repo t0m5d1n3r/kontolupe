@@ -31,7 +31,9 @@ sealed class BankException(val userMessage: String, cause: Throwable? = null) : 
     class GuardBlocked(reason: String) : BankException(reason)
 
     class PushTimeout : BankException("Keine Bestätigung in der photoTAN-App erhalten. Sie können es erneut versuchen.")
-    class PushRejected(status: String) : BankException("Die Freigabe wurde nicht erteilt (Status $status).")
+    class PushRejected(status: String) : BankException(
+        "Die Anmeldung wurde in der photoTAN-App abgelehnt oder ist abgelaufen. Sie können es erneut versuchen. (Meldung der Bank: $status)",
+    )
     class WrongTan : BankException("Die TAN war nicht richtig.")
     class Cancelled : BankException("Abgebrochen.")
     class NotLoggedIn : BankException("Nicht mit comdirect verbunden.")

@@ -16,7 +16,6 @@ import io.github.t0m5d1n3r.kontolupe.core.bank.TanGuard
 import io.github.t0m5d1n3r.kontolupe.core.demo.DemoData
 import io.github.t0m5d1n3r.kontolupe.core.model.Snapshot
 import io.github.t0m5d1n3r.kontolupe.core.storage.SnapshotCodec
-import io.github.t0m5d1n3r.kontolupe.data.OkHttpTransport
 import io.github.t0m5d1n3r.kontolupe.data.PrefsGuardStore
 import io.github.t0m5d1n3r.kontolupe.data.Vault
 import kotlinx.coroutines.CancellationException
@@ -61,7 +60,7 @@ data class UiState(
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val vault = Vault(app)
     private val guard = TanGuard(PrefsGuardStore(app))
-    private val client = ComdirectClient(OkHttpTransport(), guard, clock = System::currentTimeMillis)
+    private val client = ComdirectClient(BuildEnvironment.transport(), guard, clock = System::currentTimeMillis)
     private val fetcher = SnapshotFetcher(client, System::currentTimeMillis)
 
     private val _state = MutableStateFlow(UiState(screen = if (vault.hasCredentials()) Screen.LOCKED else Screen.WELCOME))

@@ -236,11 +236,11 @@ fun SetupWizard(
             1 -> {
                 Heading("Zugang für Apps freischalten")
                 Para("Damit Kontolupe mit Ihrer Bank sprechen darf, braucht es einmalig einen „Entwicklerzugang“. Der ist kostenlos und gehört nur Ihnen.")
-                Numbered(1, "Melden Sie sich im Browser (am besten am Computer) im comdirect Online-Banking an.")
+                Numbered(1, "Melden Sie sich im Browser im comdirect Online-Banking an (am Handy oder am Computer).")
                 Numbered(2, "Öffnen Sie den Bereich „Verwaltung“ und dort „Entwicklerzugang“.")
                 Numbered(3, "Schalten Sie den Zugang frei, falls noch nicht geschehen. Bestätigen Sie dabei wie gewohnt mit der photoTAN-App.")
                 Numbered(4, "Dort stehen dann Ihre „Client-ID“ und Ihr „Client-Secret“. Die brauchen Sie im nächsten Schritt.")
-                Hint("Tipp: Sie können Client-ID und Client-Secret am Computer kopieren und sich z. B. selbst schicken – oder einfach abtippen. Behandeln Sie beides wie ein Passwort.")
+                Hint("Tipp: Am einfachsten öffnen Sie das Online-Banking im Browser dieses Handys, kopieren die beiden Werte und fügen sie im nächsten Schritt ein. Behandeln Sie beides wie ein Passwort und verschicken Sie es nicht per E-Mail oder Messenger.")
                 NavRow(back = "Zurück" to { step = 0 }, next = "Weiter" to { step = 2 })
             }
             2 -> {
@@ -311,7 +311,9 @@ private val NoWhitespace = InputTransformation {
 }
 
 private val DigitsOnly = InputTransformation {
-    if (!asCharSequence().all(Char::isDigit)) revertAllChanges()
+    // Eingefügtes wie „1234 5678“ nicht verwerfen, sondern auf die Ziffern reduzieren
+    val text = asCharSequence()
+    if (!text.all(Char::isDigit)) replace(0, length, text.filter(Char::isDigit))
 }
 
 // Keine Vorschläge und kein Lernen der Tastatur für Zugangsdaten

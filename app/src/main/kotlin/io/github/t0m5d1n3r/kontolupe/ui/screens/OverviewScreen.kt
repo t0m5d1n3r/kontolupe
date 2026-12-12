@@ -58,7 +58,7 @@ fun OverviewScreen(
         }
 
         SectionTitle(Format.monthYear(today))
-        Card(Modifier.fillMaxWidth()) {
+        AppCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
                 LabeledAmount("Einnahmen", summary.monthIncome, colored = true)
                 LabeledAmount("Ausgaben", summary.monthExpenses, colored = true)
@@ -68,7 +68,7 @@ fun OverviewScreen(
         }
 
         SectionTitle("Konten")
-        Card(Modifier.fillMaxWidth()) {
+        AppCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                 snapshot.accounts.forEachIndexed { i, acc ->
                     if (i > 0) HorizontalDivider()
@@ -85,7 +85,7 @@ fun OverviewScreen(
 
         if (snapshot.positions.isNotEmpty()) {
             SectionTitle("Depot")
-            Card(Modifier.fillMaxWidth()) {
+            AppCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
                     LabeledAmount("Depotwert", summary.depot)
                     LabeledAmount("Heute", summary.depotChangeToday, colored = true, signed = true)
@@ -98,7 +98,7 @@ fun OverviewScreen(
             SectionTitle("Letzte Umsätze")
             TextButton(onClick = onShowAllTransactions) { Text("Alle anzeigen") }
         }
-        Card(Modifier.fillMaxWidth()) {
+        AppCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                 snapshot.transactions.take(5).forEachIndexed { i, tx ->
                     if (i > 0) HorizontalDivider()

@@ -38,6 +38,19 @@ fun MoneyText(
     Text(Format.money(amount, signed), modifier = modifier, style = style, color = color, maxLines = 1)
 }
 
+/**
+ * Karte mit voller Textfarbe. Neuere Material-3-Versionen setzen Kartentext gedämpft (onSurfaceVariant);
+ * Kontostände sollen aber kräftig lesbar sein.
+ */
+@Composable
+fun AppCard(modifier: Modifier = Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    androidx.compose.material3.Card(
+        modifier,
+        colors = androidx.compose.material3.CardDefaults.cardColors(contentColor = MaterialTheme.colorScheme.onSurface),
+        content = content,
+    )
+}
+
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(

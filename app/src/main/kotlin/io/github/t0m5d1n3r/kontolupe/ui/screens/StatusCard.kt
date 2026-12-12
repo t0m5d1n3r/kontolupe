@@ -37,7 +37,7 @@ fun StatusCard(state: UiState, onConnect: () -> Unit, onRefresh: () -> Unit) {
         }
     }
 
-    Card(Modifier.fillMaxWidth()) {
+    AppCard(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
         Column(Modifier.padding(16.dp)) {
             when (state.connection) {
                 Connection.Online -> {
