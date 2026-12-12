@@ -20,7 +20,11 @@ import io.github.t0m5d1n3r.kontolupe.core.model.Transaction
 @Composable
 fun TransactionsScreen(transactions: List<Transaction>, modifier: Modifier = Modifier) {
     val byMonth = remember(transactions) {
-        transactions.groupBy { Format.monthYear(it.bookingDate) }
+        transactions.groupBy { if (it.pending) "Vorgemerkt" else Format.monthYear(it.bookingDate) }
+    }
+    if (transactions.isEmpty()) {
+        PlaceholderScreen("Noch keine Umsätze geladen.", modifier)
+        return
     }
     LazyColumn(modifier, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
         byMonth.forEach { (month, list) ->
@@ -33,7 +37,8 @@ fun TransactionsScreen(transactions: List<Transaction>, modifier: Modifier = Mod
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
-            items(list, key = { it.reference }) { tx ->
+            // Keine eigenen Schlüssel: Bank-Referenzen sind nicht garantiert eindeutig (z. B. Vormerkungen).
+            items(list) { tx ->
                 TransactionRow(tx)
                 HorizontalDivider()
             }

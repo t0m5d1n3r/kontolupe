@@ -32,6 +32,7 @@ fun OverviewScreen(
     today: LocalDate,
     onShowAllTransactions: () -> Unit,
     modifier: Modifier = Modifier,
+    header: @Composable () -> Unit = {},
 ) {
     val summary = remember(snapshot, today) { snapshot.summarize(today) }
 
@@ -40,6 +41,9 @@ fun OverviewScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
+        header()
+        if (snapshot.accounts.isEmpty()) return@Column
+
         Card(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
             modifier = Modifier.fillMaxWidth(),
@@ -79,12 +83,14 @@ fun OverviewScreen(
             }
         }
 
-        SectionTitle("Depot")
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp)) {
-                LabeledAmount("Depotwert", summary.depot)
-                LabeledAmount("Heute", summary.depotChangeToday, colored = true, signed = true)
-                LabeledAmount("Gewinn/Verlust gesamt", summary.depotProfitLoss, colored = true, signed = true)
+        if (snapshot.positions.isNotEmpty()) {
+            SectionTitle("Depot")
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    LabeledAmount("Depotwert", summary.depot)
+                    LabeledAmount("Heute", summary.depotChangeToday, colored = true, signed = true)
+                    LabeledAmount("Gewinn/Verlust gesamt", summary.depotProfitLoss, colored = true, signed = true)
+                }
             }
         }
 
@@ -105,7 +111,7 @@ fun OverviewScreen(
 }
 
 @Composable
-private fun LabeledAmount(label: String, amount: Money, colored: Boolean = false, signed: Boolean = false) {
+fun LabeledAmount(label: String, amount: Money, colored: Boolean = false, signed: Boolean = false) {
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
         MoneyText(amount, colored = colored, signed = signed, style = MaterialTheme.typography.bodyMedium)

@@ -52,9 +52,11 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 fun TransactionRow(tx: Transaction, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(tx.counterparty, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val title = tx.counterparty.ifBlank { tx.purpose.ifBlank { "Umsatz" } }
+            val detail = if (tx.counterparty.isBlank()) "" else " · ${tx.purpose}"
+            Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                "${Format.date(tx.bookingDate)} · ${tx.purpose}",
+                (if (tx.pending) "vorgemerkt" else Format.date(tx.bookingDate)) + detail,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -64,6 +66,11 @@ fun TransactionRow(tx: Transaction, modifier: Modifier = Modifier) {
         MoneyText(tx.amount, signed = true, colored = true)
     }
 }
+
+/** Zeitpunkt des Datenabrufs, z. B. "12.12.2026, 14:03 Uhr". */
+fun formatStand(millis: Long): String =
+    java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.systemDefault())
+        .format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy, HH:mm 'Uhr'", java.util.Locale.GERMANY))
 
 @Composable
 fun PlaceholderScreen(text: String, modifier: Modifier = Modifier) {

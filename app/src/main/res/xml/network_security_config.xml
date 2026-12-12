@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kein Klartext-HTTP, nur vom System vertraute Zertifikate (keine vom Nutzer installierten CAs,
+  damit niemand mit einem eigenen Zertifikat mitlesen kann). Kein hartes Pinning, damit die App
+  bei einem Zertifikatswechsel der Bank nicht ausfällt.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

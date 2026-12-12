@@ -14,10 +14,32 @@ data class Money(val cents: Long, val currency: String = "EUR") : Comparable<Mon
     companion object {
         val ZERO = Money(0)
         fun euros(euros: Long, cents: Long = 0): Money = Money(euros * 100 + cents)
+
+        /**
+         * Liest einen Dezimalbetrag wie ihn die Bank liefert ("4200.5", "-13.99", "1e2" nicht).
+         * Mehr als zwei Nachkommastellen werden kaufmännisch gerundet. Ungültige Werte ergeben null.
+         */
+        fun parse(value: String?, currency: String = "EUR"): Money? =
+            parseScaled(value, 2)?.let { Money(it, currency.ifBlank { "EUR" }) }
     }
 }
 
 fun Iterable<Money>.sum(): Money = fold(Money.ZERO) { acc, m -> acc + m }
+
+/** Dezimalzahl als ganze Zahl mit [scale] Nachkommastellen (z. B. scale 2: "1.005" -> 101). */
+fun parseScaled(value: String?, scale: Int): Long? {
+    val s = value?.trim().orEmpty()
+    val m = Regex("""^([+-]?)(\d*)(?:[.,](\d*))?$""").matchEntire(s) ?: return null
+    val (sign, intPart, fracRaw) = m.destructured
+    if (intPart.isEmpty() && fracRaw.isEmpty()) return null
+    if (intPart.length > 15) return null
+    var factor = 1L
+    repeat(scale) { factor *= 10 }
+    val frac = fracRaw.padEnd(scale + 1, '0')
+    var result = (intPart.ifEmpty { "0" }.toLong()) * factor + (if (scale > 0) frac.take(scale).toLong() else 0L)
+    if (frac[scale] >= '5') result += 1
+    return if (sign == "-") -result else result
+}
 
 enum class AccountType { GIRO, TAGESGELD, OTHER }
 
@@ -40,6 +62,8 @@ data class Transaction(
     val counterparty: String,
     val purpose: String,
     val kind: TransactionKind,
+    /** Vorgemerkt, also noch nicht gebucht. */
+    val pending: Boolean = false,
 )
 
 enum class InstrumentType { ETF, SHARE, FUND, BOND, OTHER }
@@ -64,4 +88,6 @@ data class Snapshot(
     val accounts: List<Account>,
     val positions: List<Position>,
     val transactions: List<Transaction>,
+    /** Zeitpunkt des Abrufs bei der Bank (Millisekunden seit 1970), null bei Demo-Daten. */
+    val fetchedAtMillis: Long? = null,
 )
