@@ -4,6 +4,10 @@ import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
 import androidx.fragment.app.FragmentActivity
 import io.github.t0m5d1n3r.kontolupe.ui.KontolupeRoot
 import io.github.t0m5d1n3r.kontolupe.ui.theme.KontolupeTheme
@@ -21,7 +25,11 @@ class MainActivity : FragmentActivity() {
 
         setContent {
             KontolupeTheme {
-                KontolupeRoot()
+                // Grundfläche mit passender Text- und Hintergrundfarbe für alle Bildschirme
+                // (sonst bleibt Text außerhalb von Scaffold/Karten im dunklen Modus schwarz)
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    KontolupeRoot()
+                }
             }
         }
     }
