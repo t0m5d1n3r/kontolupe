@@ -197,8 +197,9 @@ class AppFlowTest {
         @BeforeClass
         fun deviceLock() {
             // Ohne Displaysperre gibt es keinen geschützten Schlüssel. Ist die PIN schon gesetzt, schlägt das harmlos fehl.
-            InstrumentationRegistry.getInstrumentation().uiAutomation
-                .executeShellCommand("locksettings set-pin $DEVICE_PIN").close()
+            // UiDevice wartet, bis der Befehl fertig ist (sofortiges close() kann ihn abbrechen)
+            UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+                .executeShellCommand("locksettings set-pin $DEVICE_PIN")
         }
     }
 }

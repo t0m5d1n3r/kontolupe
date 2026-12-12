@@ -58,7 +58,10 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: ./gradlew :app:connectedMockAndroidTest
+          # Displaysperre-PIN wie in AppFlowTest.DEVICE_PIN (nötig für den geschützten Schlüssel)
+          script: |
+            adb shell locksettings set-pin 1234
+            ./gradlew :app:connectedMockAndroidTest
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
