@@ -1,0 +1,61 @@
+package io.github.t0m5d1n3r.kontolupe.ui.theme
+
+import android.os.Build
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+
+private val Brand = Color(0xFF1F5FA8)
+
+private val LightColors = lightColorScheme(
+    primary = Brand,
+    primaryContainer = Color(0xFFD5E3FF),
+    onPrimaryContainer = Color(0xFF001B3E),
+    background = Color(0xFFF8F9FC),
+    surface = Color(0xFFF8F9FC),
+)
+
+private val DarkColors = darkColorScheme(
+    primary = Color(0xFFA7C8FF),
+    primaryContainer = Color(0xFF00468C),
+    onPrimaryContainer = Color(0xFFD5E3FF),
+    background = Color(0xFF111318),
+    surface = Color(0xFF111318),
+)
+
+/** Gewinn und Verlust: mit Text und Vorzeichen, nicht nur über die Farbe. */
+object MoneyColors {
+    val positiveLight = Color(0xFF1B6B3A)
+    val positiveDark = Color(0xFF7FD69B)
+    val negativeLight = Color(0xFFB3261E)
+    val negativeDark = Color(0xFFFFB4AB)
+}
+
+/**
+ * Material 3 mit den Systemfarben des Handys (ab Android 12),
+ * auf älteren Geräten mit dem Kontolupe-Blau.
+ */
+@Composable
+fun KontolupeTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    val colors = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+            val context = LocalContext.current
+            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        }
+        dark -> DarkColors
+        else -> LightColors
+    }
+    MaterialTheme(colorScheme = colors, content = content)
+}
+
+@Composable
+fun positiveColor(): Color = if (isSystemInDarkTheme()) MoneyColors.positiveDark else MoneyColors.positiveLight
+
+@Composable
+fun negativeColor(): Color = if (isSystemInDarkTheme()) MoneyColors.negativeDark else MoneyColors.negativeLight
