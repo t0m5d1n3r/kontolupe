@@ -30,6 +30,8 @@ jobs:
           retention-days: 14
 
   ui-tests:
+    # erst nach dem Bau-Job: nutzt dessen Gradle-Cache und vermeidet Download-Sperren (HTTP 429)
+    needs: build
     # Oberflächentests im Emulator gegen die nachgebaute comdirect (Variante „mock“)
     runs-on: ubuntu-latest
     timeout-minutes: 45
