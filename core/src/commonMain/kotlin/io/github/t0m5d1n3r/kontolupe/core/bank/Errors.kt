@@ -11,7 +11,7 @@ data class ApiCredentials(
 }
 
 /** Schritt oder Abruf, bei dem die Bank einen Fehler gemeldet hat (für die Anzeige in der App). */
-enum class BankOperation { LOGIN, SESSION, REQUEST_TAN, ACTIVATE_TAN, BANKING_ACCESS, ACCOUNTS, DEPOTS, POSITIONS, TRANSACTIONS, PENDING_TRANSACTIONS, OTHER }
+enum class BankOperation { LOGIN, SESSION, REQUEST_TAN, ACTIVATE_TAN, BANKING_ACCESS, ACCOUNTS, DEPOTS, POSITIONS, TRANSACTIONS, PENDING_TRANSACTIONS, DOCUMENTS, DOCUMENT, OTHER }
 
 /**
  * Fehler der Bankverbindung. Der Kern liefert nur Typ und Parameter; den Text für Laien

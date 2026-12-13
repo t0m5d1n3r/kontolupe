@@ -1,6 +1,10 @@
 package io.github.t0m5d1n3r.kontolupe.core.insights
 
+import io.github.t0m5d1n3r.kontolupe.core.model.Account
+import io.github.t0m5d1n3r.kontolupe.core.model.AccountType
+import io.github.t0m5d1n3r.kontolupe.core.model.InstrumentType
 import io.github.t0m5d1n3r.kontolupe.core.model.Money
+import io.github.t0m5d1n3r.kontolupe.core.model.Position
 import io.github.t0m5d1n3r.kontolupe.core.model.Transaction
 import io.github.t0m5d1n3r.kontolupe.core.model.TransactionKind
 import kotlinx.datetime.DateTimeUnit
@@ -14,6 +18,18 @@ import kotlinx.datetime.minus
 object WebDemoData {
     const val GIRO_IBAN = "DE00111122223333444455"
     const val TAGESGELD_IBAN = "DE00999988887777666655"
+
+    fun accounts(): List<Account> = listOf(
+        Account("ACC1", "1234567", GIRO_IBAN, AccountType.GIRO, "Girokonto", Money(420_050)),
+        Account("ACC2", "7654321", TAGESGELD_IBAN, AccountType.TAGESGELD, "Tagesgeld PLUS", Money(800_000)),
+    )
+
+    /** Depotbestand wie `positions` in makeData. */
+    fun positions(): List<Position> = listOf(
+        Position("P1", "iShares Core MSCI World UCITS ETF", "IE00B4L5Y983", "A0RPWH", InstrumentType.ETF, 120_000, Money(1_150_000), Money(900_000), Money(3500), "ETF", Money(9583)),
+        Position("P2", "iShares Core MSCI EM IMI UCITS ETF", "IE00BKM4GZ66", "A111X9", InstrumentType.ETF, 200_000, Money(300_000), Money(320_000), Money(-500), "ETF", Money(1500)),
+        Position("P3", "SAP SE", "DE0007164600", "716460", InstrumentType.SHARE, 10_000, Money(180_000), Money(150_000), Money(1200), "SHARE", Money(18000)),
+    )
 
     fun transactions(today: LocalDate): List<Transaction> {
         val tx = mutableListOf<Transaction>()

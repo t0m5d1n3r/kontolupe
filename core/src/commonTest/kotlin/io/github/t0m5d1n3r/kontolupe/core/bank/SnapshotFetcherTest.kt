@@ -55,7 +55,9 @@ class SnapshotFetcherTest {
         assertEquals(42L, s.fetchedAtMillis)
 
         val booked = bank.requests.first { "BOOKED" in it.url && "NOTBOOKED" !in it.url && "/A1/" in it.url }
-        assertTrue("min-bookingDate=2025-10-12" in booked.url, booked.url)
+        // 14 Monate, aber mindestens ab 1. Januar des Vorjahres (für die Steuer-Übersicht)
+        assertTrue("min-bookingDate=2025-01-01" in booked.url, booked.url)
+        assertEquals("ETF", p.instrumentType)
     }
 
     @Test

@@ -6,7 +6,7 @@ import io.github.t0m5d1n3r.kontolupe.core.model.sum
 import kotlinx.datetime.LocalDate
 
 /**
- * Einstellungen der Planung, die der Nutzer selbst pflegt. Liegen verschlüsselt auf dem Gerät.
+ * Einstellungen, die der Nutzer selbst pflegt (Planung, Steuern, Depot). Liegen verschlüsselt auf dem Gerät.
  *
  * [rules] sind eigene Kategorie-Regeln. Anders als in der Finance Console (dort ersetzt die gespeicherte
  * Liste die Standardregeln) werden sie hier **vor** die Standardregeln gestellt.
@@ -16,6 +16,10 @@ data class PlanningSettings(
     val budgets: Map<String, Money> = emptyMap(),
     val goals: List<Goal> = emptyList(),
     val rules: List<CategoryRule> = emptyList(),
+    /** Freistellungsauftrag, Basiszins, Profil und Stand der Beleg-Checkliste. */
+    val tax: TaxSettings = TaxSettings(),
+    /** Region/Branche je Position und Zielverteilung im Depot. */
+    val depot: DepotSettings = DepotSettings(),
 ) {
     val effectiveRules: List<CategoryRule> get() = rules + Categories.DEFAULT_RULES
 }

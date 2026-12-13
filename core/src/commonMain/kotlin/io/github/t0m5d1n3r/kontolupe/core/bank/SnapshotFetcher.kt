@@ -17,8 +17,12 @@ import kotlinx.serialization.json.JsonElement
 /** Lädt Konten, Umsätze und Depot und macht daraus einen [Snapshot]. */
 class SnapshotFetcher(private val client: ComdirectClient, private val clock: () -> Long) {
 
+    /**
+     * Umsätze der letzten [monthsBack] Monate, mindestens aber ab 1. Januar des Vorjahres,
+     * damit die Steuer-Übersicht das Vorjahr vollständig hat.
+     */
     suspend fun fetch(today: LocalDate, monthsBack: Int = 14): Snapshot {
-        val from = today.minus(DatePeriod(months = monthsBack))
+        val from = minOf(today.minus(DatePeriod(months = monthsBack)), LocalDate(today.year - 1, 1, 1))
         val accounts = client.get("/banking/clients/user/v2/accounts/balances", what = BankOperation.ACCOUNTS).values.mapNotNull(::mapAccount)
 
         val transactions = buildList {
@@ -160,7 +164,8 @@ class SnapshotFetcher(private val client: ComdirectClient, private val clock: ()
             val inst = j["instrument"]
             val current = money(j["currentValue"]) ?: return null
             val purchase = money(j["purchaseValue"]) ?: current
-            val typeText = inst["staticData"]["instrumentType"].string.orEmpty().uppercase()
+            val rawType = inst["staticData"]["instrumentType"].string.orEmpty().trim()
+        val typeText = rawType.uppercase()
             return Position(
                 id = j["positionId"].string ?: j["wkn"].string ?: return null,
                 name = inst["name"].string ?: inst["shortName"].string ?: j["wkn"].string.orEmpty(),
@@ -177,6 +182,8 @@ class SnapshotFetcher(private val client: ComdirectClient, private val clock: ()
                 currentValue = current,
                 purchaseValue = purchase,
                 changeToday = money(j["profitLossPrevDayAbs"]) ?: Money.ZERO,
+                instrumentType = rawType,
+                price = money(j["currentPrice"]["price"]),
             )
         }
     }

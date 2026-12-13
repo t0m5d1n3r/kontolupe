@@ -46,6 +46,9 @@ object SnapshotCodec {
                     put("id", p.id); put("name", p.name); put("isin", p.isin); put("wkn", p.wkn)
                     put("type", p.type.name); put("qty", p.quantityMilli)
                     money("current", p.currentValue); money("purchase", p.purchaseValue); money("today", p.changeToday)
+                    // seit Etappe 3; fehlen in älteren Zwischenspeichern
+                    optional("instrType", p.instrumentType)
+                    p.price?.let { money("price", it) }
                 })
             }
         })
@@ -76,6 +79,8 @@ object SnapshotCodec {
                     Position(
                         p.s("id"), p.s("name"), p.s("isin"), p.s("wkn"), enumOr(p.s("type"), InstrumentType.OTHER),
                         p.getValue("qty").jsonPrimitive.long, p.m("current"), p.m("purchase"), p.m("today"),
+                        instrumentType = p.s("instrType"),
+                        price = if (p.containsKey("price")) p.m("price") else null,
                     )
                 },
                 transactions = j.list("transactions").map { t ->

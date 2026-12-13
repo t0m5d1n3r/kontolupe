@@ -198,6 +198,22 @@ class ComdirectClient(
         return parseJsonOrNull(r.body)
     }
 
+    /**
+     * GET auf die Banking-API mit binärer Antwort (z. B. ein PDF aus der Postbox), in der bestehenden Sitzung.
+     * Fordert nie eine TAN an: Verlangt die Bank eine, endet der Abruf mit [BankException.Server].
+     */
+    suspend fun getBytes(path: String, accept: String, what: BankOperation): ByteArray {
+        sleep(throttleMs)
+        val token = validToken()
+        val r = raw("GET", API + path, token, extraHeaders = mapOf("Accept" to accept), binary = true)
+        if (r.status == 401) {
+            tokens = null
+            throw BankException.SessionExpired()
+        }
+        if (!r.ok || r.header("x-once-authentication-info") != null) throw BankException.Server(r.status, what)
+        return r.bytes ?: r.body.encodeToByteArray()
+    }
+
     // ---------------------------------------------------------------- intern
 
     private suspend fun validToken(): String {
@@ -303,6 +319,7 @@ class ComdirectClient(
         token: String,
         body: String? = null,
         extraHeaders: Map<String, String> = emptyMap(),
+        binary: Boolean = false,
     ): HttpResponse = send(
         HttpRequest(
             method, url,
@@ -313,6 +330,7 @@ class ComdirectClient(
             ) + extraHeaders,
             body = body,
             contentType = if (body != null) "application/json" else null,
+            binary = binary,
         ),
     )
 

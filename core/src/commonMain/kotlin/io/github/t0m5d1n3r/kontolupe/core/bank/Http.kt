@@ -15,16 +15,20 @@ data class HttpRequest(
     val headers: Map<String, String> = emptyMap(),
     val body: String? = null,
     val contentType: String? = null,
+    /** Antwort als Bytes liefern (z. B. PDF aus der Postbox) statt als Text. */
+    val binary: Boolean = false,
 ) {
     // Kopfzeilen und Inhalt können Zugangsdaten oder Tokens enthalten: nie ausgeben.
     override fun toString(): String = "HttpRequest($method ${url.substringBefore('?')})"
 }
 
-data class HttpResponse(
+class HttpResponse(
     val status: Int,
     /** Kopfzeilen mit kleingeschriebenen Namen. */
     val headers: Map<String, String> = emptyMap(),
     val body: String = "",
+    /** Inhalt als Bytes bei [HttpRequest.binary]; sonst null. */
+    val bytes: ByteArray? = null,
 ) {
     val ok: Boolean get() = status in 200..299
     fun header(name: String): String? = headers[name.lowercase()]

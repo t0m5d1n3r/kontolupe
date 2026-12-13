@@ -159,9 +159,135 @@ for (const [name, p, amount] of [['REWE Markt GmbH', 'REWE SAGT DANKE', -20], ['
   const t = { amount: { value: String(amount) }, [amount < 0 ? 'creditor' : 'remitter']: { holderName: name }, remittanceInfo: p, transactionType: { text: 'Kartenverfügung', key: 'CARD' } };
   out.push(`// rule ${q(name)} ${amount} -> ${q(S.categorize(t, rules2))}`);
 }
+// ---------------- Etappe 3: Steuern, Depot, Postbox ----------------
+const kq = (s) => JSON.stringify(String(s)).replace(/\$/g, '\\$'); // Kotlin-String (auch "$" maskiert)
+const dbl = (x) => (Number.isInteger(x) ? x.toFixed(1) : String(x));
+const R = S.DEFAULT_RULES;
+
+// Steuer-Übersicht je Bereich
+for (const y of [2026, 2025]) {
+  const g = I.taxSummary(tx, y, R);
+  out.push(`val webTax${y} = listOf(`);
+  for (const x of g) out.push(`    WebTaxGroup(${kq(x.id)}, ${x.items.length}, ${c(x.sum)}L, listOf(${x.items.map((t) => kq(t.reference)).join(', ')})),`);
+  out.push(')');
+}
+// Beleg-Checkliste: Profilvorschlag und Stand ohne / mit Bearbeitung
+{
+  const g = I.taxSummary(tx, 2026, R);
+  const prof = I.suggestProfile(g);
+  out.push(`val webProfile2026 = mapOf(${Object.entries(prof).map(([k, v]) => `${kq(k)} to ${v}`).join(', ')})`);
+  const checks = { lstb: 'done', kv: 'done', sanierung: 'na', krypto: 'na' };
+  for (const [name, ch] of [['Open', {}], ['Edited', checks]]) {
+    const s = I.checklistStatus(g, prof, ch);
+    out.push(`// checklist${name} total=${s.total} done=${s.done} open=${s.open}`);
+    out.push(`val webChecklist${name} = WebChecklist(${s.total}, ${s.done}, ${s.open}, listOf(`);
+    for (const i of s.items) out.push(`    WebCheck(${kq(i.id)}, ${i.hits}, ${c(i.sum)}L, ${i.relevant}, ${kq(i.state)}),`);
+    out.push('))');
+  }
+}
+// Steuer-Paket: CSV und ausgewählte Postbox-Dokumente (buildTaxPack mit nachgebauter Bank)
+{
+  const { buildTaxPack } = await import(A + 'automation.mjs');
+  const { fakeCd } = await import(A + 'demo/data.mjs');
+  const d2 = makeData(today);
+  d2.docs.push(
+    { documentId: 'X1', name: 'Ex-post-Kosteninformation 2025', dateCreation: '2026-03-02', mimeType: 'application/pdf', advertisement: false },
+    { documentId: 'X2', name: 'Steuerliche Mitteilung Vorabpauschale 2025', dateCreation: '2026-01-06', mimeType: 'application/pdf', advertisement: false },
+    { documentId: 'X3', name: 'Depotauszug zum 31.12.2025', dateCreation: '2026-01-03', mimeType: 'application/pdf', advertisement: false },
+    { documentId: 'X4', name: 'Kontoauszug Nr. 3/2026', dateCreation: '2026-04-01', mimeType: 'application/pdf', advertisement: false },
+    { documentId: 'X5', name: 'Rechnungsabschluss vom 30.09.2026', dateCreation: '2026-10-01', mimeType: 'application/pdf', advertisement: false },
+    { documentId: 'X6', name: 'Dividendengutschrift iShares Core MSCI World', dateCreation: '2025-12-20', mimeType: 'application/pdf', advertisement: false },
+    { documentId: 'X7', name: 'Finanzreport Nr. 12 per 01.12.2025', dateCreation: '2026-01-02', mimeType: 'application/pdf', advertisement: false },
+    { documentId: 'X8', name: 'Kosteninformation 2024', dateCreation: '2026-02-01', mimeType: 'application/pdf', advertisement: false },
+    { documentId: 'X9', name: 'Ertragsgutschrift Werbung', dateCreation: '2026-02-01', mimeType: 'application/pdf', advertisement: true },
+  );
+  out.push(`val webPackDocs = listOf(`);
+  for (const d of d2.docs) out.push(`    WebDoc(${kq(d.documentId)}, ${kq(d.name)}, ${kq(d.dateCreation)}, ${d.advertisement}),`);
+  out.push(')');
+  for (const y of [2026, 2025]) {
+    const pack = await buildTaxPack(fakeCd(d2), y, { rules: R, notes: {}, settings: {} }, { withDocs: true });
+    const files = pack.files.map((f) => f.name).filter((n) => n.includes('/postbox/')).map((n) => n.split('/postbox/')[1]).sort();
+    out.push(`val webPackFiles${y} = listOf(${files.map(kq).join(', ')})`);
+    if (y === 2026) out.push(`val webTaxCsv2026 = ${kq(pack.files.find((f) => f.name.endsWith('.csv')).data)}`);
+  }
+}
+// Dokumentart und Dateiname
+{
+  const names = ['Finanzreport Nr. 11 per 01.11.2026', 'Dividendengutschrift iShares Core MSCI World', 'Werbung: Neue Konditionen', 'Jahressteuerbescheinigung 2025',
+    'Wertpapierabrechnung Kauf SAP SE', 'Wertpapierabrechnung Verkauf iShares Core MSCI World IE00B4L5Y983', 'Ex-post-Kosteninformation 2025',
+    'Steuerliche Mitteilung Vorabpauschale 2025', 'Depotauszug zum 31.12.2025', 'Kontoauszug Nr. 3/2026', 'Ertragsgutschrift ISIN DE0007164600',
+    'Mitteilung über Kapitalmaßnahme', 'Ausschüttung Fonds XY', 'Bestätigung Freistellungsauftrag', '', '  Hinweis ', 'Kosteninformation für 2025 – Wertpapiere',
+    'Rechnungsabschluss vom 30.09.2026', 'Ertragsausschüttung Deka 2026', 'Steuerbescheinigung 2025 für Privatkonten'];
+  out.push('val webDocTypes = listOf(');
+  for (const n of names) out.push(`    ${kq(n)} to ${kq(S.docType({ name: n }))},`);
+  out.push(')');
+  const files = [['Finanzreport Nr. 11 per 01.11.2026', '2026-11-02', 'application/pdf'], ['a/b:c*?"<>|d', '', 'application/pdf'], ['', '2026-01-01', 'text/html'],
+    ['  Viel   Platz  ', '2026-05-05', 'application/pdf'], ['X'.repeat(120), '2026-01-02', 'application/pdf']];
+  out.push('val webDocFiles = listOf(');
+  for (const [n, d, m] of files) out.push(`    Triple(${kq(n)}, ${kq(d)}, ${kq(S.docFileName({ name: n, dateCreation: d }, m === 'text/html' ? 'html' : 'pdf'))}),`);
+  out.push(')');
+}
+// Dividenden-Kalender, Freistellungsauftrag, Kosten
+{
+  const div = I.dividendCalendar(tx, R, today);
+  out.push(`// dividends last12=${c(div.last12)}`);
+  out.push(`val webDivMonths = listOf(${div.months.map((m) => `Triple(${kq(m.month)}, ${c(m.paid)}L, ${c(m.expected)}L)`).join(', ')})`);
+  const inc = (list) => list.map((x) => `WebIncome(${kq(x.d)}, ${c(x.a)}L, ${kq(x.name)}, ${kq(x.kind)})`).join(', ');
+  out.push(`val webDivUpcoming = listOf(${inc(div.upcoming)})`);
+  out.push(`val webDivReceived = listOf(${inc(div.received)})`);
+  for (const f of [1000, 100]) { const s = I.fsaStatus(tx, R, 2026, f); out.push(`// fsa${f} income=${c(s.income)} used=${c(s.used)} rest=${c(s.rest)} exceeded=${s.exceeded}`); }
+  for (const y of [2026, 2025]) {
+    const cs = I.costSummary(tx, R, y);
+    out.push(`// cost${y} total=${c(cs.total)} items=${cs.items.length}`);
+    out.push(`val webCostKinds${y} = listOf(${cs.kinds.map((k) => `${kq(k.kind)} to ${c(k.sum)}L`).join(', ')})`);
+  }
+  // Erträge mit verschiedenen Verwendungszwecken (Name und Art)
+  const cases = [['comdirect bank AG', 'Dividendengutschrift iShares Core MSCI World WKN A0RPWH', 'Kupon/Dividende'],
+    ['comdirect bank AG', 'Ertragsgutschrift ISIN IE00B4L5Y983 Stk. 120 per 15.03.2026', 'Übertrag / Überweisung'], ['comdirect bank AG', 'Zinsgutschrift', 'Abschluss'],
+    ['comdirect bank AG', 'Habenzinsen 01.01.-31.03.2026', 'Abschluss'], ['Bundesrepublik', 'Kupon 2,5% Bundesanleihe 2030', 'Übertrag / Überweisung'],
+    ['comdirect bank AG', '', 'Kupon/Dividende'], ['', '', 'Kupon/Dividende'], ['Fonds AG', 'Ausschüttung Zinsfonds', 'Übertrag / Überweisung']];
+  const ctx = cases.map(([n, p, typeText], i) => ({ reference: 'I' + i, bookingStatus: 'BOOKED', bookingDate: '2026-03-15', amount: { value: '10', unit: 'EUR' }, remitter: { holderName: n }, remittanceInfo: p, transactionType: { key: 'TRANSFER', text: typeText } }));
+  out.push('val webIncomeCases = listOf(');
+  for (const [i, [n, p, typeText]] of cases.entries()) {
+    // capitalIncome ist nicht exportiert: über den Kalender (Ertrag liegt in den letzten 12 Monaten)
+    const hit = I.dividendCalendar([ctx[i]], R, new Date(2026, 5, 1)).received[0];
+    out.push(`    WebIncomeCase(${kq(n)}, ${kq(p)}, ${kq(typeText)}, ${hit ? kq(hit.name) : 'null'}, ${hit ? kq(hit.kind) : 'null'}),`);
+  }
+  out.push(')');
+}
+// Vorabpauschale und Aufteilung mit den Demo-Positionen
+{
+  const fsa = I.fsaStatus(tx, R, 2026, 1000);
+  for (const [bz, rest] of [[2.53, fsa.rest], [2.29, 0], [3.1, 50]]) {
+    const vp = I.vorabpauschale(data.positions, bz, rest);
+    out.push(`// vorab bz=${bz} rest=${rest} vp=${c(vp.vp)} taxable=${c(vp.taxable)} tax=${c(vp.tax)} rows=${vp.rows.map((r) => `${r.isin}:${c(r.vp)}:${r.tf}:${c(r.taxable)}`).join(',')}`);
+  }
+  const alloc = (name, meta, targets) => {
+    const al = I.allocation(data.positions, meta, targets);
+    const sl = (xs) => `listOf(${xs.map((x) => `WebSlice(${kq(x.label)}, ${c(x.v)}L, ${dbl(x.pct)})`).join(', ')})`;
+    out.push(`val webAlloc${name} = WebAllocation(${sl(al.type)}, ${sl(al.region)}, ${sl(al.sector)}, listOf(${al.hints.map((x) => `WebHint(${kq(x.region)}, ${dbl(x.target)}, ${dbl(x.actual)}, ${dbl(x.diffPct)}, ${c(x.diffEur)}L)`).join(', ')}), ${dbl(al.tgtSum)})`);
+  };
+  alloc('Plain', {}, {});
+  alloc('Targets', { DE0007164600: { region: '', sector: 'Technologie' }, IE00BKM4GZ66: { region: 'Asien/Pazifik', sector: '' } }, { 'Welt (gemischt)': 60, 'Schwellenländer': 30, 'Deutschland': 10 });
+  // Region, Art, Fonds und Teilfreistellung einzelner Wertpapiere
+  const pos = [['iShares Core MSCI World UCITS ETF', 'IE00B4L5Y983', 'ETF'], ['iShares Core MSCI EM IMI UCITS ETF', 'IE00BKM4GZ66', 'ETF'], ['Xtrackers DAX UCITS ETF', 'LU0274211480', 'ETF'],
+    ['iShares Core EURO STOXX 50', 'IE0008471009', 'ETF'], ['iShares Core S&P 500 UCITS ETF', 'IE00B5BMR087', 'ETF'], ['Vanguard FTSE Japan', 'IE00B95PGT31', 'ETF'],
+    ['Xtrackers MSCI China', 'LU0514695690', 'ETF'], ['iShares Global Clean Energy', 'IE00B1XNHC34', 'ETF'], ['Apple Inc.', 'US0378331005', 'SHARE'], ['Nestlé SA', 'CH0038863350', 'SHARE'],
+    ['Toyota', 'JP3633400001', 'SHARE'], ['Vale', 'BRVALEACNOR0', 'SHARE'], ['Unbekannt AG', 'XS1234567890', ''], ['Deka Immobilien Europa', 'DE0009809566', 'FUND'],
+    ['Some Bond 2030', 'DE0001102580', 'BOND'], ['Gold ETC', 'DE000A0S9GB0', 'ETC'], ['Turbo Call DAX', 'DE000HG1ABC1', 'WARRANT'], ['ARERO Der Weltfonds', 'LU0360863863', 'FUND'],
+    ['iShares Global Aggregate Bond', 'IE00B3F81409', 'ETF'], ['Amundi Multi-Asset Portfolio', 'LU1234567890', 'FUND'], ['Tesla', 'US88160R1014', 'STOCK'], ['xyz', '', ''],
+    ['Allianz Rentenfonds', 'DE0008471400', ''], ['US Treasury Bond ETF', 'IE00BYZ28V50', 'ETF']];
+  out.push('val webPositions = listOf(');
+  for (const [n, isin, typ] of pos) {
+    const p = { instrument: { name: n, isin, staticData: { instrumentType: typ } }, currentValue: { value: '1000', unit: 'EUR' } };
+    out.push(`    WebPos(${kq(n)}, ${kq(isin)}, ${kq(typ)}, ${kq(I.autoRegion(p))}, ${kq(I.autoType(p))}, ${I.isFund(p)}, ${dbl(I.partialExemption(p))}),`);
+  }
+  out.push(')');
+}
+
 const header = `package io.github.t0m5d1n3r.kontolupe.core.insights
 
-// Erwartungswerte aus der Finance Console (app/public/shared.mjs, insights.mjs), erzeugt mit
+// Erwartungswerte aus der Finance Console (app/public/shared.mjs, insights.mjs, automation.mjs), erzeugt mit
 // tools/web-expected.mjs aus makeData(2026-12-11) und einzelnen Faellen. Betraege in Cent (Math.round(x * 100)).
 // Nicht von Hand aendern, sondern neu erzeugen, wenn sich die Logik in der Finance Console aendert.
 
@@ -169,6 +295,16 @@ internal data class WebBudget(val cat: String, val limit: Long, val cur: Long, v
 internal data class WebRec(val key: String, val interval: String, val amount: Long, val perMonth: Long, val count: Int, val last: String, val next: String, val gapDays: Number, val directDebit: Boolean)
 internal data class WebAlert(val type: String, val level: String, val name: String, val key: String, val date: String)
 internal data class Case(val name: String, val purpose: String, val typeText: String, val typeKey: String, val cents: Long, val iban: String, val cat: String, val src: String)
+internal data class WebTaxGroup(val id: String, val count: Int, val sum: Long, val refs: List<String>)
+internal data class WebCheck(val id: String, val hits: Int, val sum: Long, val relevant: Boolean, val state: String)
+internal data class WebChecklist(val total: Int, val done: Int, val open: Int, val items: List<WebCheck>)
+internal data class WebDoc(val id: String, val name: String, val date: String, val ad: Boolean)
+internal data class WebIncome(val date: String, val cents: Long, val name: String, val kind: String)
+internal data class WebIncomeCase(val counterparty: String, val purpose: String, val typeText: String, val name: String?, val kind: String?)
+internal data class WebSlice(val label: String, val cents: Long, val pct: Double)
+internal data class WebHint(val region: String, val target: Double, val actual: Double, val diffPct: Double, val diffEur: Long)
+internal data class WebAllocation(val type: List<WebSlice>, val region: List<WebSlice>, val sector: List<WebSlice>, val hints: List<WebHint>, val targetSum: Double)
+internal data class WebPos(val name: String, val isin: String, val type: String, val region: String, val assetType: String, val fund: Boolean, val tf: Double)
 
 internal object WebExpected {
 `;

@@ -1,6 +1,6 @@
 package io.github.t0m5d1n3r.kontolupe.core.insights
 
-// Erwartungswerte aus der Finance Console (app/public/shared.mjs, insights.mjs), erzeugt mit
+// Erwartungswerte aus der Finance Console (app/public/shared.mjs, insights.mjs, automation.mjs), erzeugt mit
 // tools/web-expected.mjs aus makeData(2026-12-11) und einzelnen Faellen. Betraege in Cent (Math.round(x * 100)).
 // Nicht von Hand aendern, sondern neu erzeugen, wenn sich die Logik in der Finance Console aendert.
 
@@ -8,6 +8,16 @@ internal data class WebBudget(val cat: String, val limit: Long, val cur: Long, v
 internal data class WebRec(val key: String, val interval: String, val amount: Long, val perMonth: Long, val count: Int, val last: String, val next: String, val gapDays: Number, val directDebit: Boolean)
 internal data class WebAlert(val type: String, val level: String, val name: String, val key: String, val date: String)
 internal data class Case(val name: String, val purpose: String, val typeText: String, val typeKey: String, val cents: Long, val iban: String, val cat: String, val src: String)
+internal data class WebTaxGroup(val id: String, val count: Int, val sum: Long, val refs: List<String>)
+internal data class WebCheck(val id: String, val hits: Int, val sum: Long, val relevant: Boolean, val state: String)
+internal data class WebChecklist(val total: Int, val done: Int, val open: Int, val items: List<WebCheck>)
+internal data class WebDoc(val id: String, val name: String, val date: String, val ad: Boolean)
+internal data class WebIncome(val date: String, val cents: Long, val name: String, val kind: String)
+internal data class WebIncomeCase(val counterparty: String, val purpose: String, val typeText: String, val name: String?, val kind: String?)
+internal data class WebSlice(val label: String, val cents: Long, val pct: Double)
+internal data class WebHint(val region: String, val target: Double, val actual: Double, val diffPct: Double, val diffEur: Long)
+internal data class WebAllocation(val type: List<WebSlice>, val region: List<WebSlice>, val sector: List<WebSlice>, val hints: List<WebHint>, val targetSum: Double)
+internal data class WebPos(val name: String, val isin: String, val type: String, val region: String, val assetType: String, val fund: Boolean, val tf: Double)
 
 internal object WebExpected {
     // count=154 sumCents=2081378
@@ -298,4 +308,226 @@ internal object WebExpected {
     // rule "REWE Markt GmbH" -20 -> "Hobby"
     // rule "Modellbau Kramer" -40 -> "Hobby"
     // rule "REWE Markt GmbH" 20 -> "Zahlungen von Firmen & Institutionen"
+    val webTax2026 = listOf(
+        WebTaxGroup("steuern", 1, -85000L, listOf("R134")),
+        WebTaxGroup("lohnersatz", 1, 145000L, listOf("R106")),
+        WebTaxGroup("rente", 0, 0L, listOf()),
+        WebTaxGroup("miete", 0, 0L, listOf()),
+        WebTaxGroup("kapital", 3, 13650L, listOf("R122", "R82", "R51")),
+        WebTaxGroup("krypto", 1, -50000L, listOf("R109")),
+        WebTaxGroup("kirche", 0, 0L, listOf()),
+        WebTaxGroup("vorsorge", 0, 0L, listOf()),
+        WebTaxGroup("kranken", 1, -21050L, listOf("R105")),
+        WebTaxGroup("spenden", 1, -10000L, listOf("R123")),
+        WebTaxGroup("unterhalt", 1, -65000L, listOf("R111")),
+        WebTaxGroup("schulgeld", 1, -32000L, listOf("R110")),
+        WebTaxGroup("kinder", 11, -275000L, listOf("R144", "R133", "R121", "R103", "R92", "R81", "R71", "R61", "R50", "R40", "R30")),
+        WebTaxGroup("nebenkosten", 1, -18640L, listOf("R104")),
+        WebTaxGroup("umzug", 0, 0L, listOf()),
+        WebTaxGroup("handwerker", 1, -145000L, listOf("R93")),
+        WebTaxGroup("haushalt", 0, 0L, listOf()),
+        WebTaxGroup("fahrt", 1, -5800L, listOf("R107")),
+        WebTaxGroup("beratung", 0, 0L, listOf()),
+        WebTaxGroup("werbung", 0, 0L, listOf()),
+        WebTaxGroup("versicherung", 0, 0L, listOf()),
+        WebTaxGroup("gesundheit", 0, 0L, listOf()),
+    )
+    val webTax2025 = listOf(
+        WebTaxGroup("steuern", 0, 0L, listOf()),
+        WebTaxGroup("lohnersatz", 0, 0L, listOf()),
+        WebTaxGroup("rente", 0, 0L, listOf()),
+        WebTaxGroup("miete", 0, 0L, listOf()),
+        WebTaxGroup("kapital", 1, 4550L, listOf("R20")),
+        WebTaxGroup("krypto", 0, 0L, listOf()),
+        WebTaxGroup("kirche", 0, 0L, listOf()),
+        WebTaxGroup("vorsorge", 0, 0L, listOf()),
+        WebTaxGroup("kranken", 0, 0L, listOf()),
+        WebTaxGroup("spenden", 0, 0L, listOf()),
+        WebTaxGroup("unterhalt", 0, 0L, listOf()),
+        WebTaxGroup("schulgeld", 0, 0L, listOf()),
+        WebTaxGroup("kinder", 2, -50000L, listOf("R19", "R9")),
+        WebTaxGroup("nebenkosten", 0, 0L, listOf()),
+        WebTaxGroup("umzug", 0, 0L, listOf()),
+        WebTaxGroup("handwerker", 0, 0L, listOf()),
+        WebTaxGroup("haushalt", 0, 0L, listOf()),
+        WebTaxGroup("fahrt", 0, 0L, listOf()),
+        WebTaxGroup("beratung", 0, 0L, listOf()),
+        WebTaxGroup("werbung", 0, 0L, listOf()),
+        WebTaxGroup("versicherung", 0, 0L, listOf()),
+        WebTaxGroup("gesundheit", 0, 0L, listOf()),
+    )
+    val webProfile2026 = mapOf("job" to true, "kids" to true, "rent" to false, "pension" to false, "crypto" to true)
+    // checklistOpen total=29 done=0 open=29
+    val webChecklistOpen = WebChecklist(29, 0, 29, listOf(
+        WebCheck("vast", 0, 0L, true, ""),
+        WebCheck("bescheid", 1, -85000L, true, ""),
+        WebCheck("lstb", 0, 0L, true, ""),
+        WebCheck("fahrten", 1, -5800L, true, ""),
+        WebCheck("homeoffice", 0, 0L, true, ""),
+        WebCheck("arbeitsmittel", 0, 0L, true, ""),
+        WebCheck("reisen", 0, 0L, true, ""),
+        WebCheck("umzug", 0, 0L, true, ""),
+        WebCheck("lohnersatz", 1, 145000L, true, ""),
+        WebCheck("selbst", 0, 0L, false, ""),
+        WebCheck("kv", 1, -21050L, true, ""),
+        WebCheck("riester", 0, 0L, true, ""),
+        WebCheck("vers", 0, 0L, true, ""),
+        WebCheck("spenden", 1, -10000L, true, ""),
+        WebCheck("kirche", 0, 0L, true, ""),
+        WebCheck("unterhalt", 1, -65000L, true, ""),
+        WebCheck("beratung", 0, 0L, true, ""),
+        WebCheck("kindergeld", 0, 0L, true, ""),
+        WebCheck("kita", 11, -275000L, true, ""),
+        WebCheck("schulgeld", 1, -32000L, true, ""),
+        WebCheck("ausbildung", 0, 0L, true, ""),
+        WebCheck("nk", 1, -18640L, true, ""),
+        WebCheck("handwerker", 1, -145000L, true, ""),
+        WebCheck("haushalt", 0, 0L, true, ""),
+        WebCheck("sanierung", 0, 0L, false, ""),
+        WebCheck("krankheit", 0, 0L, true, ""),
+        WebCheck("behinderung", 0, 0L, true, ""),
+        WebCheck("jstb", 3, 13650L, true, ""),
+        WebCheck("banken", 0, 0L, true, ""),
+        WebCheck("verlust", 0, 0L, true, ""),
+        WebCheck("ausland", 0, 0L, false, ""),
+        WebCheck("krypto", 1, -50000L, true, ""),
+        WebCheck("rente", 0, 0L, false, ""),
+        WebCheck("vermietung", 0, 0L, false, ""),
+    ))
+    // checklistEdited total=28 done=2 open=26
+    val webChecklistEdited = WebChecklist(28, 2, 26, listOf(
+        WebCheck("vast", 0, 0L, true, ""),
+        WebCheck("bescheid", 1, -85000L, true, ""),
+        WebCheck("lstb", 0, 0L, true, "done"),
+        WebCheck("fahrten", 1, -5800L, true, ""),
+        WebCheck("homeoffice", 0, 0L, true, ""),
+        WebCheck("arbeitsmittel", 0, 0L, true, ""),
+        WebCheck("reisen", 0, 0L, true, ""),
+        WebCheck("umzug", 0, 0L, true, ""),
+        WebCheck("lohnersatz", 1, 145000L, true, ""),
+        WebCheck("selbst", 0, 0L, false, ""),
+        WebCheck("kv", 1, -21050L, true, "done"),
+        WebCheck("riester", 0, 0L, true, ""),
+        WebCheck("vers", 0, 0L, true, ""),
+        WebCheck("spenden", 1, -10000L, true, ""),
+        WebCheck("kirche", 0, 0L, true, ""),
+        WebCheck("unterhalt", 1, -65000L, true, ""),
+        WebCheck("beratung", 0, 0L, true, ""),
+        WebCheck("kindergeld", 0, 0L, true, ""),
+        WebCheck("kita", 11, -275000L, true, ""),
+        WebCheck("schulgeld", 1, -32000L, true, ""),
+        WebCheck("ausbildung", 0, 0L, true, ""),
+        WebCheck("nk", 1, -18640L, true, ""),
+        WebCheck("handwerker", 1, -145000L, true, ""),
+        WebCheck("haushalt", 0, 0L, true, ""),
+        WebCheck("sanierung", 0, 0L, false, "na"),
+        WebCheck("krankheit", 0, 0L, true, ""),
+        WebCheck("behinderung", 0, 0L, true, ""),
+        WebCheck("jstb", 3, 13650L, true, ""),
+        WebCheck("banken", 0, 0L, true, ""),
+        WebCheck("verlust", 0, 0L, true, ""),
+        WebCheck("ausland", 0, 0L, false, ""),
+        WebCheck("krypto", 1, -50000L, true, "na"),
+        WebCheck("rente", 0, 0L, false, ""),
+        WebCheck("vermietung", 0, 0L, false, ""),
+    ))
+    val webPackDocs = listOf(
+        WebDoc("D1", "Finanzreport Nr. 11 per 01.11.2026", "2026-11-02", false),
+        WebDoc("D2", "Dividendengutschrift iShares Core MSCI World", "2026-09-20", false),
+        WebDoc("D3", "Werbung: Neue Konditionen", "2026-10-01", true),
+        WebDoc("D4", "Jahressteuerbescheinigung 2025", "2026-02-15", false),
+        WebDoc("D5", "Wertpapierabrechnung Kauf SAP SE", "2026-03-10", false),
+        WebDoc("X1", "Ex-post-Kosteninformation 2025", "2026-03-02", false),
+        WebDoc("X2", "Steuerliche Mitteilung Vorabpauschale 2025", "2026-01-06", false),
+        WebDoc("X3", "Depotauszug zum 31.12.2025", "2026-01-03", false),
+        WebDoc("X4", "Kontoauszug Nr. 3/2026", "2026-04-01", false),
+        WebDoc("X5", "Rechnungsabschluss vom 30.09.2026", "2026-10-01", false),
+        WebDoc("X6", "Dividendengutschrift iShares Core MSCI World", "2025-12-20", false),
+        WebDoc("X7", "Finanzreport Nr. 12 per 01.12.2025", "2026-01-02", false),
+        WebDoc("X8", "Kosteninformation 2024", "2026-02-01", false),
+        WebDoc("X9", "Ertragsgutschrift Werbung", "2026-02-01", true),
+    )
+    val webPackFiles2026 = listOf("Dividendengutschrift/2026-09-20_Dividendengutschrift iShares Core MSCI World.pdf", "Wertpapierabrechnung Kauf/2026-03-10_Wertpapierabrechnung Kauf SAP SE.pdf")
+    val webTaxCsv2026 = "﻿Bereich;Buchungstag;Betrag;Gegenpartei;IBAN;Verwendungszweck;Kategorie;Notiz;Tags\r\nZahlungen an/vom Finanzamt;2026-10-18;-850;Finanzamt Musterstadt;DE88;Einkommensteuer Vorauszahlung;Steuern & Abgaben;;\r\nLohnersatzleistungen (Progressionsvorbehalt);2026-08-19;1450;Landeskreditbank Elterngeldstelle;DE32;Elterngeld Bewilligung;Gehalt & Einkommen;;\r\n\"Kapitalerträge (Zinsen, Dividenden)\";2026-03-20;45,5;comdirect bank AG;;Dividendengutschrift iShares Core MSCI World WKN A0RPWH;Zinsen & Dividenden;;\r\n\"Kapitalerträge (Zinsen, Dividenden)\";2026-06-20;45,5;comdirect bank AG;;Dividendengutschrift iShares Core MSCI World WKN A0RPWH;Zinsen & Dividenden;;\r\n\"Kapitalerträge (Zinsen, Dividenden)\";2026-09-20;45,5;comdirect bank AG;;Dividendengutschrift iShares Core MSCI World WKN A0RPWH;Zinsen & Dividenden;;\r\nKrypto-Börsen;2026-08-19;-500;Bitpanda GmbH;AT35;Einzahlung;Wertpapiere & Sparen;;\r\nKranken- & Pflegeversicherung;2026-08-19;-210,5;Techniker Krankenkasse;DE31;Beitrag freiwillige Versicherung;Versicherungen;;\r\nSpenden & Mitgliedsbeiträge;2026-09-16;-100;UNICEF;DE77;Spende Weihnachten;Spenden;;\r\nUnterhaltszahlungen;2026-08-19;-650;Max Mustermann;DE37;Unterhalt Mai;Überweisungen an Privatpersonen;;\r\nSchulgeld (Privatschule);2026-08-19;-320;Freie Waldorfschule Musterstadt;DE36;Schulgeld Mai;Bildung & Kinder;;\r\nKinderbetreuung;2026-01-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nKinderbetreuung;2026-02-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nKinderbetreuung;2026-03-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nKinderbetreuung;2026-04-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nKinderbetreuung;2026-05-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nKinderbetreuung;2026-06-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nKinderbetreuung;2026-07-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nKinderbetreuung;2026-08-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nKinderbetreuung;2026-09-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nKinderbetreuung;2026-10-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nKinderbetreuung;2026-11-12;-250;Kita Sonnenschein e.V.;DE55;Elternbeitrag Kita;Bildung & Kinder;;\r\nNebenkosten-/Hausgeldabrechnung;2026-08-19;-186,4;Hausverwaltung Schmidt;DE22;Nebenkostenabrechnung 2025 Nachzahlung;Wohnen;;\r\nHandwerkerleistungen (§ 35a Abs. 3 EStG);2026-07-15;-1450;Elektro Meier GmbH;DE66;Rechnung 2025-118 Elektroinstallation;Handwerker & Dienstleistungen;;\r\nFahrtkosten Arbeit (ÖPNV/Bahn);2026-08-19;-58;DB Vertrieb GmbH;DE33;Deutschlandticket Abo;Mobilität & Auto;;\r\n"
+    val webPackFiles2025 = listOf("Depotauszug/2026-01-03_Depotauszug zum 31.12.2025.pdf", "Dividendengutschrift/2025-12-20_Dividendengutschrift iShares Core MSCI World.pdf", "Ex-post-Kosteninformation/2026-03-02_Ex-post-Kosteninformation 2025.pdf", "Finanzreport/2026-01-02_Finanzreport Nr. 12 per 01.12.2025.pdf", "Jahressteuerbescheinigung/2026-02-15_Jahressteuerbescheinigung 2025.pdf", "Steuerliche Mitteilung Vorabpauschale/2026-01-06_Steuerliche Mitteilung Vorabpauschale 2025.pdf")
+    val webDocTypes = listOf(
+        "Finanzreport Nr. 11 per 01.11.2026" to "Finanzreport",
+        "Dividendengutschrift iShares Core MSCI World" to "Dividendengutschrift",
+        "Werbung: Neue Konditionen" to "Werbung: Neue Konditionen",
+        "Jahressteuerbescheinigung 2025" to "Jahressteuerbescheinigung",
+        "Wertpapierabrechnung Kauf SAP SE" to "Wertpapierabrechnung Kauf",
+        "Wertpapierabrechnung Verkauf iShares Core MSCI World IE00B4L5Y983" to "Wertpapierabrechnung Verkauf",
+        "Ex-post-Kosteninformation 2025" to "Ex-post-Kosteninformation",
+        "Steuerliche Mitteilung Vorabpauschale 2025" to "Steuerliche Mitteilung Vorabpauschale",
+        "Depotauszug zum 31.12.2025" to "Depotauszug",
+        "Kontoauszug Nr. 3/2026" to "Kontoauszug",
+        "Ertragsgutschrift ISIN DE0007164600" to "Ertragsgutschrift",
+        "Mitteilung über Kapitalmaßnahme" to "Mitteilung",
+        "Ausschüttung Fonds XY" to "Ausschüttung",
+        "Bestätigung Freistellungsauftrag" to "Bestätigung",
+        "" to "Dokument",
+        "  Hinweis " to "Hinweis",
+        "Kosteninformation für 2025 – Wertpapiere" to "Kosteninformation",
+        "Rechnungsabschluss vom 30.09.2026" to "Rechnungsabschluss",
+        "Ertragsausschüttung Deka 2026" to "Ertragsausschüttung",
+        "Steuerbescheinigung 2025 für Privatkonten" to "Steuerbescheinigung",
+    )
+    val webDocFiles = listOf(
+        Triple("Finanzreport Nr. 11 per 01.11.2026", "2026-11-02", "2026-11-02_Finanzreport Nr. 11 per 01.11.2026.pdf"),
+        Triple("a/b:c*?\"<>|d", "", "ohne-datum_a-b-c-d.pdf"),
+        Triple("", "2026-01-01", "2026-01-01_Dokument.html"),
+        Triple("  Viel   Platz  ", "2026-05-05", "2026-05-05_Viel Platz.pdf"),
+        Triple("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "2026-01-02", "2026-01-02_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.pdf"),
+    )
+    // dividends last12=18200
+    val webDivMonths = listOf(Triple("2026-01", 0L, 0L), Triple("2026-02", 0L, 0L), Triple("2026-03", 4550L, 0L), Triple("2026-04", 0L, 0L), Triple("2026-05", 0L, 0L), Triple("2026-06", 4550L, 0L), Triple("2026-07", 0L, 0L), Triple("2026-08", 0L, 0L), Triple("2026-09", 4550L, 0L), Triple("2026-10", 0L, 0L), Triple("2026-11", 0L, 0L), Triple("2026-12", 0L, 4550L), Triple("2027-01", 0L, 0L), Triple("2027-02", 0L, 0L), Triple("2027-03", 0L, 4550L), Triple("2027-04", 0L, 0L), Triple("2027-05", 0L, 0L), Triple("2027-06", 0L, 4550L), Triple("2027-07", 0L, 0L), Triple("2027-08", 0L, 0L), Triple("2027-09", 0L, 4550L), Triple("2027-10", 0L, 0L), Triple("2027-11", 0L, 0L), Triple("2027-12", 0L, 0L))
+    val webDivUpcoming = listOf(WebIncome("2026-12-20", 4550L, "iShares Core MSCI World", "Dividende/Ausschüttung"), WebIncome("2027-03-20", 4550L, "iShares Core MSCI World", "Dividende/Ausschüttung"), WebIncome("2027-06-20", 4550L, "iShares Core MSCI World", "Dividende/Ausschüttung"), WebIncome("2027-09-20", 4550L, "iShares Core MSCI World", "Dividende/Ausschüttung"))
+    val webDivReceived = listOf(WebIncome("2026-09-20", 4550L, "iShares Core MSCI World", "Dividende/Ausschüttung"), WebIncome("2026-06-20", 4550L, "iShares Core MSCI World", "Dividende/Ausschüttung"), WebIncome("2026-03-20", 4550L, "iShares Core MSCI World", "Dividende/Ausschüttung"), WebIncome("2025-12-20", 4550L, "iShares Core MSCI World", "Dividende/Ausschüttung"))
+    // fsa1000 income=13650 used=13650 rest=86350 exceeded=false
+    // fsa100 income=13650 used=10000 rest=0 exceeded=true
+    // cost2026 total=-5390 items=11
+    val webCostKinds2026 = listOf("Kontoführung" to -5390L)
+    // cost2025 total=-980 items=2
+    val webCostKinds2025 = listOf("Kontoführung" to -980L)
+    val webIncomeCases = listOf(
+        WebIncomeCase("comdirect bank AG", "Dividendengutschrift iShares Core MSCI World WKN A0RPWH", "Kupon/Dividende", "iShares Core MSCI World", "Dividende/Ausschüttung"),
+        WebIncomeCase("comdirect bank AG", "Ertragsgutschrift ISIN IE00B4L5Y983 Stk. 120 per 15.03.2026", "Übertrag / Überweisung", "comdirect bank AG", "Dividende/Ausschüttung"),
+        WebIncomeCase("comdirect bank AG", "Zinsgutschrift", "Abschluss", "comdirect bank AG", "Zinsen"),
+        WebIncomeCase("comdirect bank AG", "Habenzinsen 01.01.-31.03.2026", "Abschluss", "Habenzinsen", "Zinsen"),
+        WebIncomeCase("Bundesrepublik", "Kupon 2,5% Bundesanleihe 2030", "Übertrag / Überweisung", "% Bundesanleihe", "Dividende/Ausschüttung"),
+        WebIncomeCase("comdirect bank AG", "", "Kupon/Dividende", "comdirect bank AG", "Dividende/Ausschüttung"),
+        WebIncomeCase("", "", "Kupon/Dividende", "Kapitalertrag", "Dividende/Ausschüttung"),
+        WebIncomeCase("Fonds AG", "Ausschüttung Zinsfonds", "Übertrag / Überweisung", "Zinsfonds", "Dividende/Ausschüttung"),
+    )
+    // vorab bz=2.53 rest=863.5 vp=25680 taxable=17976 tax=0 rows=IE00B4L5Y983:20367:0.3:14257,IE00BKM4GZ66:5313:0.3:3719
+    // vorab bz=2.29 rest=0 vp=23244 taxable=16270 tax=4291 rows=IE00B4L5Y983:18435:0.3:12904,IE00BKM4GZ66:4809:0.3:3366
+    // vorab bz=3.1 rest=50 vp=31465 taxable=22025 tax=4490 rows=IE00B4L5Y983:24955:0.3:17468,IE00BKM4GZ66:6510:0.3:4557
+    val webAllocPlain = WebAllocation(listOf(WebSlice("ETF", 1450000L, 88.95705521472392), WebSlice("Aktie", 180000L, 11.042944785276074)), listOf(WebSlice("Welt (gemischt)", 1150000L, 70.5521472392638), WebSlice("Schwellenländer", 300000L, 18.404907975460123), WebSlice("Deutschland", 180000L, 11.042944785276074)), listOf(WebSlice("breit gestreut", 1450000L, 88.95705521472392), WebSlice("nicht zugeordnet", 180000L, 11.042944785276074)), listOf(), 0.0)
+    val webAllocTargets = WebAllocation(listOf(WebSlice("ETF", 1450000L, 88.95705521472392), WebSlice("Aktie", 180000L, 11.042944785276074)), listOf(WebSlice("Welt (gemischt)", 1150000L, 70.5521472392638), WebSlice("Asien/Pazifik", 300000L, 18.404907975460123), WebSlice("Deutschland", 180000L, 11.042944785276074)), listOf(WebSlice("breit gestreut", 1450000L, 88.95705521472392), WebSlice("Technologie", 180000L, 11.042944785276074)), listOf(WebHint("Welt (gemischt)", 60.0, 70.5521472392638, -10.552147239263803, -172000L), WebHint("Schwellenländer", 30.0, 0.0, 30.0, 489000L), WebHint("Asien/Pazifik", 0.0, 18.404907975460123, -18.404907975460123, -300000L)), 100.0)
+    val webPositions = listOf(
+        WebPos("iShares Core MSCI World UCITS ETF", "IE00B4L5Y983", "ETF", "Welt (gemischt)", "ETF", true, 0.3),
+        WebPos("iShares Core MSCI EM IMI UCITS ETF", "IE00BKM4GZ66", "ETF", "Schwellenländer", "ETF", true, 0.3),
+        WebPos("Xtrackers DAX UCITS ETF", "LU0274211480", "ETF", "Deutschland", "ETF", true, 0.3),
+        WebPos("iShares Core EURO STOXX 50", "IE0008471009", "ETF", "Europa", "ETF", true, 0.3),
+        WebPos("iShares Core S&P 500 UCITS ETF", "IE00B5BMR087", "ETF", "Nordamerika", "ETF", true, 0.3),
+        WebPos("Vanguard FTSE Japan", "IE00B95PGT31", "ETF", "Asien/Pazifik", "ETF", true, 0.3),
+        WebPos("Xtrackers MSCI China", "LU0514695690", "ETF", "Schwellenländer", "ETF", true, 0.3),
+        WebPos("iShares Global Clean Energy", "IE00B1XNHC34", "ETF", "Welt (gemischt)", "ETF", true, 0.3),
+        WebPos("Apple Inc.", "US0378331005", "SHARE", "Nordamerika", "Aktie", false, 0.3),
+        WebPos("Nestlé SA", "CH0038863350", "SHARE", "Europa", "Aktie", false, 0.3),
+        WebPos("Toyota", "JP3633400001", "SHARE", "Asien/Pazifik", "Aktie", false, 0.3),
+        WebPos("Vale", "BRVALEACNOR0", "SHARE", "Schwellenländer", "Aktie", false, 0.3),
+        WebPos("Unbekannt AG", "XS1234567890", "", "Sonstige", "Aktie", false, 0.3),
+        WebPos("Deka Immobilien Europa", "DE0009809566", "FUND", "Europa", "Fonds", true, 0.6),
+        WebPos("Some Bond 2030", "DE0001102580", "BOND", "Deutschland", "Anleihe", false, 0.0),
+        WebPos("Gold ETC", "DE000A0S9GB0", "ETC", "Welt (gemischt)", "Zertifikat/ETC", true, 0.3),
+        WebPos("Turbo Call DAX", "DE000HG1ABC1", "WARRANT", "Deutschland", "Zertifikat/ETC", false, 0.3),
+        WebPos("ARERO Der Weltfonds", "LU0360863863", "FUND", "Welt (gemischt)", "Fonds", true, 0.3),
+        WebPos("iShares Global Aggregate Bond", "IE00B3F81409", "ETF", "Welt (gemischt)", "ETF", true, 0.0),
+        WebPos("Amundi Multi-Asset Portfolio", "LU1234567890", "FUND", "Welt (gemischt)", "Fonds", true, 0.15),
+        WebPos("Tesla", "US88160R1014", "STOCK", "Nordamerika", "Aktie", false, 0.3),
+        WebPos("xyz", "", "", "Sonstige", "Aktie", false, 0.3),
+        WebPos("Allianz Rentenfonds", "DE0008471400", "", "Welt (gemischt)", "Fonds", true, 0.0),
+        WebPos("US Treasury Bond ETF", "IE00BYZ28V50", "ETF", "Nordamerika", "ETF", true, 0.0),
+    )
 }

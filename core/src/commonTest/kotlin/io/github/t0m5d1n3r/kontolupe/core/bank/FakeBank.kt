@@ -80,9 +80,27 @@ class FakeBank {
                   {"positionId":"P1","wkn":"A0RPWH","quantity":{"value":"120.5","unit":"XXX"},"currentValue":{"value":"11500","unit":"EUR"},"purchaseValue":{"value":"9000","unit":"EUR"},"profitLossPrevDayAbs":{"value":"35.1","unit":"EUR"},"instrument":{"name":"iShares Core MSCI World UCITS ETF","isin":"IE00B4L5Y983","wkn":"A0RPWH","staticData":{"instrumentType":"ETF"}}}
                 ]}""",
             )
+            "/messages/clients/user/v2/documents" in url -> when {
+                rejectLargeDocPages && "paging-count=500" in url -> HttpResponse(422, body = "{}")
+                else -> data(
+                    """{"paging":{"index":0,"matches":2},"values":[
+                      {"documentId":"DOC1","name":"Finanzreport Nr. 11 per 01.11.2026","dateCreation":"2026-11-02","mimeType":"application/pdf","advertisement":false,"documentMetaData":{"alreadyRead":false}},
+                      {"documentId":"DOC2","name":"Werbung","dateCreation":"2026-10-01","mimeType":"text/html","advertisement":true,"documentMetaData":{"alreadyRead":true}}
+                    ]}""",
+                )
+            }
+            "/messages/v2/documents/" in url ->
+                if (documentNeedsTan) {
+                    HttpResponse(200, headers = mapOf("x-once-authentication-info" to """{"id":"CH9","typ":"P_TAN_PUSH"}"""), body = "{}")
+                } else {
+                    HttpResponse(200, bytes = "%PDF-1.4 ${url.substringAfterLast('/')}".encodeToByteArray())
+                }
             else -> HttpResponse(404, body = "{}")
         }
     }
+
+    var rejectLargeDocPages = false
+    var documentNeedsTan = false
 
     private fun data(body: String) = if (dataStatus == 200) HttpResponse(200, body = body) else HttpResponse(dataStatus, body = "{}")
 

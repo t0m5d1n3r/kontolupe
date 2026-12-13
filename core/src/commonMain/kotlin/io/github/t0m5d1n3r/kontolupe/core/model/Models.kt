@@ -87,8 +87,33 @@ data class Position(
     val currentValue: Money,
     val purchaseValue: Money,
     val changeToday: Money,
+    /** Wertpapierart, wie die Bank sie liefert (z. B. „ETF“, „SHARE“, „FUND“, „CERTIFICATE“); leer, wenn unbekannt. */
+    val instrumentType: String = "",
+    /** Aktueller Kurs je Stück, falls die Bank ihn liefert. */
+    val price: Money? = null,
 ) {
     val profitLoss: Money get() = currentValue - purchaseValue
+
+    /** Gewinn/Verlust im Verhältnis zum Einstand (0.25 = +25 %), null ohne Einstand. */
+    val profitLossRatio: Double? get() = if (purchaseValue.cents == 0L) null else profitLoss.cents.toDouble() / purchaseValue.cents
+
+    /** Wertpapierart als Text für die Auswertungen (wie `instrument.staticData.instrumentType` der Bank). */
+    val typeText: String get() = instrumentType.ifEmpty { if (type == InstrumentType.OTHER) "" else type.name }
+}
+
+/** Dokument aus der comdirect-Postbox (nur die Angaben der Liste, ohne Inhalt). */
+data class PostboxDocument(
+    val id: String,
+    val name: String,
+    /** Erstellungsdatum, null wenn die Bank keins liefert. */
+    val created: LocalDate?,
+    /** „application/pdf“ oder „text/html“. */
+    val mimeType: String,
+    val advertisement: Boolean = false,
+    /** Noch nicht gelesen (laut Bank). */
+    val unread: Boolean = false,
+) {
+    val isHtml: Boolean get() = mimeType.equals("text/html", ignoreCase = true)
 }
 
 /** Alles, was die App für die Anzeige braucht: aus der Bank oder aus den Demo-Daten. */
