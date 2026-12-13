@@ -13,7 +13,6 @@
     <string name="tab_more">Daha fazla</string>
     <string name="chip_demo">Demo</string>
     <string name="chip_test_bank">Test bankası</string>
-    <string name="planning_placeholder">Bütçeler, tahmin ve hedefler 2. aşamada gelecek.</string>
 
     <string name="welcome_title">Kontolupe’ye hoş geldiniz</string>
     <string name="welcome_intro">Kontolupe, comdirect hesaplarınızı, hesap hareketlerinizi ve portföyünüzü telefonda anlaşılır biçimde gösterir.</string>
@@ -188,4 +187,164 @@
     <string name="op_transactions">Hareketler</string>
     <string name="op_pending_transactions">Bekleyen hareketler</string>
     <string name="op_other">Sorgu</string>
+
+    <string name="planning_categories">Kategoriler</string>
+    <string name="planning_budgets">Bütçeler</string>
+    <string name="planning_radar">Radar</string>
+    <string name="planning_forecast">Tahmin</string>
+    <string name="planning_goals">Hedefler</string>
+    <string name="planning_no_data">Henüz hesap hareketi yüklenmedi. Veriler yüklenir yüklenmez planlamanız burada görünür.</string>
+    <string name="planning_loading">Hesap hareketleri değerlendiriliyor …</string>
+    <string name="planning_radar_title">Abonelik ve sözleşme radarı</string>
+    <string name="planning_goals_title">Birikim hedefleri</string>
+
+    <string name="categories_prev_month">Önceki ay</string>
+    <string name="categories_next_month">Sonraki ay</string>
+    <string name="categories_none">Bu ay hesap hareketi yok.</string>
+    <string name="categories_hint">Hareketleri görmek için bir kategoriye dokunun. Kendi hesaplarınız arasındaki aktarımlar ayrı gösterilir.</string>
+    <string name="categories_expenses_title">Kategoriye göre giderler</string>
+    <string name="categories_income_title">Kategoriye göre gelirler</string>
+    <plurals name="categories_count">
+        <item quantity="one">%d hareket</item>
+        <item quantity="other">%d hareket</item>
+    </plurals>
+    <string name="rules_title">Kendi kurallarım</string>
+    <string name="rules_text">Kendi kurallarınız yerleşik eşleştirmeden önce kontrol edilir. Anahtar kelimeleri virgülle ayırın; 6 harften kısa kelimeler yalnızca kelime başında eşleşir.</string>
+    <string name="rules_empty">Henüz kendi kuralınız yok.</string>
+    <string name="rules_add">Kural ekle</string>
+    <string name="rule_dialog_title">Kategori kuralı</string>
+    <string name="rule_category">Kategori</string>
+    <string name="rule_keywords">Anahtar kelimeler</string>
+    <string name="rule_keywords_hint">örn. fırın yılmaz, spor salonu</string>
+    <string name="rule_applies">Geçerli olduğu yer</string>
+    <string name="rule_dir_all">Gelir ve giderler</string>
+    <string name="rule_dir_out">Yalnızca giderler</string>
+    <string name="rule_dir_in">Yalnızca gelirler</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_delete">Sil</string>
+    <string name="amount_invalid">Lütfen 0’dan büyük bir tutar girin.</string>
+
+    <string name="budgets_title">Bütçeler: %1$s</string>
+    <string name="budgets_text" formatted="false">Kategori başına aylık sınır. Yeşil: plana uygun. Sarı: %80’den itibaren veya tahmin bütçeyi belirgin şekilde aşarsa. Kırmızı: aşıldı.</string>
+    <string name="budgets_add">Bütçe ekle</string>
+    <string name="budgets_without">Bütçesiz giderler</string>
+    <string name="budgets_empty">Henüz gider yok.</string>
+    <string name="budget_dialog_title">Aylık bütçe</string>
+    <string name="budget_limit">Aylık sınır</string>
+    <string name="budget_spent">%2$s bütçenin %1$s kadarı harcandı</string>
+    <string name="budget_projection">Ay sonu tahmini: %1$s</string>
+    <string name="budget_previous">Önceki ay: %1$s</string>
+    <string name="budget_last_year">Geçen yılın aynı ayı: %1$s</string>
+    <string name="budget_level_green">Plana uygun</string>
+    <string name="budget_level_yellow">Sınırda</string>
+    <string name="budget_level_red">Aşıldı</string>
+
+    <string name="radar_text">Sabit tutarlardaki fiyat artışlarını, yeni veya gelmeyen düzenli ödemeleri, olası çift tahsilatları (son 60 gün) ve ilk kez görülen otomatik ödeme alıcılarını tespit eder.</string>
+    <string name="radar_none">Olağandışı bir şey yok: fiyat artışı, çift tahsilat veya yeni otomatik ödeme alıcısı bulunmadı.</string>
+    <string name="radar_price">Fiyat artışı: %1$s → %2$s (+%3$s, yılda ≈ %4$s fazla)</string>
+    <string name="radar_cheaper">Ucuzladı: %1$s → %2$s</string>
+    <string name="radar_new">Yeni düzenli ödeme (%1$s, %2$s), %3$s tarihinden beri</string>
+    <string name="radar_new_approx">Yeni düzenli ödeme (%1$s, yaklaşık %2$s), %3$s tarihinden beri</string>
+    <string name="radar_missing">Beklenen ödeme (%1$s, vadesi yaklaşık %2$s) gelmedi – iptal mi edildi, değişti mi?</string>
+    <string name="radar_double">Olası çift tahsilat: %2$s ve %3$s tarihlerinde 2 × %1$s</string>
+    <string name="radar_creditor">%1$s tarihinden beri yeni otomatik ödeme alıcısı (%2$s) – tanıyor musunuz?</string>
+    <string name="radar_show">Hareketleri göster</string>
+    <string name="recurring_title">Düzenli ödemeler</string>
+    <plurals name="recurring_summary">
+        <item quantity="one">%1$d düzenli ödeme tespit edildi, toplam ayda %2$s.</item>
+        <item quantity="other">%1$d düzenli ödeme tespit edildi, toplam ayda %2$s.</item>
+    </plurals>
+    <string name="recurring_detail">%1$s · %2$s · sonraki yaklaşık %3$s</string>
+    <string name="recurring_per_month_hint">Sağdaki tutarlar bir aya göre hesaplanmıştır. Hareketleri görmek için bir ödemeye dokunun.</string>
+    <string name="interval_weekly">haftalık</string>
+    <string name="interval_monthly">aylık</string>
+    <string name="interval_quarterly">üç aylık</string>
+    <string name="interval_half_yearly">altı aylık</string>
+    <string name="interval_yearly">yıllık</string>
+
+    <string name="forecast_title">Ay sonunda beklenen bakiye</string>
+    <string name="forecast_today">Bugün %1$s · en düşük seviye %2$s</string>
+    <string name="forecast_explain" tools:ignore="PluralsCandidate">Bilinen gelirler %1$s, düzenli giderler %2$s, değişken giderler günde yaklaşık %3$s × %4$d gün = %5$s (son 90 günün ortalaması).</string>
+    <string name="forecast_basis">Tüm hesapların bakiyesine ve tespit edilen düzenli ödemelere dayanır.</string>
+    <string name="forecast_events">Ay sonuna kadar beklenen hareketler</string>
+    <string name="forecast_no_events">Ay sonuna kadar bilinen başka düzenli hareket yok.</string>
+    <string name="forecast_chart">Beklenen bakiye grafiği: bugün %1$s, ay sonunda %2$s, en düşük seviye %3$s</string>
+
+    <string name="goals_text">Bir hedef bir hesaba (örn. vadesiz tasarruf hesabı) bağlıysa, o hesabın bakiyesi ilerleme sayılır. Aksi halde biriktirilen tutarı kendiniz girersiniz.</string>
+    <string name="goals_empty">Henüz birikim hedefi yok.</string>
+    <string name="goals_add">Birikim hedefi ekle</string>
+    <string name="goal_dialog_title">Birikim hedefi</string>
+    <string name="goal_name">Ad, örn. tatil</string>
+    <string name="goal_target">Hedef tutar</string>
+    <string name="goal_account">İlerleme kaynağı</string>
+    <string name="goal_manual">Elle girilir</string>
+    <string name="goal_saved">Şimdiye kadar biriktirilen</string>
+    <string name="goal_deadline">Hedef tarih (isteğe bağlı)</string>
+    <string name="goal_deadline_pick">Tarih seç</string>
+    <string name="goal_deadline_none">Tarih yok</string>
+    <string name="goal_progress">%1$s / %2$s</string>
+    <string name="goal_linked">Bağlı hesap: %1$s</string>
+    <string name="goal_manual_note">Tutar elle girildi</string>
+    <string name="goal_deadline_label">Hedef tarih: %1$s</string>
+    <string name="goal_done">Ulaşıldı!</string>
+    <plurals name="goal_needed">
+        <item quantity="one">Gereken: ayda %1$s (%2$d ay)</item>
+        <item quantity="other">Gereken: ayda %1$s (%2$d ay)</item>
+    </plurals>
+    <string name="goal_missing">Eksik tutar: %1$s</string>
+    <string name="goal_delete_title">“%1$s” birikim hedefi silinsin mi?</string>
+
+    <string name="transactions_filter_clear">Tüm hareketleri göster</string>
+    <string name="transactions_filter_empty">Eşleşen hareket yok.</string>
+    <string name="demo_goal_name">Tatil</string>
+
+    <string name="cat_salary">Maaş ve gelir</string>
+    <string name="cat_benefits">Çocuk parası ve sosyal yardımlar</string>
+    <string name="cat_interest">Faiz ve temettü</string>
+    <string name="cat_tax_refund">Vergi iadesi</string>
+    <string name="cat_refunds">İadeler ve geri ödemeler</string>
+    <string name="cat_rental_income">Kira gelirleri</string>
+    <string name="cat_private_sales">Satışlar (bireysel)</string>
+    <string name="cat_own_transfer">Aktarım (kendi hesaplar)</string>
+    <string name="cat_investing">Menkul kıymetler ve birikim</string>
+    <string name="cat_taxes">Vergiler ve harçlar</string>
+    <string name="cat_housing">Konut</string>
+    <string name="cat_utilities">Enerji ve su</string>
+    <string name="cat_phone">Telefon ve internet</string>
+    <string name="cat_insurance">Sigortalar</string>
+    <string name="cat_health">Sağlık</string>
+    <string name="cat_groceries">Gıda ve drogeri</string>
+    <string name="cat_restaurants">Restoran ve kafe</string>
+    <string name="cat_mobility">Ulaşım ve araç</string>
+    <string name="cat_online">Online alışveriş</string>
+    <string name="cat_clothing">Giyim ve ayakkabı</string>
+    <string name="cat_electronics">Elektronik ve teknoloji</string>
+    <string name="cat_household">Ev, mobilya ve yapı market</string>
+    <string name="cat_subscriptions">Abonelikler ve medya</string>
+    <string name="cat_leisure">Boş zaman, spor ve seyahat</string>
+    <string name="cat_education">Eğitim ve çocuklar</string>
+    <string name="cat_pets">Evcil hayvan</string>
+    <string name="cat_donations">Bağışlar</string>
+    <string name="cat_loans">Kredi ve finansman</string>
+    <string name="cat_bank_fees">Banka ücretleri</string>
+    <string name="cat_cash">Nakit</string>
+    <string name="cat_paypal">PayPal (satıcı bilinmiyor)</string>
+    <string name="cat_personal_care">Kişisel bakım ve kuaför</string>
+    <string name="cat_advice">Hukuk ve vergi danışmanlığı</string>
+    <string name="cat_authorities">Resmi daireler ve harçlar</string>
+    <string name="cat_clubs">Dernekler ve aidatlar</string>
+    <string name="cat_tradespeople">Ustalar ve hizmetler</string>
+    <string name="cat_shopping_other">Alışveriş (diğer mağazalar)</string>
+    <string name="cat_invoices_income">Fatura / serbest çalışma gelirleri</string>
+    <string name="cat_gifts">Hediyeler ve özel</string>
+    <string name="cat_to_persons">Kişilere yapılan havaleler</string>
+    <string name="cat_from_persons">Kişilerden gelen para</string>
+    <string name="cat_from_companies">Şirket ve kurumlardan ödemeler</string>
+    <string name="cat_bills">Faturalar ve sözleşmeler (diğer)</string>
+    <string name="cat_other_in">Diğer gelirler</string>
+    <string name="cat_other_out">Diğer giderler</string>
+    <string name="kind_card">Kartla ödeme</string>
+    <string name="kind_debit">Otomatik ödeme talimatı</string>
+    <string name="kind_standing">Düzenli ödeme talimatı</string>
+    <string name="kind_transfer">Havale</string>
 </resources>

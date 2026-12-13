@@ -13,7 +13,6 @@
     <string name="tab_more">Plus</string>
     <string name="chip_demo">Démo</string>
     <string name="chip_test_bank">Banque test</string>
-    <string name="planning_placeholder">Budgets, prévisions et objectifs arriveront à l’étape 2.</string>
 
     <string name="welcome_title">Bienvenue dans Kontolupe</string>
     <string name="welcome_intro">Kontolupe affiche clairement vos comptes comdirect, vos opérations et votre portefeuille sur votre téléphone.</string>
@@ -189,4 +188,167 @@
     <string name="op_transactions">Opérations</string>
     <string name="op_pending_transactions">Opérations en attente</string>
     <string name="op_other">Requête</string>
+
+    <string name="planning_categories">Catégories</string>
+    <string name="planning_budgets">Budgets</string>
+    <string name="planning_radar">Radar</string>
+    <string name="planning_forecast">Prévision</string>
+    <string name="planning_goals">Objectifs</string>
+    <string name="planning_no_data">Aucune opération chargée pour le moment. Votre planification s’affichera ici dès que les données seront chargées.</string>
+    <string name="planning_loading">Analyse des opérations …</string>
+    <string name="planning_radar_title">Radar des abonnements et contrats</string>
+    <string name="planning_goals_title">Objectifs d’épargne</string>
+
+    <string name="categories_prev_month">Mois précédent</string>
+    <string name="categories_next_month">Mois suivant</string>
+    <string name="categories_none">Aucune opération ce mois-ci.</string>
+    <string name="categories_hint">Touchez une catégorie pour voir ses opérations. Les virements entre vos propres comptes sont présentés à part.</string>
+    <string name="categories_expenses_title">Dépenses par catégorie</string>
+    <string name="categories_income_title">Revenus par catégorie</string>
+    <plurals name="categories_count">
+        <item quantity="one">%d opération</item>
+        <item quantity="many">%d opérations</item>
+        <item quantity="other">%d opérations</item>
+    </plurals>
+    <string name="rules_title">Règles personnelles</string>
+    <string name="rules_text">Les règles personnelles sont vérifiées avant l’attribution intégrée. Séparez les mots-clés par des virgules ; les mots de moins de 6 lettres ne correspondent qu’en début de mot.</string>
+    <string name="rules_empty">Aucune règle personnelle pour le moment.</string>
+    <string name="rules_add">Ajouter une règle</string>
+    <string name="rule_dialog_title">Règle de catégorie</string>
+    <string name="rule_category">Catégorie</string>
+    <string name="rule_keywords">Mots-clés</string>
+    <string name="rule_keywords_hint">p. ex. boulangerie martin, fitness</string>
+    <string name="rule_applies">S’applique à</string>
+    <string name="rule_dir_all">Revenus et dépenses</string>
+    <string name="rule_dir_out">Dépenses uniquement</string>
+    <string name="rule_dir_in">Revenus uniquement</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="amount_invalid">Veuillez saisir un montant supérieur à 0.</string>
+
+    <string name="budgets_title">Budgets de %1$s</string>
+    <string name="budgets_text" formatted="false">Plafond mensuel par catégorie. Vert : dans les clous. Jaune : à partir de 80 % ou si la projection dépasse nettement le budget. Rouge : dépassé.</string>
+    <string name="budgets_add">Ajouter un budget</string>
+    <string name="budgets_without">Dépenses sans budget</string>
+    <string name="budgets_empty">Aucune dépense pour le moment.</string>
+    <string name="budget_dialog_title">Budget mensuel</string>
+    <string name="budget_limit">Plafond par mois</string>
+    <string name="budget_spent">%1$s dépensés sur %2$s</string>
+    <string name="budget_projection">Projection pour le mois : %1$s</string>
+    <string name="budget_previous">Mois précédent : %1$s</string>
+    <string name="budget_last_year">Même mois l’an dernier : %1$s</string>
+    <string name="budget_level_green">Dans les clous</string>
+    <string name="budget_level_yellow">Serré</string>
+    <string name="budget_level_red">Dépassé</string>
+
+    <string name="radar_text">Détecte les hausses de prix sur les montants fixes, les paiements récurrents nouveaux ou manquants, les doubles prélèvements possibles (60 derniers jours) et les nouveaux créanciers de prélèvement.</string>
+    <string name="radar_none">Rien d’inhabituel : aucune hausse de prix, aucun double prélèvement ni nouveau créancier.</string>
+    <string name="radar_price">Hausse de prix : %1$s → %2$s (+%3$s, ≈ %4$s de plus par an)</string>
+    <string name="radar_cheaper">Moins cher : %1$s → %2$s</string>
+    <string name="radar_new">Nouveau paiement récurrent (%1$s, %2$s) depuis le %3$s</string>
+    <string name="radar_new_approx">Nouveau paiement récurrent (%1$s, env. %2$s) depuis le %3$s</string>
+    <string name="radar_missing">Paiement attendu (%1$s, prévu vers le %2$s) non effectué – résilié ou modifié ?</string>
+    <string name="radar_double">Double prélèvement possible : 2 × %1$s le %2$s et le %3$s</string>
+    <string name="radar_creditor">Nouveau créancier de prélèvement depuis le %1$s (%2$s) – le connaissez-vous ?</string>
+    <string name="radar_show">Voir les opérations</string>
+    <string name="recurring_title">Paiements récurrents</string>
+    <plurals name="recurring_summary">
+        <item quantity="one">%1$d paiement récurrent détecté, soit %2$s par mois au total.</item>
+        <item quantity="many">%1$d paiements récurrents détectés, soit %2$s par mois au total.</item>
+        <item quantity="other">%1$d paiements récurrents détectés, soit %2$s par mois au total.</item>
+    </plurals>
+    <string name="recurring_detail">%1$s · %2$s · prochain vers le %3$s</string>
+    <string name="recurring_per_month_hint">Montants de droite ramenés à un mois. Touchez un paiement pour voir ses opérations.</string>
+    <string name="interval_weekly">hebdomadaire</string>
+    <string name="interval_monthly">mensuel</string>
+    <string name="interval_quarterly">trimestriel</string>
+    <string name="interval_half_yearly">semestriel</string>
+    <string name="interval_yearly">annuel</string>
+
+    <string name="forecast_title">Solde prévu en fin de mois</string>
+    <string name="forecast_today">Aujourd’hui %1$s · point le plus bas %2$s</string>
+    <string name="forecast_explain" tools:ignore="PluralsCandidate">Revenus connus %1$s, dépenses récurrentes %2$s, dépenses variables env. %3$s par jour × %4$d jours = %5$s (moyenne des 90 derniers jours).</string>
+    <string name="forecast_basis">Basé sur le solde de tous les comptes et les paiements récurrents détectés.</string>
+    <string name="forecast_events">Opérations attendues d’ici la fin du mois</string>
+    <string name="forecast_no_events">Plus aucune opération récurrente connue d’ici la fin du mois.</string>
+    <string name="forecast_chart">Graphique du solde prévu : aujourd’hui %1$s, en fin de mois %2$s, point le plus bas %3$s</string>
+
+    <string name="goals_text">Si un objectif est lié à un compte (p. ex. compte d’épargne), son solde compte comme progression. Sinon, vous saisissez vous-même le montant épargné.</string>
+    <string name="goals_empty">Aucun objectif d’épargne pour le moment.</string>
+    <string name="goals_add">Ajouter un objectif</string>
+    <string name="goal_dialog_title">Objectif d’épargne</string>
+    <string name="goal_name">Nom, p. ex. vacances</string>
+    <string name="goal_target">Montant visé</string>
+    <string name="goal_account">Progression issue de</string>
+    <string name="goal_manual">Saisie manuelle</string>
+    <string name="goal_saved">Déjà épargné</string>
+    <string name="goal_deadline">Date cible (facultatif)</string>
+    <string name="goal_deadline_pick">Choisir une date</string>
+    <string name="goal_deadline_none">Sans date</string>
+    <string name="goal_progress">%1$s sur %2$s</string>
+    <string name="goal_linked">Lié à %1$s</string>
+    <string name="goal_manual_note">Montant saisi manuellement</string>
+    <string name="goal_deadline_label">Date cible : %1$s</string>
+    <string name="goal_done">Atteint !</string>
+    <plurals name="goal_needed">
+        <item quantity="one">Nécessaire : %1$s par mois (%2$d mois)</item>
+        <item quantity="many">Nécessaire : %1$s par mois (%2$d mois)</item>
+        <item quantity="other">Nécessaire : %1$s par mois (%2$d mois)</item>
+    </plurals>
+    <string name="goal_missing">Il manque encore %1$s</string>
+    <string name="goal_delete_title">Supprimer l’objectif « %1$s » ?</string>
+
+    <string name="transactions_filter_clear">Afficher toutes les opérations</string>
+    <string name="transactions_filter_empty">Aucune opération correspondante.</string>
+    <string name="demo_goal_name">Vacances</string>
+
+    <string name="cat_salary">Salaire et revenus</string>
+    <string name="cat_benefits">Allocations familiales et prestations sociales</string>
+    <string name="cat_interest">Intérêts et dividendes</string>
+    <string name="cat_tax_refund">Remboursement d’impôts</string>
+    <string name="cat_refunds">Remboursements</string>
+    <string name="cat_rental_income">Revenus locatifs</string>
+    <string name="cat_private_sales">Ventes (particulier)</string>
+    <string name="cat_own_transfer">Virement (comptes personnels)</string>
+    <string name="cat_investing">Titres et épargne</string>
+    <string name="cat_taxes">Impôts et taxes</string>
+    <string name="cat_housing">Logement</string>
+    <string name="cat_utilities">Énergie et eau</string>
+    <string name="cat_phone">Téléphone et internet</string>
+    <string name="cat_insurance">Assurances</string>
+    <string name="cat_health">Santé</string>
+    <string name="cat_groceries">Alimentation et droguerie</string>
+    <string name="cat_restaurants">Restaurants et cafés</string>
+    <string name="cat_mobility">Mobilité et voiture</string>
+    <string name="cat_online">Achats en ligne</string>
+    <string name="cat_clothing">Vêtements et chaussures</string>
+    <string name="cat_electronics">Électronique et technique</string>
+    <string name="cat_household">Maison, meubles et bricolage</string>
+    <string name="cat_subscriptions">Abonnements et médias</string>
+    <string name="cat_leisure">Loisirs, sport et voyages</string>
+    <string name="cat_education">Éducation et enfants</string>
+    <string name="cat_pets">Animaux</string>
+    <string name="cat_donations">Dons</string>
+    <string name="cat_loans">Crédit et financement</string>
+    <string name="cat_bank_fees">Frais bancaires</string>
+    <string name="cat_cash">Espèces</string>
+    <string name="cat_paypal">PayPal (commerçant inconnu)</string>
+    <string name="cat_personal_care">Soins et coiffeur</string>
+    <string name="cat_advice">Conseil juridique et fiscal</string>
+    <string name="cat_authorities">Administrations et frais</string>
+    <string name="cat_clubs">Associations et cotisations</string>
+    <string name="cat_tradespeople">Artisans et services</string>
+    <string name="cat_shopping_other">Achats (autres magasins)</string>
+    <string name="cat_invoices_income">Revenus de factures / activité indépendante</string>
+    <string name="cat_gifts">Cadeaux et privé</string>
+    <string name="cat_to_persons">Virements à des particuliers</string>
+    <string name="cat_from_persons">Argent reçu de particuliers</string>
+    <string name="cat_from_companies">Paiements d’entreprises et d’institutions</string>
+    <string name="cat_bills">Factures et contrats (autres)</string>
+    <string name="cat_other_in">Autres revenus</string>
+    <string name="cat_other_out">Autres dépenses</string>
+    <string name="kind_card">Paiement par carte</string>
+    <string name="kind_debit">Prélèvement</string>
+    <string name="kind_standing">Virement permanent</string>
+    <string name="kind_transfer">Virement</string>
 </resources>

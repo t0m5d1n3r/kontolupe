@@ -13,7 +13,6 @@
     <string name="tab_more">Meer</string>
     <string name="chip_demo">Demo</string>
     <string name="chip_test_bank">Testbank</string>
-    <string name="planning_placeholder">Budgetten, prognose en doelen volgen in fase 2.</string>
 
     <string name="welcome_title">Welkom bij Kontolupe</string>
     <string name="welcome_intro">Kontolupe toont je comdirect-rekeningen, transacties en effectenrekening overzichtelijk op je telefoon.</string>
@@ -188,4 +187,164 @@
     <string name="op_transactions">Transacties</string>
     <string name="op_pending_transactions">Reserveringen</string>
     <string name="op_other">Ophalen</string>
+
+    <string name="planning_categories">Categorieën</string>
+    <string name="planning_budgets">Budgetten</string>
+    <string name="planning_radar">Radar</string>
+    <string name="planning_forecast">Prognose</string>
+    <string name="planning_goals">Doelen</string>
+    <string name="planning_no_data">Nog geen transacties geladen. Zodra er gegevens zijn geladen, verschijnt hier je planning.</string>
+    <string name="planning_loading">Transacties worden geanalyseerd …</string>
+    <string name="planning_radar_title">Abonnementen- en contractenradar</string>
+    <string name="planning_goals_title">Spaardoelen</string>
+
+    <string name="categories_prev_month">Vorige maand</string>
+    <string name="categories_next_month">Volgende maand</string>
+    <string name="categories_none">Geen transacties in deze maand.</string>
+    <string name="categories_hint">Tik op een categorie om de transacties te zien. Overboekingen tussen je eigen rekeningen staan apart.</string>
+    <string name="categories_expenses_title">Uitgaven per categorie</string>
+    <string name="categories_income_title">Inkomsten per categorie</string>
+    <plurals name="categories_count">
+        <item quantity="one">%d transactie</item>
+        <item quantity="other">%d transacties</item>
+    </plurals>
+    <string name="rules_title">Eigen regels</string>
+    <string name="rules_text">Eigen regels worden gecontroleerd vóór de ingebouwde indeling. Scheid zoekwoorden met komma’s; woorden korter dan 6 letters passen alleen aan het begin van een woord.</string>
+    <string name="rules_empty">Nog geen eigen regels.</string>
+    <string name="rules_add">Regel toevoegen</string>
+    <string name="rule_dialog_title">Categorieregel</string>
+    <string name="rule_category">Categorie</string>
+    <string name="rule_keywords">Zoekwoorden</string>
+    <string name="rule_keywords_hint">bijv. bakkerij jansen, sportschool</string>
+    <string name="rule_applies">Geldt voor</string>
+    <string name="rule_dir_all">Inkomsten en uitgaven</string>
+    <string name="rule_dir_out">Alleen uitgaven</string>
+    <string name="rule_dir_in">Alleen inkomsten</string>
+    <string name="action_save">Opslaan</string>
+    <string name="action_delete">Verwijderen</string>
+    <string name="amount_invalid">Voer een bedrag groter dan 0 in.</string>
+
+    <string name="budgets_title">Budgetten %1$s</string>
+    <string name="budgets_text" formatted="false">Maandlimiet per categorie. Groen: volgens plan. Geel: vanaf 80 % of als de prognose het budget duidelijk overschrijdt. Rood: overschreden.</string>
+    <string name="budgets_add">Budget toevoegen</string>
+    <string name="budgets_without">Uitgaven zonder budget</string>
+    <string name="budgets_empty">Nog geen uitgaven.</string>
+    <string name="budget_dialog_title">Maandbudget</string>
+    <string name="budget_limit">Limiet per maand</string>
+    <string name="budget_spent">%1$s van %2$s uitgegeven</string>
+    <string name="budget_projection">Prognose voor de maand: %1$s</string>
+    <string name="budget_previous">Vorige maand: %1$s</string>
+    <string name="budget_last_year">Zelfde maand vorig jaar: %1$s</string>
+    <string name="budget_level_green">Volgens plan</string>
+    <string name="budget_level_yellow">Krap</string>
+    <string name="budget_level_red">Overschreden</string>
+
+    <string name="radar_text">Herkent prijsverhogingen bij vaste bedragen, nieuwe of uitgebleven terugkerende betalingen, mogelijke dubbele afschrijvingen (laatste 60 dagen) en nieuwe incassanten.</string>
+    <string name="radar_none">Niets bijzonders: geen prijsverhogingen, dubbele afschrijvingen of nieuwe incassanten.</string>
+    <string name="radar_price">Prijsverhoging: %1$s → %2$s (+%3$s, ≈ %4$s per jaar meer)</string>
+    <string name="radar_cheaper">Goedkoper geworden: %1$s → %2$s</string>
+    <string name="radar_new">Nieuwe terugkerende betaling (%1$s, %2$s) sinds %3$s</string>
+    <string name="radar_new_approx">Nieuwe terugkerende betaling (%1$s, ca. %2$s) sinds %3$s</string>
+    <string name="radar_missing">Verwachte betaling (%1$s, verwacht rond %2$s) is uitgebleven – opgezegd of gewijzigd?</string>
+    <string name="radar_double">Mogelijke dubbele afschrijving: 2 × %1$s op %2$s en %3$s</string>
+    <string name="radar_creditor">Nieuwe incassant sinds %1$s (%2$s) – herken je deze?</string>
+    <string name="radar_show">Transacties tonen</string>
+    <string name="recurring_title">Terugkerende betalingen</string>
+    <plurals name="recurring_summary">
+        <item quantity="one">%1$d terugkerende betaling herkend, samen %2$s per maand.</item>
+        <item quantity="other">%1$d terugkerende betalingen herkend, samen %2$s per maand.</item>
+    </plurals>
+    <string name="recurring_detail">%1$s · %2$s · volgende ca. %3$s</string>
+    <string name="recurring_per_month_hint">Bedragen rechts zijn omgerekend naar één maand. Tik op een betaling om de transacties te zien.</string>
+    <string name="interval_weekly">wekelijks</string>
+    <string name="interval_monthly">maandelijks</string>
+    <string name="interval_quarterly">per kwartaal</string>
+    <string name="interval_half_yearly">halfjaarlijks</string>
+    <string name="interval_yearly">jaarlijks</string>
+
+    <string name="forecast_title">Verwacht saldo aan het einde van de maand</string>
+    <string name="forecast_today">Vandaag %1$s · laagste stand %2$s</string>
+    <string name="forecast_explain" tools:ignore="PluralsCandidate">Bekende inkomsten %1$s, terugkerende uitgaven %2$s, variabele uitgaven ca. %3$s per dag × %4$d dagen = %5$s (gemiddelde van de laatste 90 dagen).</string>
+    <string name="forecast_basis">Gebaseerd op het saldo van alle rekeningen en de herkende terugkerende betalingen.</string>
+    <string name="forecast_events">Verwachte transacties tot het einde van de maand</string>
+    <string name="forecast_no_events">Geen bekende terugkerende transacties meer tot het einde van de maand.</string>
+    <string name="forecast_chart">Verloop van het verwachte saldo: vandaag %1$s, aan het einde van de maand %2$s, laagste stand %3$s</string>
+
+    <string name="goals_text">Is een doel gekoppeld aan een rekening (bijv. spaarrekening), dan telt het saldo daarvan als voortgang. Anders vul je het gespaarde bedrag zelf in.</string>
+    <string name="goals_empty">Nog geen spaardoelen.</string>
+    <string name="goals_add">Spaardoel toevoegen</string>
+    <string name="goal_dialog_title">Spaardoel</string>
+    <string name="goal_name">Naam, bijv. vakantie</string>
+    <string name="goal_target">Doelbedrag</string>
+    <string name="goal_account">Voortgang uit</string>
+    <string name="goal_manual">Zelf ingevuld</string>
+    <string name="goal_saved">Tot nu toe gespaard</string>
+    <string name="goal_deadline">Streefdatum (optioneel)</string>
+    <string name="goal_deadline_pick">Datum kiezen</string>
+    <string name="goal_deadline_none">Geen datum</string>
+    <string name="goal_progress">%1$s van %2$s</string>
+    <string name="goal_linked">Gekoppeld aan %1$s</string>
+    <string name="goal_manual_note">Bedrag zelf ingevuld</string>
+    <string name="goal_deadline_label">Streefdatum: %1$s</string>
+    <string name="goal_done">Bereikt!</string>
+    <plurals name="goal_needed">
+        <item quantity="one">Nodig: %1$s per maand (%2$d maand)</item>
+        <item quantity="other">Nodig: %1$s per maand (%2$d maanden)</item>
+    </plurals>
+    <string name="goal_missing">Er ontbreekt nog %1$s</string>
+    <string name="goal_delete_title">Spaardoel ‘%1$s’ verwijderen?</string>
+
+    <string name="transactions_filter_clear">Alle transacties tonen</string>
+    <string name="transactions_filter_empty">Geen passende transacties.</string>
+    <string name="demo_goal_name">Vakantie</string>
+
+    <string name="cat_salary">Salaris &amp; inkomen</string>
+    <string name="cat_benefits">Kinderbijslag &amp; uitkeringen</string>
+    <string name="cat_interest">Rente &amp; dividend</string>
+    <string name="cat_tax_refund">Belastingteruggave</string>
+    <string name="cat_refunds">Terugbetalingen</string>
+    <string name="cat_rental_income">Huurinkomsten</string>
+    <string name="cat_private_sales">Verkopen (privé)</string>
+    <string name="cat_own_transfer">Overboeking (eigen rekeningen)</string>
+    <string name="cat_investing">Effecten &amp; sparen</string>
+    <string name="cat_taxes">Belastingen &amp; heffingen</string>
+    <string name="cat_housing">Wonen</string>
+    <string name="cat_utilities">Energie &amp; water</string>
+    <string name="cat_phone">Telefoon &amp; internet</string>
+    <string name="cat_insurance">Verzekeringen</string>
+    <string name="cat_health">Gezondheid</string>
+    <string name="cat_groceries">Boodschappen &amp; drogisterij</string>
+    <string name="cat_restaurants">Restaurant &amp; café</string>
+    <string name="cat_mobility">Vervoer &amp; auto</string>
+    <string name="cat_online">Online winkelen</string>
+    <string name="cat_clothing">Kleding &amp; schoenen</string>
+    <string name="cat_electronics">Elektronica &amp; techniek</string>
+    <string name="cat_household">Huishouden, meubels &amp; bouwmarkt</string>
+    <string name="cat_subscriptions">Abonnementen &amp; media</string>
+    <string name="cat_leisure">Vrije tijd, sport &amp; reizen</string>
+    <string name="cat_education">Onderwijs &amp; kinderen</string>
+    <string name="cat_pets">Huisdieren</string>
+    <string name="cat_donations">Donaties</string>
+    <string name="cat_loans">Leningen &amp; financiering</string>
+    <string name="cat_bank_fees">Bankkosten</string>
+    <string name="cat_cash">Contant geld</string>
+    <string name="cat_paypal">PayPal (winkel onbekend)</string>
+    <string name="cat_personal_care">Verzorging &amp; kapper</string>
+    <string name="cat_advice">Juridisch &amp; belastingadvies</string>
+    <string name="cat_authorities">Overheid &amp; leges</string>
+    <string name="cat_clubs">Verenigingen &amp; contributies</string>
+    <string name="cat_tradespeople">Vakmensen &amp; diensten</string>
+    <string name="cat_shopping_other">Aankopen (overige winkels)</string>
+    <string name="cat_invoices_income">Inkomsten uit facturen / zelfstandig werk</string>
+    <string name="cat_gifts">Cadeaus &amp; privé</string>
+    <string name="cat_to_persons">Overboekingen aan particulieren</string>
+    <string name="cat_from_persons">Geld van particulieren</string>
+    <string name="cat_from_companies">Betalingen van bedrijven &amp; instellingen</string>
+    <string name="cat_bills">Rekeningen &amp; contracten (overig)</string>
+    <string name="cat_other_in">Overige inkomsten</string>
+    <string name="cat_other_out">Overige uitgaven</string>
+    <string name="kind_card">Kaartbetaling</string>
+    <string name="kind_debit">Incasso</string>
+    <string name="kind_standing">Periodieke overboeking</string>
+    <string name="kind_transfer">Overboeking</string>
 </resources>

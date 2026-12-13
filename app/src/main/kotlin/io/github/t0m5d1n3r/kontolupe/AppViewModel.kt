@@ -15,7 +15,11 @@ import io.github.t0m5d1n3r.kontolupe.core.bank.LoginStep
 import io.github.t0m5d1n3r.kontolupe.core.bank.SnapshotFetcher
 import io.github.t0m5d1n3r.kontolupe.core.bank.TanGuard
 import io.github.t0m5d1n3r.kontolupe.core.demo.DemoData
+import io.github.t0m5d1n3r.kontolupe.core.insights.Goal
+import io.github.t0m5d1n3r.kontolupe.core.insights.PlanningSettings
+import io.github.t0m5d1n3r.kontolupe.core.model.Money
 import io.github.t0m5d1n3r.kontolupe.core.model.Snapshot
+import io.github.t0m5d1n3r.kontolupe.core.storage.PlanningCodec
 import io.github.t0m5d1n3r.kontolupe.core.storage.SnapshotCodec
 import io.github.t0m5d1n3r.kontolupe.data.PrefsGuardStore
 import io.github.t0m5d1n3r.kontolupe.data.Vault
@@ -34,6 +38,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
 
@@ -59,6 +65,8 @@ data class UiState(
     val guardBlocked: Boolean = false,
     /** Einrichtung über „Zugangsdaten ändern“ statt beim ersten Start. */
     val setupIsChange: Boolean = false,
+    /** Budgets, Sparziele und eigene Kategorie-Regeln. */
+    val planning: PlanningSettings = PlanningSettings(),
 )
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -76,6 +84,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private var keepAliveJob: Job? = null
     private var lockJob: Job? = null
     private var pendingTan: CompletableDeferred<String>? = null
+    private val settingsMutex = Mutex()
 
     private val processObserver = object : DefaultLifecycleObserver {
         override fun onStart(owner: LifecycleOwner) {
@@ -104,13 +113,49 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // ------------------------------------------------------------------ Start, Demo, Einrichtung
 
-    fun startDemo() = _state.update {
-        it.copy(screen = Screen.MAIN, demo = true, snapshot = DemoData.snapshot(today()), connection = Connection.Offline)
+    /** [goalName]: Name des Beispiel-Sparziels in der Sprache der Oberfläche. */
+    fun startDemo(goalName: String) = _state.update {
+        it.copy(
+            screen = Screen.MAIN, demo = true, snapshot = DemoData.snapshot(today()), connection = Connection.Offline,
+            planning = demoPlanning(goalName),
+        )
     }
 
     fun endDemo() = _state.update {
-        it.copy(screen = if (vault.hasCredentials()) Screen.LOCKED else Screen.WELCOME, demo = false, snapshot = null)
+        it.copy(screen = if (vault.hasCredentials()) Screen.LOCKED else Screen.WELCOME, demo = false, snapshot = null, planning = PlanningSettings())
     }
+
+    /** Beispiel-Budgets und -Sparziel für den Demo-Modus; werden nicht gespeichert. */
+    private fun demoPlanning(goalName: String): PlanningSettings {
+        val today = today()
+        return PlanningSettings(
+            budgets = linkedMapOf("Lebensmittel & Drogerie" to Money.euros(300), "Abos & Medien" to Money.euros(20)),
+            goals = listOf(Goal(goalName, Money.euros(10000), accountId = DemoData.TAGESGELD, deadline = LocalDate(today.year + 1, 6, 30))),
+        )
+    }
+
+    // ------------------------------------------------------------------ Planung
+
+    /** Ändert Budgets, Sparziele oder Regeln; außerhalb des Demo-Modus wird verschlüsselt gespeichert. */
+    fun updatePlanning(change: (PlanningSettings) -> PlanningSettings) {
+        _state.update { it.copy(planning = change(it.planning)) }
+        if (_state.value.demo) return
+        viewModelScope.launch {
+            try {
+                // nacheinander und immer den neuesten Stand schreiben; nach Sperren oder Demo-Start nichts überschreiben
+                settingsMutex.withLock {
+                    val latest = _state.value.takeIf { !it.demo && it.screen == Screen.MAIN }?.planning ?: return@withLock
+                    withContext(Dispatchers.IO) { vault.saveSettings(PlanningCodec.encode(latest)) }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                showError(friendly(e))
+            }
+        }
+    }
+
+    private fun loadPlanning(): PlanningSettings = vault.loadSettings()?.let(PlanningCodec::decode) ?: PlanningSettings()
 
     fun startSetup() = _state.update { it.copy(screen = Screen.SETUP, setupIsChange = false, demo = false, snapshot = null) }
 
@@ -147,7 +192,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         guard.resetLoginFailures()
         refreshGuard()
         val cached = if (_state.value.snapshot == null) loadCache() else _state.value.snapshot
-        _state.update { it.copy(screen = Screen.MAIN, demo = false, snapshot = cached, setupIsChange = false) }
+        _state.update { it.copy(screen = Screen.MAIN, demo = false, snapshot = cached, setupIsChange = false, planning = loadPlanning()) }
         connect()
     }
 
@@ -164,7 +209,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             showError(friendly(e))
             return
         }
-        _state.update { it.copy(screen = Screen.MAIN, demo = false, snapshot = loadCache(), connection = Connection.Offline) }
+        _state.update { it.copy(screen = Screen.MAIN, demo = false, snapshot = loadCache(), connection = Connection.Offline, planning = loadPlanning()) }
     }
 
     fun lock() {
@@ -177,6 +222,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 screen = if (vault.hasCredentials()) Screen.LOCKED else Screen.WELCOME,
                 snapshot = null,
                 connection = Connection.Offline,
+                planning = PlanningSettings(),
             )
         }
     }

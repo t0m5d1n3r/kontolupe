@@ -7,6 +7,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasText
@@ -82,6 +83,30 @@ class AppFlowTest {
         tab("Mehr")
         click("Demo beenden")
         compose.onNodeWithText("Willkommen bei Kontolupe").assertExists()
+    }
+
+    @Test
+    fun demoPlanningShowsBudgetsRadarAndJumpsToTransactions() {
+        click("Erst einmal mit Beispieldaten ansehen")
+        waitFor("28.500,50", substring = true)
+        tab("Planung")
+        waitFor("Ausgaben nach Kategorie")
+        tab("Budgets")
+        waitFor("Lebensmittel & Drogerie")
+        compose.onNodeWithText("Budget hinzufügen").assertExists()
+        tab("Radar")
+        waitFor("Preiserhöhung", substring = true)
+        // Sprung zu den Buchungen des ersten Hinweises, mit Filter-Chip zum Zurücksetzen
+        val show = compose.onAllNodes(hasText("Buchungen anzeigen") and hasClickAction())
+        scrollIfPossible(show[0])
+        show[0].performSemanticsAction(SemanticsActions.OnClick)
+        val chip = hasContentDescription("Alle Umsätze anzeigen", substring = true)
+        compose.waitUntil(10_000) { compose.onAllNodes(chip).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(chip).performClick()
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
+        tab("Planung")
+        tab("Ziele")
+        waitFor("Urlaub")
     }
 
     @Test

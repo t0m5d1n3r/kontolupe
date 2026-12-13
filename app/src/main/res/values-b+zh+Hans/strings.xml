@@ -15,7 +15,6 @@
     <string name="tab_more">更多</string>
     <string name="chip_demo">演示</string>
     <string name="chip_test_bank">测试银行</string>
-    <string name="planning_placeholder">预算、预测和目标将在第 2 阶段推出。</string>
 
     <!-- 欢迎 -->
     <string name="welcome_title">欢迎使用 Kontolupe</string>
@@ -199,4 +198,161 @@
     <string name="op_transactions">交易</string>
     <string name="op_pending_transactions">待入账交易</string>
     <string name="op_other">查询</string>
+
+    <string name="planning_categories">分类</string>
+    <string name="planning_budgets">预算</string>
+    <string name="planning_radar">雷达</string>
+    <string name="planning_forecast">预测</string>
+    <string name="planning_goals">目标</string>
+    <string name="planning_no_data">尚未加载交易。数据加载后，您的规划会显示在这里。</string>
+    <string name="planning_loading">正在分析交易…</string>
+    <string name="planning_radar_title">订阅与合同雷达</string>
+    <string name="planning_goals_title">储蓄目标</string>
+
+    <string name="categories_prev_month">上个月</string>
+    <string name="categories_next_month">下个月</string>
+    <string name="categories_none">本月没有交易。</string>
+    <string name="categories_hint">点按分类即可查看相应交易。自有账户之间的转账单独列出。</string>
+    <string name="categories_expenses_title">按分类的支出</string>
+    <string name="categories_income_title">按分类的收入</string>
+    <plurals name="categories_count">
+        <item quantity="other">%d 笔交易</item>
+    </plurals>
+    <string name="rules_title">自定义规则</string>
+    <string name="rules_text">自定义规则会在内置分类之前检查。关键词用逗号分隔；少于 6 个字母的词只匹配词首。</string>
+    <string name="rules_empty">还没有自定义规则。</string>
+    <string name="rules_add">添加规则</string>
+    <string name="rule_dialog_title">分类规则</string>
+    <string name="rule_category">分类</string>
+    <string name="rule_keywords">关键词</string>
+    <string name="rule_keywords_hint">例如：面包店, 健身房</string>
+    <string name="rule_applies">适用于</string>
+    <string name="rule_dir_all">收入和支出</string>
+    <string name="rule_dir_out">仅支出</string>
+    <string name="rule_dir_in">仅收入</string>
+    <string name="action_save">保存</string>
+    <string name="action_delete">删除</string>
+    <string name="amount_invalid">请输入大于 0 的金额。</string>
+
+    <string name="budgets_title">%1$s 预算</string>
+    <string name="budgets_text" formatted="false">每个分类的月度上限。绿色：按计划。黄色：达到 80 % 或预计明显超出预算。红色：已超出。</string>
+    <string name="budgets_add">添加预算</string>
+    <string name="budgets_without">无预算的支出</string>
+    <string name="budgets_empty">还没有支出。</string>
+    <string name="budget_dialog_title">月度预算</string>
+    <string name="budget_limit">每月上限</string>
+    <string name="budget_spent">已花费 %1$s / %2$s</string>
+    <string name="budget_projection">本月预计：%1$s</string>
+    <string name="budget_previous">上个月：%1$s</string>
+    <string name="budget_last_year">去年同月：%1$s</string>
+    <string name="budget_level_green">按计划</string>
+    <string name="budget_level_yellow">偏紧</string>
+    <string name="budget_level_red">已超出</string>
+
+    <string name="radar_text">识别固定金额的涨价、新出现或未出现的定期付款、可能的重复扣款（最近 60 天）以及首次出现的直接借记收款方。</string>
+    <string name="radar_none">没有异常：没有涨价、重复扣款或新的直接借记收款方。</string>
+    <string name="radar_price">涨价：%1$s → %2$s（+%3$s，每年约多 %4$s）</string>
+    <string name="radar_cheaper">变便宜了：%1$s → %2$s</string>
+    <string name="radar_new">新的定期付款（%1$s，%2$s），自 %3$s 起</string>
+    <string name="radar_new_approx">新的定期付款（%1$s，约 %2$s），自 %3$s 起</string>
+    <string name="radar_missing">预期付款（%1$s，约 %2$s 到期）未出现——已取消或已变更？</string>
+    <string name="radar_double">可能重复扣款：%2$s 和 %3$s 各扣 %1$s</string>
+    <string name="radar_creditor">自 %1$s 起出现新的直接借记收款方（%2$s）——您认识吗？</string>
+    <string name="radar_show">显示交易</string>
+    <string name="recurring_title">定期付款</string>
+    <plurals name="recurring_summary">
+        <item quantity="other">识别出 %1$d 笔定期付款，合计每月 %2$s。</item>
+    </plurals>
+    <string name="recurring_detail">%1$s · %2$s · 下次约 %3$s</string>
+    <string name="recurring_per_month_hint">右侧金额已折算为每月。点按某笔付款即可查看相应交易。</string>
+    <string name="interval_weekly">每周</string>
+    <string name="interval_monthly">每月</string>
+    <string name="interval_quarterly">每季度</string>
+    <string name="interval_half_yearly">每半年</string>
+    <string name="interval_yearly">每年</string>
+
+    <string name="forecast_title">月末预计余额</string>
+    <string name="forecast_today">今天 %1$s · 最低点 %2$s</string>
+    <string name="forecast_explain" tools:ignore="PluralsCandidate">已知收入 %1$s，定期支出 %2$s，可变支出约每天 %3$s × %4$d 天 = %5$s（最近 90 天平均值）。</string>
+    <string name="forecast_basis">依据所有账户的余额和识别出的定期付款。</string>
+    <string name="forecast_events">到月末的预计交易</string>
+    <string name="forecast_no_events">到月末已没有已知的定期交易。</string>
+    <string name="forecast_chart">预计余额走势图：今天 %1$s，月末 %2$s，最低点 %3$s</string>
+
+    <string name="goals_text">如果目标关联了账户（例如活期储蓄账户），该账户余额即为进度。否则请自行填写已存金额。</string>
+    <string name="goals_empty">还没有储蓄目标。</string>
+    <string name="goals_add">添加储蓄目标</string>
+    <string name="goal_dialog_title">储蓄目标</string>
+    <string name="goal_name">名称，例如：度假</string>
+    <string name="goal_target">目标金额</string>
+    <string name="goal_account">进度来源</string>
+    <string name="goal_manual">手动填写</string>
+    <string name="goal_saved">已存金额</string>
+    <string name="goal_deadline">目标日期（可选）</string>
+    <string name="goal_deadline_pick">选择日期</string>
+    <string name="goal_deadline_none">不设日期</string>
+    <string name="goal_progress">%1$s / %2$s</string>
+    <string name="goal_linked">已关联 %1$s</string>
+    <string name="goal_manual_note">金额为手动填写</string>
+    <string name="goal_deadline_label">目标日期：%1$s</string>
+    <string name="goal_done">已达成！</string>
+    <plurals name="goal_needed">
+        <item quantity="other">需要：每月 %1$s（%2$d 个月）</item>
+    </plurals>
+    <string name="goal_missing">还差 %1$s</string>
+    <string name="goal_delete_title">删除储蓄目标“%1$s”？</string>
+
+    <string name="transactions_filter_clear">显示全部交易</string>
+    <string name="transactions_filter_empty">没有匹配的交易。</string>
+    <string name="demo_goal_name">度假</string>
+
+    <string name="cat_salary">工资与收入</string>
+    <string name="cat_benefits">子女补贴与社会福利</string>
+    <string name="cat_interest">利息与股息</string>
+    <string name="cat_tax_refund">退税</string>
+    <string name="cat_refunds">退款与返还</string>
+    <string name="cat_rental_income">租金收入</string>
+    <string name="cat_private_sales">销售（个人）</string>
+    <string name="cat_own_transfer">转账（自有账户）</string>
+    <string name="cat_investing">证券与储蓄</string>
+    <string name="cat_taxes">税费</string>
+    <string name="cat_housing">住房</string>
+    <string name="cat_utilities">能源与水</string>
+    <string name="cat_phone">电话与网络</string>
+    <string name="cat_insurance">保险</string>
+    <string name="cat_health">健康</string>
+    <string name="cat_groceries">食品与日用品</string>
+    <string name="cat_restaurants">餐厅与咖啡馆</string>
+    <string name="cat_mobility">交通与汽车</string>
+    <string name="cat_online">网购</string>
+    <string name="cat_clothing">服装与鞋</string>
+    <string name="cat_electronics">电子与科技产品</string>
+    <string name="cat_household">家居、家具与建材</string>
+    <string name="cat_subscriptions">订阅与媒体</string>
+    <string name="cat_leisure">休闲、运动与旅行</string>
+    <string name="cat_education">教育与子女</string>
+    <string name="cat_pets">宠物</string>
+    <string name="cat_donations">捐款</string>
+    <string name="cat_loans">贷款与融资</string>
+    <string name="cat_bank_fees">银行费用</string>
+    <string name="cat_cash">现金</string>
+    <string name="cat_paypal">PayPal（商户未知）</string>
+    <string name="cat_personal_care">个人护理与理发</string>
+    <string name="cat_advice">法律与税务咨询</string>
+    <string name="cat_authorities">政府机构与规费</string>
+    <string name="cat_clubs">社团与会费</string>
+    <string name="cat_tradespeople">工匠与服务</string>
+    <string name="cat_shopping_other">购物（其他商店）</string>
+    <string name="cat_invoices_income">发票 / 自由职业收入</string>
+    <string name="cat_gifts">礼物与私人</string>
+    <string name="cat_to_persons">转给个人</string>
+    <string name="cat_from_persons">来自个人的钱款</string>
+    <string name="cat_from_companies">来自公司与机构的付款</string>
+    <string name="cat_bills">账单与合同（其他）</string>
+    <string name="cat_other_in">其他收入</string>
+    <string name="cat_other_out">其他支出</string>
+    <string name="kind_card">刷卡支付</string>
+    <string name="kind_debit">直接借记</string>
+    <string name="kind_standing">定期委托</string>
+    <string name="kind_transfer">转账</string>
 </resources>

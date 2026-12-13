@@ -1,10 +1,10 @@
 # Kontolupe
 
-Kostenlose Open-Source-App für Android, die dein comdirect-Konto und -Depot übersichtlich zeigt: Kontostände, Umsätze, Depot und später Budgets, Prognosen und eine Steuer-Übersicht.
+Kostenlose Open-Source-App für Android, die dein comdirect-Konto und -Depot übersichtlich zeigt: Kontostände, Umsätze, Depot, Budgets, Prognosen und später eine Steuer-Übersicht.
 
-> **Status: Etappe 1 (Anmeldung & Kern), noch nicht mit echtem Konto erprobt.** Einrichtungsassistent, Anmeldung per photoTAN-Push, Konten, Umsätze und Depotbestand; Zugangsdaten im Android Keystore, Schutz vor TAN-Sperre. Ohne Einrichtung lässt sich die App mit erfundenen Demo-Daten ansehen.
+> **Status: Etappe 2 (Auswertungen), noch nicht mit echtem Konto erprobt.** Einrichtungsassistent, Anmeldung per photoTAN-Push, Konten, Umsätze und Depotbestand; Zugangsdaten im Android Keystore, Schutz vor TAN-Sperre. Neu im Bereich **Planung**: Ausgaben und Einnahmen nach Kategorie (mit eigenen Regeln), Monatsbudgets, Abo- und Vertrags-Radar (Preiserhöhungen, Doppelabbuchungen, neue Lastschrift-Empfänger), Kontostand-Prognose bis Monatsende und Sparziele – gerechnet wie in der Finance Console, gespeichert verschlüsselt auf dem Gerät. Ohne Einrichtung lässt sich die App mit erfundenen Demo-Daten ansehen.
 
-*English: Kontolupe is a free, open-source Android app for comdirect customers (Germany). The app is German-only for now.*
+*English: Kontolupe is a free, open-source Android app for comdirect customers (Germany). The app is available in 12 languages.*
 
 ## Grundsätze
 

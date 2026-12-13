@@ -47,12 +47,34 @@ class Fmt(val locale: Locale) {
     /** Stückzahl in Tausendsteln. */
     fun quantity(milli: Long): String = quantityFormat.format(BigDecimal.valueOf(milli, 3))
 
+    /** Anteil (0.25 = 25 %) mit [decimals] Nachkommastellen, in der Schreibweise der Sprache. */
+    fun percent(fraction: Double, decimals: Int = 0): String =
+        NumberFormat.getPercentInstance(locale).apply {
+            minimumFractionDigits = decimals
+            maximumFractionDigits = decimals
+        }.format(fraction).replace('-', MINUS)
+
+    /** Betrag ohne Währung und Tausendertrennzeichen für Eingabefelder, z. B. „12,50“ oder „300“. */
+    fun plainAmount(m: Money): String {
+        val abs = kotlin.math.abs(m.cents)
+        val sep = android.icu.text.DecimalFormatSymbols.getInstance(locale).decimalSeparator
+        val whole = (if (m.cents < 0) "-" else "") + (abs / 100)
+        return if (abs % 100 == 0L) whole else whole + sep + (abs % 100).toString().padStart(2, '0')
+    }
+
     private fun LocalDate.toDate(): Date = GregorianCalendar(year, month.number - 1, day, 12, 0).time
 
     private companion object {
         const val MINUS = '−'
     }
 }
+
+/**
+ * Liest einen eingegebenen Betrag („300“, „12,50“, „12.5“, „1 000“); Komma und Punkt gelten als Dezimaltrenner.
+ * Leere oder ungültige Eingaben ergeben null.
+ */
+fun parseAmount(text: String): Money? =
+    io.github.t0m5d1n3r.kontolupe.core.model.parseScaled(text.filterNot { it.isWhitespace() || it == '\'' || it == '€' }, 2)?.let { Money(it) }
 
 /** Formatierer für die aktuelle Sprache der Oberfläche. */
 @Composable

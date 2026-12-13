@@ -35,6 +35,8 @@ object MoneyColors {
     val positiveDark = Color(0xFF7FD69B)
     val negativeLight = Color(0xFFB3261E)
     val negativeDark = Color(0xFFFFB4AB)
+    val warningLight = Color(0xFF8A5100)
+    val warningDark = Color(0xFFFFB95C)
 }
 
 /**
@@ -59,3 +61,7 @@ fun positiveColor(): Color = if (isSystemInDarkTheme()) MoneyColors.positiveDark
 
 @Composable
 fun negativeColor(): Color = if (isSystemInDarkTheme()) MoneyColors.negativeDark else MoneyColors.negativeLight
+
+/** Für „knapp“ (gelbe Ampel); immer zusammen mit Text verwenden. */
+@Composable
+fun warningColor(): Color = if (isSystemInDarkTheme()) MoneyColors.warningDark else MoneyColors.warningLight

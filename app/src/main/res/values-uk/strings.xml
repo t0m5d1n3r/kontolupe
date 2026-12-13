@@ -15,7 +15,6 @@
     <string name="tab_more">Більше</string>
     <string name="chip_demo">Демо</string>
     <string name="chip_test_bank">Тестовий банк</string>
-    <string name="planning_placeholder">Бюджети, прогноз і цілі з’являться на етапі 2.</string>
 
     <!-- Вітання -->
     <string name="welcome_title">Ласкаво просимо до Kontolupe</string>
@@ -202,4 +201,170 @@
     <string name="op_transactions">Операції</string>
     <string name="op_pending_transactions">Операції в обробці</string>
     <string name="op_other">Запит</string>
+
+    <string name="planning_categories">Категорії</string>
+    <string name="planning_budgets">Бюджети</string>
+    <string name="planning_radar">Радар</string>
+    <string name="planning_forecast">Прогноз</string>
+    <string name="planning_goals">Цілі</string>
+    <string name="planning_no_data">Операції ще не завантажено. Щойно дані буде завантажено, тут з’явиться Ваше планування.</string>
+    <string name="planning_loading">Аналіз операцій …</string>
+    <string name="planning_radar_title">Радар підписок і договорів</string>
+    <string name="planning_goals_title">Цілі заощаджень</string>
+
+    <string name="categories_prev_month">Попередній місяць</string>
+    <string name="categories_next_month">Наступний місяць</string>
+    <string name="categories_none">У цьому місяці операцій немає.</string>
+    <string name="categories_hint">Торкніться категорії, щоб побачити операції. Перекази між Вашими рахунками показано окремо.</string>
+    <string name="categories_expenses_title">Витрати за категоріями</string>
+    <string name="categories_income_title">Надходження за категоріями</string>
+    <plurals name="categories_count">
+        <item quantity="one">%d операція</item>
+        <item quantity="few">%d операції</item>
+        <item quantity="many">%d операцій</item>
+        <item quantity="other">%d операції</item>
+    </plurals>
+    <string name="rules_title">Власні правила</string>
+    <string name="rules_text">Власні правила перевіряються раніше за вбудований розподіл. Розділяйте ключові слова комами; слова коротші за 6 літер збігаються лише з початком слова.</string>
+    <string name="rules_empty">Власних правил поки немає.</string>
+    <string name="rules_add">Додати правило</string>
+    <string name="rule_dialog_title">Правило категорії</string>
+    <string name="rule_category">Категорія</string>
+    <string name="rule_keywords">Ключові слова</string>
+    <string name="rule_keywords_hint">напр. пекарня шевченко, фітнес</string>
+    <string name="rule_applies">Застосовується до</string>
+    <string name="rule_dir_all">Надходжень і витрат</string>
+    <string name="rule_dir_out">Лише витрат</string>
+    <string name="rule_dir_in">Лише надходжень</string>
+    <string name="action_save">Зберегти</string>
+    <string name="action_delete">Видалити</string>
+    <string name="amount_invalid">Введіть суму більше 0.</string>
+
+    <string name="budgets_title">Бюджети: %1$s</string>
+    <string name="budgets_text" formatted="false">Місячний ліміт на категорію. Зелений: за планом. Жовтий: від 80 % або якщо прогноз помітно перевищує бюджет. Червоний: перевищено.</string>
+    <string name="budgets_add">Додати бюджет</string>
+    <string name="budgets_without">Витрати без бюджету</string>
+    <string name="budgets_empty">Витрат поки немає.</string>
+    <string name="budget_dialog_title">Місячний бюджет</string>
+    <string name="budget_limit">Ліміт на місяць</string>
+    <string name="budget_spent">Витрачено %1$s з %2$s</string>
+    <string name="budget_projection">Прогноз на місяць: %1$s</string>
+    <string name="budget_previous">Попередній місяць: %1$s</string>
+    <string name="budget_last_year">Той самий місяць торік: %1$s</string>
+    <string name="budget_level_green">За планом</string>
+    <string name="budget_level_yellow">На межі</string>
+    <string name="budget_level_red">Перевищено</string>
+
+    <string name="radar_text">Виявляє підвищення цін для фіксованих сум, нові або відсутні регулярні платежі, можливі подвійні списання (останні 60 днів) і нових отримувачів прямого дебету.</string>
+    <string name="radar_none">Нічого незвичного: немає підвищень цін, подвійних списань чи нових отримувачів прямого дебету.</string>
+    <string name="radar_price">Підвищення ціни: %1$s → %2$s (+%3$s, ≈ %4$s на рік більше)</string>
+    <string name="radar_cheaper">Стало дешевше: %1$s → %2$s</string>
+    <string name="radar_new">Новий регулярний платіж (%1$s, %2$s) з %3$s</string>
+    <string name="radar_new_approx">Новий регулярний платіж (%1$s, бл. %2$s) з %3$s</string>
+    <string name="radar_missing">Очікуваний платіж (%1$s, термін бл. %2$s) не надійшов – скасовано чи змінено?</string>
+    <string name="radar_double">Можливе подвійне списання: 2 × %1$s, %2$s і %3$s</string>
+    <string name="radar_creditor">Новий отримувач прямого дебету з %1$s (%2$s) – Ви його знаєте?</string>
+    <string name="radar_show">Показати операції</string>
+    <string name="recurring_title">Регулярні платежі</string>
+    <plurals name="recurring_summary">
+        <item quantity="one">Виявлено %1$d регулярний платіж, разом %2$s на місяць.</item>
+        <item quantity="few">Виявлено %1$d регулярні платежі, разом %2$s на місяць.</item>
+        <item quantity="many">Виявлено %1$d регулярних платежів, разом %2$s на місяць.</item>
+        <item quantity="other">Виявлено %1$d регулярного платежу, разом %2$s на місяць.</item>
+    </plurals>
+    <string name="recurring_detail">%1$s · %2$s · наступний бл. %3$s</string>
+    <string name="recurring_per_month_hint">Суми праворуч перераховано на один місяць. Торкніться платежу, щоб побачити операції.</string>
+    <string name="interval_weekly">щотижня</string>
+    <string name="interval_monthly">щомісяця</string>
+    <string name="interval_quarterly">щокварталу</string>
+    <string name="interval_half_yearly">раз на пів року</string>
+    <string name="interval_yearly">щороку</string>
+
+    <string name="forecast_title">Очікуваний залишок на кінець місяця</string>
+    <string name="forecast_today">Сьогодні %1$s · мінімум %2$s</string>
+    <string name="forecast_explain" tools:ignore="PluralsCandidate">Відомі надходження %1$s, регулярні витрати %2$s, змінні витрати бл. %3$s на день × днів: %4$d = %5$s (середнє за останні 90 днів).</string>
+    <string name="forecast_basis">На основі залишку всіх рахунків і виявлених регулярних платежів.</string>
+    <string name="forecast_events">Очікувані операції до кінця місяця</string>
+    <string name="forecast_no_events">До кінця місяця відомих регулярних операцій більше немає.</string>
+    <string name="forecast_chart">Графік очікуваного залишку: сьогодні %1$s, на кінець місяця %2$s, мінімум %3$s</string>
+
+    <string name="goals_text">Якщо ціль пов’язана з рахунком (напр. ощадним), його залишок вважається прогресом. Інакше Ви вводите накопичену суму самі.</string>
+    <string name="goals_empty">Цілей заощаджень поки немає.</string>
+    <string name="goals_add">Додати ціль</string>
+    <string name="goal_dialog_title">Ціль заощаджень</string>
+    <string name="goal_name">Назва, напр. відпустка</string>
+    <string name="goal_target">Цільова сума</string>
+    <string name="goal_account">Прогрес за</string>
+    <string name="goal_manual">Вводиться вручну</string>
+    <string name="goal_saved">Уже накопичено</string>
+    <string name="goal_deadline">Термін (необов’язково)</string>
+    <string name="goal_deadline_pick">Вибрати дату</string>
+    <string name="goal_deadline_none">Без дати</string>
+    <string name="goal_progress">%1$s з %2$s</string>
+    <string name="goal_linked">Пов’язано з рахунком %1$s</string>
+    <string name="goal_manual_note">Суму введено вручну</string>
+    <string name="goal_deadline_label">Термін: %1$s</string>
+    <string name="goal_done">Досягнуто!</string>
+    <plurals name="goal_needed">
+        <item quantity="one">Потрібно: %1$s на місяць (%2$d місяць)</item>
+        <item quantity="few">Потрібно: %1$s на місяць (%2$d місяці)</item>
+        <item quantity="many">Потрібно: %1$s на місяць (%2$d місяців)</item>
+        <item quantity="other">Потрібно: %1$s на місяць (%2$d місяця)</item>
+    </plurals>
+    <string name="goal_missing">Бракує ще %1$s</string>
+    <string name="goal_delete_title">Видалити ціль «%1$s»?</string>
+
+    <string name="transactions_filter_clear">Показати всі операції</string>
+    <string name="transactions_filter_empty">Відповідних операцій немає.</string>
+    <string name="demo_goal_name">Відпустка</string>
+
+    <string name="cat_salary">Зарплата й доходи</string>
+    <string name="cat_benefits">Допомога на дітей і соціальні виплати</string>
+    <string name="cat_interest">Відсотки й дивіденди</string>
+    <string name="cat_tax_refund">Повернення податків</string>
+    <string name="cat_refunds">Повернення й компенсації</string>
+    <string name="cat_rental_income">Дохід від оренди</string>
+    <string name="cat_private_sales">Продажі (приватні)</string>
+    <string name="cat_own_transfer">Переказ (власні рахунки)</string>
+    <string name="cat_investing">Цінні папери й заощадження</string>
+    <string name="cat_taxes">Податки й збори</string>
+    <string name="cat_housing">Житло</string>
+    <string name="cat_utilities">Енергія й вода</string>
+    <string name="cat_phone">Телефон та інтернет</string>
+    <string name="cat_insurance">Страхування</string>
+    <string name="cat_health">Здоров’я</string>
+    <string name="cat_groceries">Продукти й побутова хімія</string>
+    <string name="cat_restaurants">Ресторани й кафе</string>
+    <string name="cat_mobility">Транспорт і автомобіль</string>
+    <string name="cat_online">Онлайн-покупки</string>
+    <string name="cat_clothing">Одяг і взуття</string>
+    <string name="cat_electronics">Електроніка й техніка</string>
+    <string name="cat_household">Дім, меблі й будматеріали</string>
+    <string name="cat_subscriptions">Підписки й медіа</string>
+    <string name="cat_leisure">Дозвілля, спорт і подорожі</string>
+    <string name="cat_education">Освіта й діти</string>
+    <string name="cat_pets">Домашні тварини</string>
+    <string name="cat_donations">Пожертви</string>
+    <string name="cat_loans">Кредити й фінансування</string>
+    <string name="cat_bank_fees">Банківські комісії</string>
+    <string name="cat_cash">Готівка</string>
+    <string name="cat_paypal">PayPal (продавець невідомий)</string>
+    <string name="cat_personal_care">Догляд і перукарня</string>
+    <string name="cat_advice">Юридичні й податкові консультації</string>
+    <string name="cat_authorities">Державні установи й збори</string>
+    <string name="cat_clubs">Клуби й членські внески</string>
+    <string name="cat_tradespeople">Майстри й послуги</string>
+    <string name="cat_shopping_other">Покупки (інші магазини)</string>
+    <string name="cat_invoices_income">Доходи за рахунками / самозайнятість</string>
+    <string name="cat_gifts">Подарунки й особисте</string>
+    <string name="cat_to_persons">Перекази приватним особам</string>
+    <string name="cat_from_persons">Гроші від приватних осіб</string>
+    <string name="cat_from_companies">Платежі від компаній і установ</string>
+    <string name="cat_bills">Рахунки й договори (інші)</string>
+    <string name="cat_other_in">Інші надходження</string>
+    <string name="cat_other_out">Інші витрати</string>
+    <string name="kind_card">Оплата карткою</string>
+    <string name="kind_debit">Прямий дебет</string>
+    <string name="kind_standing">Постійне доручення</string>
+    <string name="kind_transfer">Переказ</string>
 </resources>

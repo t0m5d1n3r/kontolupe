@@ -34,9 +34,10 @@ import io.github.t0m5d1n3r.kontolupe.core.model.Snapshot
 import io.github.t0m5d1n3r.kontolupe.ui.screens.DepotScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.MoreScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.OverviewScreen
-import io.github.t0m5d1n3r.kontolupe.ui.screens.PlaceholderScreen
+import io.github.t0m5d1n3r.kontolupe.ui.screens.PlanningScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.StatusCard
 import io.github.t0m5d1n3r.kontolupe.ui.screens.TransactionsScreen
+import io.github.t0m5d1n3r.kontolupe.ui.screens.TxFilter
 import io.github.t0m5d1n3r.kontolupe.ui.setup.LockedScreen
 import io.github.t0m5d1n3r.kontolupe.ui.setup.SetupWizard
 import io.github.t0m5d1n3r.kontolupe.ui.setup.WelcomeScreen
@@ -56,7 +57,10 @@ fun KontolupeRoot(vm: AppViewModel = viewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
 
     when (state.screen) {
-        Screen.WELCOME -> WelcomeScreen(onSetup = vm::startSetup, onDemo = vm::startDemo)
+        Screen.WELCOME -> {
+            val demoGoal = stringResource(R.string.demo_goal_name)
+            WelcomeScreen(onSetup = vm::startSetup, onDemo = { vm.startDemo(demoGoal) })
+        }
         Screen.SETUP -> SetupWizard(
             isChange = state.setupIsChange,
             deviceSecure = vm::isDeviceSecure,
@@ -85,6 +89,8 @@ fun KontolupeRoot(vm: AppViewModel = viewModel()) {
 @Composable
 private fun MainScreen(state: UiState, vm: AppViewModel) {
     var tab by rememberSaveable { mutableStateOf(Tab.OVERVIEW) }
+    // Auswahl aus der Planung (Radar, Kategorie); gilt, bis der Nutzer selbst den Reiter wechselt
+    var txFilter by remember { mutableStateOf<TxFilter?>(null) }
     val snapshot = state.snapshot ?: EMPTY
     val today = remember { vm.today() }
 
@@ -106,7 +112,7 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                 Tab.entries.forEach { t ->
                     NavigationBarItem(
                         selected = t == tab,
-                        onClick = { tab = t },
+                        onClick = { tab = t; txFilter = null },
                         icon = { Icon(painterResource(t.icon), contentDescription = null) },
                         label = { Text(stringResource(t.label)) },
                     )
@@ -118,12 +124,17 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
         when (tab) {
             Tab.OVERVIEW -> OverviewScreen(
                 snapshot, today,
-                onShowAllTransactions = { tab = Tab.TRANSACTIONS },
+                onShowAllTransactions = { txFilter = null; tab = Tab.TRANSACTIONS },
                 modifier = modifier,
                 header = { StatusCard(state, onConnect = vm::connect, onRefresh = vm::refresh) },
             )
-            Tab.TRANSACTIONS -> TransactionsScreen(snapshot.transactions, modifier)
-            Tab.PLANNING -> PlaceholderScreen(stringResource(R.string.planning_placeholder), modifier)
+            Tab.TRANSACTIONS -> TransactionsScreen(snapshot.transactions, modifier, txFilter, onClearFilter = { txFilter = null })
+            Tab.PLANNING -> PlanningScreen(
+                snapshot, state.planning, today,
+                onChange = vm::updatePlanning,
+                onShowTransactions = { txFilter = it; tab = Tab.TRANSACTIONS },
+                modifier = modifier,
+            )
             Tab.DEPOT -> DepotScreen(snapshot.positions, modifier)
             Tab.MORE -> MoreScreen(
                 state,

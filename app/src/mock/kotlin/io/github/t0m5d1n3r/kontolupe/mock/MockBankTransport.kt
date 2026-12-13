@@ -148,13 +148,16 @@ class MockBankTransport : HttpTransport {
         val values = JSONArray()
         page.forEach { t ->
             val party = JSONObject().put("holderName", t.counterparty)
-            values.put(
-                JSONObject().put("reference", t.reference).put("bookingStatus", "BOOKED").put("bookingDate", t.bookingDate.toString())
-                    .put("amount", amount(t.amount))
-                    .put(if (t.amount.isNegative) "creditor" else "remitter", party)
-                    .put("remittanceInfo", "01" + t.purpose)
-                    .put("transactionType", JSONObject().put("key", if (t.kind == TransactionKind.DIRECT_DEBIT) "DIRECT_DEBIT" else "TRANSFER")),
-            )
+            if (t.counterpartyIban.isNotEmpty()) party.put("iban", t.counterpartyIban)
+            val key = t.typeKey.ifEmpty { if (t.kind == TransactionKind.DIRECT_DEBIT) "DIRECT_DEBIT" else "TRANSFER" }
+            val json = JSONObject().put("reference", t.reference).put("bookingStatus", "BOOKED").put("bookingDate", t.bookingDate.toString())
+                .put("amount", amount(t.amount))
+                .put(if (t.amount.isNegative) "creditor" else "remitter", party)
+                .put("remittanceInfo", "01" + t.purpose)
+                .put("transactionType", JSONObject().put("key", key).put("text", t.typeText))
+            if (t.mandateId.isNotEmpty()) json.put("directDebitMandateId", t.mandateId)
+            if (t.creditorId.isNotEmpty()) json.put("directDebitCreditorId", t.creditorId)
+            values.put(json)
         }
         return json(JSONObject().put("paging", JSONObject().put("index", first).put("matches", all.size)).put("values", values))
     }

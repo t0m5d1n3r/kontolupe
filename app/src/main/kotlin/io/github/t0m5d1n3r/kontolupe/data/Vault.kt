@@ -25,14 +25,15 @@ import javax.crypto.spec.GCMParameterSpec
  * - Zugangsdaten: AES-256-GCM mit einem Schlüssel im Android Keystore, der nur kurz nach
  *   Fingerabdruck, Gesicht oder Geräte-PIN benutzbar ist. Wird ein neuer Fingerabdruck
  *   eingerichtet, macht Android den Schlüssel ungültig; dann müssen die Zugangsdaten neu eingegeben werden.
- * - Zwischenspeicher (Konten, Umsätze, Depot): AES-256-GCM mit einem eigenen Keystore-Schlüssel.
- *   Er ist ohnehin nur nach dem Entsperren der App sichtbar.
+ * - Zwischenspeicher (Konten, Umsätze, Depot) und Planung (Budgets, Sparziele, eigene Regeln):
+ *   AES-256-GCM mit einem eigenen Keystore-Schlüssel. Sie sind ohnehin nur nach dem Entsperren der App sichtbar.
  * - Alles liegt im Ordner ohne Sicherung (`noBackupFilesDir`).
  */
 class Vault(private val context: Context) {
     private val dir: File get() = context.noBackupFilesDir
     private val credFile get() = File(dir, "credentials.bin")
     private val cacheFile get() = File(dir, "snapshot.bin")
+    private val settingsFile get() = File(dir, "planning.bin")
     private val keyStore: KeyStore = KeyStore.getInstance(PROVIDER).apply { load(null) }
 
     /** Fehler, nach dem die Zugangsdaten neu eingegeben werden müssen. */
@@ -87,10 +88,21 @@ class Vault(private val context: Context) {
         null // unlesbarer Zwischenspeicher ist kein Drama: er wird beim nächsten Abruf neu geschrieben
     }
 
-    /** Entfernt Zugangsdaten, Zwischenspeicher und Schlüssel. */
+    /** Planungseinstellungen (Text aus PlanningCodec), gleich verschlüsselt wie der Zwischenspeicher. */
+    fun saveSettings(text: String) = writeAtomically(settingsFile, encrypt(cacheKey(), text.toByteArray()))
+
+    /** null, wenn nichts gespeichert oder unlesbar ist (z. B. Schlüssel nach einer Wiederherstellung verloren). */
+    fun loadSettings(): String? = try {
+        settingsFile.takeIf { it.exists() }?.readBytes()?.let { String(decrypt(cacheKey(), it)) }
+    } catch (_: Exception) {
+        null
+    }
+
+    /** Entfernt Zugangsdaten, Zwischenspeicher, Planung und Schlüssel. */
     fun wipe() {
         credFile.delete()
         cacheFile.delete()
+        settingsFile.delete()
         deleteKey(CRED_KEY)
         deleteKey(CACHE_KEY)
         context.getSharedPreferences(GUARD_PREFS, Context.MODE_PRIVATE).edit(commit = true) { clear() }
