@@ -91,7 +91,7 @@ class ComdirectClientTest {
     fun rejectedPushIsReported() = runTest {
         val bank = FakeBank().apply { pushFinalStatus = "REJECTED"; pendingPolls = 0 }
         val e = assertFailsWith<BankException.PushRejected> { bank.client().login(CREDS) }
-        assertTrue(e.userMessage.contains("REJECTED"))
+        assertEquals("REJECTED", e.bankStatus)
     }
 
     @Test
@@ -133,7 +133,7 @@ class ComdirectClientTest {
         val client = bank.client()
         client.login(CREDS)
         bank.clock += 540_000 // 9 Minuten später
-        client.get("/banking/clients/user/v2/accounts/balances", what = "Konten")
+        client.get("/banking/clients/user/v2/accounts/balances", what = BankOperation.ACCOUNTS)
         assertEquals(1, bank.requests.count { "grant_type=refresh_token" in it.body.orEmpty() })
         assertEquals("Bearer bank2", bank.requests.last().headers["Authorization"])
     }
@@ -144,7 +144,7 @@ class ComdirectClientTest {
         val client = bank.client()
         client.login(CREDS)
         bank.clock += 540_000
-        assertFailsWith<BankException.SessionExpired> { client.get("/banking/clients/user/v2/accounts/balances", what = "Konten") }
+        assertFailsWith<BankException.SessionExpired> { client.get("/banking/clients/user/v2/accounts/balances", what = BankOperation.ACCOUNTS) }
         assertFalse(client.isLoggedIn)
     }
 
@@ -154,7 +154,7 @@ class ComdirectClientTest {
         val client = bank.client()
         client.login(CREDS)
         bank.dataStatus = 401
-        assertFailsWith<BankException.SessionExpired> { client.get("/banking/clients/user/v2/accounts/balances", what = "Konten") }
+        assertFailsWith<BankException.SessionExpired> { client.get("/banking/clients/user/v2/accounts/balances", what = BankOperation.ACCOUNTS) }
         assertFalse(client.isLoggedIn)
     }
 
@@ -172,7 +172,7 @@ class ComdirectClientTest {
         client.logout()
         assertFalse(client.isLoggedIn)
         assertEquals("Bearer bank1", bank.requests.single { it.url.endsWith("/oauth/revoke") }.headers["Authorization"])
-        assertFailsWith<BankException.NotLoggedIn> { client.get("/x", what = "x") }
+        assertFailsWith<BankException.NotLoggedIn> { client.get("/x", what = BankOperation.OTHER) }
     }
 
     @Test

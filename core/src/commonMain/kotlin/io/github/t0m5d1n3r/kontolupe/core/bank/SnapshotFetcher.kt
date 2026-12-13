@@ -19,7 +19,7 @@ class SnapshotFetcher(private val client: ComdirectClient, private val clock: ()
 
     suspend fun fetch(today: LocalDate, monthsBack: Int = 14): Snapshot {
         val from = today.minus(DatePeriod(months = monthsBack))
-        val accounts = client.get("/banking/clients/user/v2/accounts/balances", what = "Konten").values.mapNotNull(::mapAccount)
+        val accounts = client.get("/banking/clients/user/v2/accounts/balances", what = BankOperation.ACCOUNTS).values.mapNotNull(::mapAccount)
 
         val transactions = buildList {
             for (a in accounts) {
@@ -29,10 +29,10 @@ class SnapshotFetcher(private val client: ComdirectClient, private val clock: ()
         }.sortedWith(compareByDescending<Transaction> { it.pending }.thenByDescending { it.bookingDate })
 
         val positions = buildList {
-            val depots = client.get("/brokerage/clients/user/v3/depots", what = "Depots").values
+            val depots = client.get("/brokerage/clients/user/v3/depots", what = BankOperation.DEPOTS).values
             for (d in depots) {
                 val id = d["depotId"].string ?: continue
-                val r = client.get("/brokerage/v3/depots/${urlEncode(id)}/positions", mapOf("with-attr" to "instrument"), "Depotbestand")
+                val r = client.get("/brokerage/v3/depots/${urlEncode(id)}/positions", mapOf("with-attr" to "instrument"), BankOperation.POSITIONS)
                 addAll(r.values.mapNotNull(::mapPosition))
             }
         }
@@ -54,11 +54,11 @@ class SnapshotFetcher(private val client: ComdirectClient, private val clock: ()
                 put("paging-count", PAGE_SIZE.toString())
             }
             val r = try {
-                client.get(path, query, "Umsätze")
+                client.get(path, query, BankOperation.TRANSACTIONS)
             } catch (e: BankException.Server) {
                 if (first == 0 && withDate && e.status in 400..499) {
                     withDate = false
-                    client.get(path, query - "min-bookingDate", "Umsätze")
+                    client.get(path, query - "min-bookingDate", BankOperation.TRANSACTIONS)
                 } else {
                     throw e
                 }
@@ -77,7 +77,7 @@ class SnapshotFetcher(private val client: ComdirectClient, private val clock: ()
 
     /** Vormerkungen sind nett, aber nicht wichtig: Fehler hier brechen den Abruf nicht ab. */
     private suspend fun fetchPending(accountId: String): List<Transaction> = try {
-        client.get("/banking/v1/accounts/${urlEncode(accountId)}/transactions", mapOf("transactionState" to "NOTBOOKED"), "Vormerkungen")
+        client.get("/banking/v1/accounts/${urlEncode(accountId)}/transactions", mapOf("transactionState" to "NOTBOOKED"), BankOperation.PENDING_TRANSACTIONS)
             .values.mapNotNull { mapTransaction(it, accountId, pending = true) }
     } catch (_: BankException.Server) {
         emptyList()

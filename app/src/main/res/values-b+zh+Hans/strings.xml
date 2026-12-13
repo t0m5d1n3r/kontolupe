@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 通用 -->
+    <string name="action_ok">确定</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_back">返回</string>
+    <string name="action_next">下一步</string>
+    <string name="dialog_notice_title">提示</string>
+
+    <!-- 标签页和标题栏 -->
+    <string name="tab_overview">概览</string>
+    <string name="tab_transactions">交易</string>
+    <string name="tab_planning">规划</string>
+    <string name="tab_depot">证券账户</string>
+    <string name="tab_more">更多</string>
+    <string name="chip_demo">演示</string>
+    <string name="chip_test_bank">测试银行</string>
+    <string name="planning_placeholder">预算、预测和目标将在第 2 阶段推出。</string>
+
+    <!-- 欢迎 -->
+    <string name="welcome_title">欢迎使用 Kontolupe</string>
+    <string name="welcome_intro">Kontolupe 在手机上清晰展示您的 comdirect 账户、交易和证券账户。</string>
+    <string name="welcome_bullet_free">免费、无广告、开源</string>
+    <string name="welcome_bullet_readonly">只读：不交易，不转账</string>
+    <string name="welcome_bullet_local">您的数据保留在本机，只发送给 comdirect</string>
+    <string name="welcome_bullet_phototan">像平常一样用 photoTAN 应用确认</string>
+    <string name="welcome_setup">开始设置</string>
+    <string name="welcome_demo">先用示例数据看看</string>
+    <string name="disclaimer">Kontolupe 不是 comdirect bank AG 的产品。</string>
+
+    <!-- 锁定界面 -->
+    <string name="locked_title">Kontolupe 已锁定</string>
+    <string name="locked_text">您的数据已加密。请解锁后打开。</string>
+    <string name="locked_unlock">解锁</string>
+    <string name="unlock_prompt_title">解锁 Kontolupe</string>
+    <string name="unlock_prompt_subtitle">使用指纹、面部或设备 PIN</string>
+    <string name="save_prompt_title">保存登录信息</string>
+
+    <!-- 设置向导 -->
+    <string name="wizard_step" tools:ignore="PluralsCandidate">第 %1$d 步，共 %2$d 步</string>
+    <string name="wizard_phototan_title">photoTAN 应用准备好了吗？</string>
+    <string name="wizard_phototan_text1">Kontolupe 请求确认的方式与 comdirect 网站相同：在 photoTAN 应用中收到一条消息，由您在那里确认。</string>
+    <string name="wizard_phototan_text2">comdirect photoTAN 应用是否已在本机或另一部手机上设置好，并已开启 Push 确认？</string>
+    <string name="wizard_phototan_help">操作方法：从 Google Play 安装 comdirect 的 photoTAN 应用，并按提示完成激活。在 photoTAN 应用的设置中可以开启 Push 确认。完成后回到这里继续。</string>
+    <string name="wizard_phototan_yes">是的，已设置</string>
+    <string name="wizard_phototan_no">没有，怎么设置？</string>
+    <string name="wizard_access_title">开通应用访问权限</string>
+    <string name="wizard_access_intro">为了让 Kontolupe 能与您的银行通信，需要一次性开通“开发者访问”（“Entwicklerzugang”）。它是免费的，只属于您本人。</string>
+    <string name="wizard_access_step1">在浏览器中登录 comdirect 网上银行（手机或电脑均可）。</string>
+    <string name="wizard_access_step2">打开“管理”（“Verwaltung”）栏目，再进入“开发者访问”（“Entwicklerzugang”）。</string>
+    <string name="wizard_access_step3">如尚未开通，请开通该访问权限，并像平常一样用 photoTAN 应用确认。</string>
+    <string name="wizard_access_step4">页面上会显示您的“Client-ID”和“Client-Secret”。下一步需要用到它们。</string>
+    <string name="wizard_access_tip">提示：最简单的方法是在本机浏览器中打开网上银行，复制这两个值，然后在下一步粘贴。请像对待密码一样保管它们，不要通过电子邮件或聊天软件发送。</string>
+    <string name="wizard_client_title">Client-ID 和 Client-Secret</string>
+    <string name="wizard_client_text">请完全按照网上银行“开发者访问”（“Entwicklerzugang”）中显示的内容输入。</string>
+    <string name="label_client_id">Client-ID</string>
+    <string name="label_client_secret">Client-Secret</string>
+    <string name="wizard_login_title">登录号和 PIN</string>
+    <string name="wizard_login_text">与登录 comdirect 网站时使用的信息相同。</string>
+    <string name="label_zugangsnummer">登录号（Zugangsnummer）</string>
+    <string name="label_pin">PIN</string>
+    <string name="wizard_login_hint">两者只以加密形式保存在本机。注意：输错 3 次后银行会锁定访问。因此 Kontolupe 从不自动重试。</string>
+    <string name="wizard_save_title">保存并连接</string>
+    <string name="wizard_save_no_lock">本机未设置屏幕锁定。请在 Android 设置中设置 PIN、图案或指纹。没有屏幕锁定，Kontolupe 无法安全保存您的登录信息。</string>
+    <string name="wizard_save_text1">您的登录信息现在将用一个密钥加密，该密钥只能通过您的指纹、面部或设备 PIN 解锁。</string>
+    <string name="wizard_save_text2">之后 Kontolupe 会请求第一次确认。请准备好 photoTAN 应用，并在其中确认消息。</string>
+    <string name="wizard_save_button">保存并连接</string>
+
+    <!-- 登录和 TAN -->
+    <string name="conn_title_tan">输入 TAN</string>
+    <string name="conn_title_login">登录 comdirect</string>
+    <string name="conn_checking">正在验证登录信息…</string>
+    <string name="conn_requesting">正在请求确认…</string>
+    <string name="conn_finishing">已收到确认，正在建立连接…</string>
+    <string name="conn_send_tan">发送 TAN</string>
+    <string name="push_wait_text">请现在打开 photoTAN 应用并确认登录。</string>
+    <string name="push_time_left">剩余 %1$s 分钟</string>
+    <string name="push_cancel_note">提示：已取消的请求在银行那里也算作未确认。</string>
+    <string name="tan_photo_text">银行没有发送 Push 确认。请用 photoTAN 应用扫描图形，并输入显示的 TAN。</string>
+    <string name="tan_sms_text">请输入短信中的 TAN。</string>
+    <string name="tan_sms_text_to">请输入短信中的 TAN（已发送至 %1$s）。</string>
+    <string name="tan_other_text">请输入 TAN（方式：%1$s）。</string>
+    <string name="tan_image_desc">photoTAN 图形</string>
+    <string name="tan_image_error">无法显示银行的图形。请取消并稍后重试。不要输入猜测的 TAN。</string>
+    <string name="label_tan">TAN</string>
+    <plurals name="tan_attempts_left">
+        <item quantity="other">还剩 %d 次尝试，之后 Kontolupe 将停止，以防账户被锁定。</item>
+    </plurals>
+
+    <!-- 连接状态 -->
+    <string name="status_online">已连接 comdirect</string>
+    <string name="status_as_of">数据时间：%1$s</string>
+    <string name="status_refresh">刷新</string>
+    <string name="status_loading">正在加载数据…</string>
+    <string name="status_connecting">正在登录…</string>
+    <string name="status_no_data">尚未加载数据</string>
+    <string name="status_offline">未连接</string>
+    <string name="status_offline_with_data">数据时间：%1$s。如需最新数据，请连接 comdirect；在 photoTAN 应用中确认。</string>
+    <string name="status_offline_no_data">连接 comdirect 以加载数据。在 photoTAN 应用中确认。</string>
+    <string name="status_connect">连接并刷新</string>
+
+    <!-- 概览、交易、证券账户 -->
+    <string name="overview_net_worth">总资产</string>
+    <string name="overview_accounts">账户</string>
+    <string name="overview_depot">证券账户</string>
+    <string name="overview_income">收入</string>
+    <string name="overview_expenses">支出</string>
+    <string name="overview_balance">结余</string>
+    <string name="depot_value">证券市值</string>
+    <string name="depot_today">今日</string>
+    <string name="depot_profit_loss">总盈亏</string>
+    <string name="overview_recent">最近交易</string>
+    <string name="overview_show_all">查看全部</string>
+    <string name="transaction_fallback">交易</string>
+    <string name="transaction_pending">待入账</string>
+    <string name="transactions_pending_header">待入账</string>
+    <string name="transactions_empty">尚未加载交易。</string>
+    <string name="depot_empty">没有证券持仓或尚未加载。</string>
+    <string name="depot_positions">持仓</string>
+    <string name="depot_position_detail">%1$s · %2$s 份 · WKN %3$s</string>
+    <string name="instrument_etf">ETF</string>
+    <string name="instrument_share">股票</string>
+    <string name="instrument_fund">基金</string>
+    <string name="instrument_bond">债券</string>
+    <string name="instrument_other">证券</string>
+
+    <!-- 更多 -->
+    <string name="more_demo_text">您看到的是虚构的示例数据。完成设置后即可使用真实数据。</string>
+    <string name="more_end_demo">结束演示</string>
+    <string name="more_connection">连接</string>
+    <string name="more_connected">已连接 comdirect。</string>
+    <string name="more_not_connected">未连接。</string>
+    <string name="more_data_from">数据时间：%1$s。</string>
+    <string name="more_disconnect">断开连接</string>
+    <string name="more_lock">锁定应用</string>
+    <string name="more_guard_title">账户锁定保护</string>
+    <string name="more_guard_text" tools:ignore="PluralsCandidate">comdirect 会在 %1$d 次未确认的 TAN 请求或 %2$d 次错误输入后锁定访问。Kontolupe 会在此之前很早停止，并且从不自行请求 TAN。</string>
+    <string name="more_guard_open">未确认的请求：%1$d（应用在 %2$d 次时停止）</string>
+    <string name="more_guard_wrong_tans">错误的 TAN：%1$d（应用在 %2$d 次时停止）</string>
+    <string name="more_guard_wrong_logins">被拒绝的登录：%1$d（应用在 %2$d 次时停止）</string>
+    <string name="more_guard_reset">重置计数</string>
+    <string name="more_credentials">登录信息</string>
+    <string name="more_credentials_text">Client-ID、Client-Secret、登录号和 PIN 仅以加密形式保存在本机。</string>
+    <string name="more_change_credentials">更改登录信息</string>
+    <string name="more_wipe">从本机删除全部数据</string>
+    <string name="more_language">语言</string>
+    <string name="more_language_change">更改语言</string>
+    <string name="language_system">系统语言</string>
+    <string name="language_dialog_title">选择语言</string>
+    <string name="more_about">关于 Kontolupe</string>
+    <string name="more_version">版本 %1$s</string>
+    <string name="more_about_text">免费且开源（MIT 许可证）。Kontolupe 只读取数据：不交易，不转账。您的数据只发送给 comdirect，绝不发送给第三方或开发者。Kontolupe 不是 comdirect bank AG 的产品。</string>
+    <string name="reset_title">重置计数？</string>
+    <string name="reset_text">仅当您刚刚成功登录 comdirect 网站或 comdirect 应用后才重置。只有这样银行才会同时重置其计数。否则可能导致访问被锁定。</string>
+    <string name="reset_confirm">我已登录</string>
+    <string name="wipe_title">删除全部？</string>
+    <string name="wipe_text">登录信息、缓存的账户数据和密钥将从本机删除。此操作无法撤销。您在 comdirect 的账户不受影响。</string>
+    <string name="wipe_confirm">永久删除</string>
+
+    <!-- 锁定保护 -->
+    <string name="guard_many_open" tools:ignore="PluralsCandidate">未确认的 TAN 请求：%1$d。达到 %2$d 次时银行将锁定访问。请务必在 photoTAN 应用中确认下一次请求。</string>
+    <string name="guard_last_login_rejected">上次登录被拒绝（登录号或 PIN）。失败 3 次后银行将锁定访问。</string>
+    <string name="guard_block_open">为防止账户被锁定，应用不再请求 TAN。未确认的请求：%1$d。请先登录一次 comdirect 网站或 comdirect 应用，然后可在 Kontolupe 的“更多”中重置计数。</string>
+    <string name="guard_block_logins">为防止账户被锁定，应用不再尝试登录。被拒绝的登录（登录号或 PIN）：%1$d。请检查后在“更多”中重新输入。</string>
+    <string name="guard_block_tans">为防止账户被锁定，应用不再接受 TAN。错误的 TAN：%1$d。请先登录一次 comdirect 网站或 comdirect 应用，然后在“更多”中重置计数。</string>
+
+    <!-- 错误 -->
+    <string name="error_invalid_client">开发者访问的登录信息（Client-ID 或 Client-Secret）不正确。请重新复制。</string>
+    <string name="error_invalid_login">登录号或 PIN 不正确。注意：失败 3 次后银行将锁定访问。</string>
+    <string name="error_account_locked">您的访问已被银行锁定。可在 comdirect 网站上或致电 comdirect 解锁。</string>
+    <string name="error_push_timeout">未在 photoTAN 应用中收到确认。您可以重试。</string>
+    <string name="error_push_rejected">登录在 photoTAN 应用中被拒绝或已过期。您可以重试。（银行消息：%1$s）</string>
+    <string name="error_wrong_tan">TAN 不正确。</string>
+    <string name="error_cancelled">已取消。</string>
+    <string name="error_not_logged_in">未连接 comdirect。</string>
+    <string name="error_session_expired">与 comdirect 的连接已过期。请重新连接。</string>
+    <string name="error_network">无法连接 comdirect。请检查网络连接。</string>
+    <string name="error_server">%1$s：comdirect 报告错误（HTTP %2$d）。</string>
+    <string name="error_protocol">comdirect 返回了意外的响应：%1$s</string>
+    <string name="error_keystore">手机的安全密钥存储不可用：%1$s</string>
+    <string name="error_needs_unlock">请重新解锁后再试一次。</string>
+    <string name="error_unlock_first">请先解锁。</string>
+    <string name="error_unexpected">意外错误：%1$s</string>
+    <string name="error_no_screen_lock">请先设置屏幕锁定。</string>
+    <string name="error_unlock_unavailable">本机目前无法通过指纹、面部或设备 PIN 解锁。</string>
+    <string name="error_credentials_none">未保存登录信息。</string>
+    <string name="error_credentials_key_missing">登录信息的密钥丢失。请重新输入登录信息。</string>
+    <string name="error_credentials_invalidated">手机的安全设置已更改（例如新增了指纹）。出于安全原因，需要重新输入登录信息。</string>
+
+    <!-- 银行可能报告错误的步骤 -->
+    <string name="op_login">登录</string>
+    <string name="op_session">获取会话</string>
+    <string name="op_request_tan">请求 TAN</string>
+    <string name="op_activate_tan">激活确认</string>
+    <string name="op_banking_access">银行访问</string>
+    <string name="op_accounts">账户</string>
+    <string name="op_depots">证券账户</string>
+    <string name="op_positions">证券持仓</string>
+    <string name="op_transactions">交易</string>
+    <string name="op_pending_transactions">待入账交易</string>
+    <string name="op_other">查询</string>
+</resources>

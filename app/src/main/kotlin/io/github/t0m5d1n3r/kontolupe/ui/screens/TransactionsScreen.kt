@@ -11,19 +11,23 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import io.github.t0m5d1n3r.kontolupe.core.Format
+import io.github.t0m5d1n3r.kontolupe.R
+import io.github.t0m5d1n3r.kontolupe.ui.rememberFmt
 import io.github.t0m5d1n3r.kontolupe.core.model.Transaction
 
 /** Alle Umsätze, nach Monaten gruppiert, neueste zuerst. */
 @Composable
 fun TransactionsScreen(transactions: List<Transaction>, modifier: Modifier = Modifier) {
-    val byMonth = remember(transactions) {
-        transactions.groupBy { if (it.pending) "Vorgemerkt" else Format.monthYear(it.bookingDate) }
+    val fmt = rememberFmt()
+    val pendingHeader = stringResource(R.string.transactions_pending_header)
+    val byMonth = remember(transactions, fmt, pendingHeader) {
+        transactions.groupBy { if (it.pending) pendingHeader else fmt.monthYear(it.bookingDate) }
     }
     if (transactions.isEmpty()) {
-        PlaceholderScreen("Noch keine Umsätze geladen.", modifier)
+        PlaceholderScreen(stringResource(R.string.transactions_empty), modifier)
         return
     }
     LazyColumn(modifier, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {

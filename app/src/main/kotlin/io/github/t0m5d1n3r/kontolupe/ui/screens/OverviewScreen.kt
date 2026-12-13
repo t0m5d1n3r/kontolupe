@@ -19,11 +19,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.core.Format
 import io.github.t0m5d1n3r.kontolupe.core.model.Money
 import io.github.t0m5d1n3r.kontolupe.core.model.Snapshot
 import io.github.t0m5d1n3r.kontolupe.core.summarize
+import io.github.t0m5d1n3r.kontolupe.ui.rememberFmt
 import kotlinx.datetime.LocalDate
 
 @Composable
@@ -35,6 +38,7 @@ fun OverviewScreen(
     header: @Composable () -> Unit = {},
 ) {
     val summary = remember(snapshot, today) { snapshot.summarize(today) }
+    val fmt = rememberFmt()
 
     Column(
         modifier
@@ -49,25 +53,25 @@ fun OverviewScreen(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(Modifier.padding(20.dp)) {
-                Text("Gesamtvermögen", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                Text(stringResource(R.string.overview_net_worth), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
                 MoneyText(summary.netWorth, style = MaterialTheme.typography.headlineMedium)
                 Spacer(Modifier.height(12.dp))
-                LabeledAmount("Konten", summary.cash)
-                LabeledAmount("Depot", summary.depot)
+                LabeledAmount(stringResource(R.string.overview_accounts), summary.cash)
+                LabeledAmount(stringResource(R.string.overview_depot), summary.depot)
             }
         }
 
-        SectionTitle(Format.monthYear(today))
+        SectionTitle(fmt.monthYear(today))
         AppCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
-                LabeledAmount("Einnahmen", summary.monthIncome, colored = true)
-                LabeledAmount("Ausgaben", summary.monthExpenses, colored = true)
+                LabeledAmount(stringResource(R.string.overview_income), summary.monthIncome, colored = true)
+                LabeledAmount(stringResource(R.string.overview_expenses), summary.monthExpenses, colored = true)
                 HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                LabeledAmount("Saldo", summary.monthBalance, colored = true, signed = true)
+                LabeledAmount(stringResource(R.string.overview_balance), summary.monthBalance, colored = true, signed = true)
             }
         }
 
-        SectionTitle("Konten")
+        SectionTitle(stringResource(R.string.overview_accounts))
         AppCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                 snapshot.accounts.forEachIndexed { i, acc ->
@@ -84,19 +88,19 @@ fun OverviewScreen(
         }
 
         if (snapshot.positions.isNotEmpty()) {
-            SectionTitle("Depot")
+            SectionTitle(stringResource(R.string.overview_depot))
             AppCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
-                    LabeledAmount("Depotwert", summary.depot)
-                    LabeledAmount("Heute", summary.depotChangeToday, colored = true, signed = true)
-                    LabeledAmount("Gewinn/Verlust gesamt", summary.depotProfitLoss, colored = true, signed = true)
+                    LabeledAmount(stringResource(R.string.depot_value), summary.depot)
+                    LabeledAmount(stringResource(R.string.depot_today), summary.depotChangeToday, colored = true, signed = true)
+                    LabeledAmount(stringResource(R.string.depot_profit_loss), summary.depotProfitLoss, colored = true, signed = true)
                 }
             }
         }
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            SectionTitle("Letzte Umsätze")
-            TextButton(onClick = onShowAllTransactions) { Text("Alle anzeigen") }
+            SectionTitle(stringResource(R.string.overview_recent))
+            TextButton(onClick = onShowAllTransactions) { Text(stringResource(R.string.overview_show_all)) }
         }
         AppCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {

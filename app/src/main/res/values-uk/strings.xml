@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Загальне -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_back">Назад</string>
+    <string name="action_next">Далі</string>
+    <string name="dialog_notice_title">Увага</string>
+
+    <!-- Вкладки та заголовок -->
+    <string name="tab_overview">Огляд</string>
+    <string name="tab_transactions">Операції</string>
+    <string name="tab_planning">Планування</string>
+    <string name="tab_depot">Депо</string>
+    <string name="tab_more">Більше</string>
+    <string name="chip_demo">Демо</string>
+    <string name="chip_test_bank">Тестовий банк</string>
+    <string name="planning_placeholder">Бюджети, прогноз і цілі з’являться на етапі 2.</string>
+
+    <!-- Вітання -->
+    <string name="welcome_title">Ласкаво просимо до Kontolupe</string>
+    <string name="welcome_intro">Kontolupe наочно показує Ваші рахунки comdirect, операції та депо на телефоні.</string>
+    <string name="welcome_bullet_free">Безкоштовно, без реклами, з відкритим кодом</string>
+    <string name="welcome_bullet_readonly">Лише читання: жодної торгівлі, жодних переказів</string>
+    <string name="welcome_bullet_local">Ваші дані залишаються на цьому телефоні й передаються лише comdirect</string>
+    <string name="welcome_bullet_phototan">Підтвердження як зазвичай у застосунку photoTAN</string>
+    <string name="welcome_setup">Налаштувати</string>
+    <string name="welcome_demo">Спочатку переглянути з прикладами даних</string>
+    <string name="disclaimer">Kontolupe не є продуктом comdirect bank AG.</string>
+
+    <!-- Екран блокування -->
+    <string name="locked_title">Kontolupe заблоковано</string>
+    <string name="locked_text">Ваші дані зашифровано. Щоб відкрити, розблокуйте застосунок.</string>
+    <string name="locked_unlock">Розблокувати</string>
+    <string name="unlock_prompt_title">Розблокувати Kontolupe</string>
+    <string name="unlock_prompt_subtitle">Відбитком пальця, обличчям або PIN-кодом пристрою</string>
+    <string name="save_prompt_title">Зберегти дані доступу</string>
+
+    <!-- Майстер налаштування -->
+    <string name="wizard_step" tools:ignore="PluralsCandidate">Крок %1$d з %2$d</string>
+    <string name="wizard_phototan_title">Застосунок photoTAN готовий?</string>
+    <string name="wizard_phototan_text1">Kontolupe запитує підтвердження так само, як сайт comdirect: сповіщенням у застосунку photoTAN, яке Ви там підтверджуєте.</string>
+    <string name="wizard_phototan_text2">Чи налаштовано застосунок comdirect photoTAN на цьому або іншому телефоні та чи ввімкнено підтвердження через Push?</string>
+    <string name="wizard_phototan_help">Як це зробити: встановіть застосунок photoTAN від comdirect із Google Play і виконайте там активацію. У налаштуваннях застосунку photoTAN можна ввімкнути підтвердження через Push. Після цього продовжте тут.</string>
+    <string name="wizard_phototan_yes">Так, налаштовано</string>
+    <string name="wizard_phototan_no">Ні, як це зробити?</string>
+    <string name="wizard_access_title">Відкрити доступ для застосунків</string>
+    <string name="wizard_access_intro">Щоб Kontolupe могло зв’язуватися з Вашим банком, один раз потрібен «доступ для розробників» («Entwicklerzugang»). Він безкоштовний і належить лише Вам.</string>
+    <string name="wizard_access_step1">Увійдіть у браузері в онлайн-банкінг comdirect (на телефоні або на комп’ютері).</string>
+    <string name="wizard_access_step2">Відкрийте розділ «Керування» («Verwaltung»), а в ньому «Доступ для розробників» («Entwicklerzugang»).</string>
+    <string name="wizard_access_step3">Активуйте доступ, якщо цього ще не зроблено. Підтвердьте як зазвичай у застосунку photoTAN.</string>
+    <string name="wizard_access_step4">Там будуть указані Ваші «Client-ID» і «Client-Secret». Вони знадобляться на наступному кроці.</string>
+    <string name="wizard_access_tip">Порада: найпростіше відкрити онлайн-банкінг у браузері цього телефона, скопіювати обидва значення та вставити їх на наступному кроці. Поводьтеся з ними як із паролем і не надсилайте їх електронною поштою чи в месенджері.</string>
+    <string name="wizard_client_title">Client-ID і Client-Secret</string>
+    <string name="wizard_client_text">Введіть їх точно так, як вони вказані в онлайн-банкінгу в розділі «Доступ для розробників» («Entwicklerzugang»).</string>
+    <string name="label_client_id">Client-ID</string>
+    <string name="label_client_secret">Client-Secret</string>
+    <string name="wizard_login_title">Номер доступу та PIN</string>
+    <string name="wizard_login_text">Ті самі дані, що й під час входу на сайт comdirect.</string>
+    <string name="label_zugangsnummer">Номер доступу (Zugangsnummer)</string>
+    <string name="label_pin">PIN</string>
+    <string name="wizard_login_hint">Обидва значення зберігаються лише в зашифрованому вигляді на цьому телефоні. Увага: після 3 неправильних введень банк блокує доступ. Тому Kontolupe ніколи не повторює спробу самостійно.</string>
+    <string name="wizard_save_title">Зберегти та під’єднатися</string>
+    <string name="wizard_save_no_lock">На цьому телефоні не налаштовано блокування екрана. Налаштуйте в параметрах Android PIN-код, графічний ключ або відбиток пальця. Без блокування екрана Kontolupe не може надійно зберегти Ваші дані доступу.</string>
+    <string name="wizard_save_text1">Зараз Ваші дані доступу буде зашифровано ключем, який відкривається лише Вашим відбитком пальця, обличчям або PIN-кодом пристрою.</string>
+    <string name="wizard_save_text2">Потім Kontolupe запитає перше підтвердження. Тримайте застосунок photoTAN напоготові та підтвердьте сповіщення в ньому.</string>
+    <string name="wizard_save_button">Зберегти та під’єднатися</string>
+
+    <!-- Вхід і TAN -->
+    <string name="conn_title_tan">Введіть TAN</string>
+    <string name="conn_title_login">Вхід у comdirect</string>
+    <string name="conn_checking">Перевірка даних доступу …</string>
+    <string name="conn_requesting">Запит підтвердження …</string>
+    <string name="conn_finishing">Підтвердження отримано, встановлюється з’єднання …</string>
+    <string name="conn_send_tan">Надіслати TAN</string>
+    <string name="push_wait_text">Відкрийте зараз застосунок photoTAN і підтвердьте вхід.</string>
+    <string name="push_time_left">Залишилося %1$s хв</string>
+    <string name="push_cancel_note">Увага: перерваний запит банк також вважає непідтвердженим.</string>
+    <string name="tan_photo_text">Банк не надіслав Push-підтвердження. Відскануйте зображення застосунком photoTAN і введіть показаний TAN.</string>
+    <string name="tan_sms_text">Введіть TAN із SMS.</string>
+    <string name="tan_sms_text_to">Введіть TAN із SMS (надіслано на %1$s).</string>
+    <string name="tan_other_text">Введіть TAN (метод: %1$s).</string>
+    <string name="tan_image_desc">Зображення photoTAN</string>
+    <string name="tan_image_error">Не вдалося показати зображення банку. Скасуйте вхід і спробуйте пізніше. Не вводьте TAN навмання.</string>
+    <string name="label_tan">TAN</string>
+    <plurals name="tan_attempts_left">
+        <item quantity="one">Залишилася %d спроба, потім Kontolupe зупиниться, щоб уникнути блокування.</item>
+        <item quantity="few">Залишилося %d спроби, потім Kontolupe зупиниться, щоб уникнути блокування.</item>
+        <item quantity="many">Залишилося %d спроб, потім Kontolupe зупиниться, щоб уникнути блокування.</item>
+        <item quantity="other">Залишилося %d спроби, потім Kontolupe зупиниться, щоб уникнути блокування.</item>
+    </plurals>
+
+    <!-- Стан з’єднання -->
+    <string name="status_online">Під’єднано до comdirect</string>
+    <string name="status_as_of">Дані на: %1$s</string>
+    <string name="status_refresh">Оновити</string>
+    <string name="status_loading">Завантаження даних …</string>
+    <string name="status_connecting">Виконується вхід …</string>
+    <string name="status_no_data">Дані ще не завантажено</string>
+    <string name="status_offline">Не під’єднано</string>
+    <string name="status_offline_with_data">Дані на: %1$s. Для актуальних даних під’єднайтеся до comdirect; підтвердження — у застосунку photoTAN.</string>
+    <string name="status_offline_no_data">Для завантаження під’єднайтеся до comdirect. Підтвердження — у застосунку photoTAN.</string>
+    <string name="status_connect">Під’єднатися та оновити</string>
+
+    <!-- Огляд, операції, депо -->
+    <string name="overview_net_worth">Загальний капітал</string>
+    <string name="overview_accounts">Рахунки</string>
+    <string name="overview_depot">Депо</string>
+    <string name="overview_income">Доходи</string>
+    <string name="overview_expenses">Витрати</string>
+    <string name="overview_balance">Сальдо</string>
+    <string name="depot_value">Вартість депо</string>
+    <string name="depot_today">Сьогодні</string>
+    <string name="depot_profit_loss">Прибуток/збиток загалом</string>
+    <string name="overview_recent">Останні операції</string>
+    <string name="overview_show_all">Показати всі</string>
+    <string name="transaction_fallback">Операція</string>
+    <string name="transaction_pending">в обробці</string>
+    <string name="transactions_pending_header">В обробці</string>
+    <string name="transactions_empty">Операції ще не завантажено.</string>
+    <string name="depot_empty">Депо порожнє або ще не завантажене.</string>
+    <string name="depot_positions">Позиції</string>
+    <string name="depot_position_detail">%1$s · %2$s шт. · WKN %3$s</string>
+    <string name="instrument_etf">ETF</string>
+    <string name="instrument_share">Акція</string>
+    <string name="instrument_fund">Фонд</string>
+    <string name="instrument_bond">Облігація</string>
+    <string name="instrument_other">Цінний папір</string>
+
+    <!-- Більше -->
+    <string name="more_demo_text">Ви бачите вигадані приклади даних. З реальними даними Ви працюєте після налаштування.</string>
+    <string name="more_end_demo">Завершити демо</string>
+    <string name="more_connection">З’єднання</string>
+    <string name="more_connected">Під’єднано до comdirect.</string>
+    <string name="more_not_connected">Не під’єднано.</string>
+    <string name="more_data_from">Дані від %1$s.</string>
+    <string name="more_disconnect">Від’єднатися</string>
+    <string name="more_lock">Заблокувати застосунок</string>
+    <string name="more_guard_title">Захист від блокування рахунку</string>
+    <string name="more_guard_text" tools:ignore="PluralsCandidate">comdirect блокує доступ після %1$d непідтверджених запитів TAN або %2$d неправильних введень. Kontolupe зупиняється задовго до цього й ніколи не запитує TAN самостійно.</string>
+    <string name="more_guard_open">Непідтверджені запити: %1$d (застосунок зупиниться при %2$d)</string>
+    <string name="more_guard_wrong_tans">Неправильні TAN: %1$d (застосунок зупиниться при %2$d)</string>
+    <string name="more_guard_wrong_logins">Відхилені входи: %1$d (застосунок зупиниться при %2$d)</string>
+    <string name="more_guard_reset">Скинути лічильник</string>
+    <string name="more_credentials">Дані доступу</string>
+    <string name="more_credentials_text">Client-ID, Client-Secret, номер доступу та PIN зберігаються в зашифрованому вигляді лише на цьому телефоні.</string>
+    <string name="more_change_credentials">Змінити дані доступу</string>
+    <string name="more_wipe">Видалити все з цього телефона</string>
+    <string name="more_language">Мова</string>
+    <string name="more_language_change">Змінити мову</string>
+    <string name="language_system">Мова системи</string>
+    <string name="language_dialog_title">Виберіть мову</string>
+    <string name="more_about">Про Kontolupe</string>
+    <string name="more_version">Версія %1$s</string>
+    <string name="more_about_text">Безкоштовно та з відкритим кодом (ліцензія MIT). Kontolupe лише читає: жодної торгівлі, жодних переказів. Ваші дані передаються виключно comdirect, ніколи третім особам чи розробнику. Kontolupe не є продуктом comdirect bank AG.</string>
+    <string name="reset_title">Скинути лічильник?</string>
+    <string name="reset_text">Скидайте, лише якщо Ви щойно успішно увійшли на сайт comdirect або в застосунок comdirect. Лише тоді банк також скидає свій лічильник. Інакше загрожує блокування доступу.</string>
+    <string name="reset_confirm">Я виконав(ла) вхід</string>
+    <string name="wipe_title">Видалити все?</string>
+    <string name="wipe_text">Дані доступу, збережені дані рахунків і ключі буде видалено з цього телефона. Цю дію не можна скасувати. Ваш рахунок у comdirect не зачіпається.</string>
+    <string name="wipe_confirm">Видалити остаточно</string>
+
+    <!-- Захист від блокування -->
+    <string name="guard_many_open" tools:ignore="PluralsCandidate">Запити TAN без підтвердження: %1$d. При %2$d банк блокує доступ. Обов’язково підтвердьте наступний запит у застосунку photoTAN.</string>
+    <string name="guard_last_login_rejected">Останній вхід було відхилено (номер доступу або PIN). Після 3 невдалих спроб банк блокує доступ.</string>
+    <string name="guard_block_open">Для захисту від блокування застосунок більше не запитує TAN. Непідтверджені запити: %1$d. Увійдіть один раз на сайт comdirect або в застосунок comdirect. Після цього можна скинути лічильник у Kontolupe на вкладці «Більше».</string>
+    <string name="guard_block_logins">Для захисту від блокування застосунок більше не намагається увійти. Відхилені входи (номер доступу або PIN): %1$d. Перевірте дані та введіть їх знову на вкладці «Більше».</string>
+    <string name="guard_block_tans">Для захисту від блокування застосунок більше не приймає TAN. Неправильні TAN: %1$d. Увійдіть один раз на сайт comdirect або в застосунок comdirect, а потім скиньте лічильник на вкладці «Більше».</string>
+
+    <!-- Помилки -->
+    <string name="error_invalid_client">Дані доступу для розробників (Client-ID або Client-Secret) неправильні. Скопіюйте їх ще раз.</string>
+    <string name="error_invalid_login">Номер доступу або PIN неправильні. Увага: після 3 невдалих спроб банк блокує доступ.</string>
+    <string name="error_account_locked">Ваш доступ заблоковано банком. Розблокувати його можна на сайті comdirect або телефоном у comdirect.</string>
+    <string name="error_push_timeout">Підтвердження в застосунку photoTAN не отримано. Можна спробувати ще раз.</string>
+    <string name="error_push_rejected">Вхід було відхилено в застосунку photoTAN або його термін минув. Можна спробувати ще раз. (Повідомлення банку: %1$s)</string>
+    <string name="error_wrong_tan">TAN неправильний.</string>
+    <string name="error_cancelled">Скасовано.</string>
+    <string name="error_not_logged_in">Немає з’єднання з comdirect.</string>
+    <string name="error_session_expired">Термін з’єднання з comdirect минув. Під’єднайтеся знову.</string>
+    <string name="error_network">Немає з’єднання з comdirect. Перевірте підключення до інтернету.</string>
+    <string name="error_server">%1$s: comdirect повідомляє про помилку (HTTP %2$d).</string>
+    <string name="error_protocol">Неочікувана відповідь comdirect: %1$s</string>
+    <string name="error_keystore">Захищене сховище ключів телефона недоступне: %1$s</string>
+    <string name="error_needs_unlock">Розблокуйте застосунок ще раз і повторіть спробу.</string>
+    <string name="error_unlock_first">Спочатку розблокуйте застосунок.</string>
+    <string name="error_unexpected">Неочікувана помилка: %1$s</string>
+    <string name="error_no_screen_lock">Спочатку налаштуйте блокування екрана.</string>
+    <string name="error_unlock_unavailable">Розблокування відбитком пальця, обличчям або PIN-кодом пристрою зараз недоступне на цьому телефоні.</string>
+    <string name="error_credentials_none">Дані доступу не збережено.</string>
+    <string name="error_credentials_key_missing">Ключ для даних доступу відсутній. Введіть дані доступу знову.</string>
+    <string name="error_credentials_invalidated">Налаштування безпеки телефона було змінено (наприклад, новий відбиток пальця). З міркувань безпеки дані доступу потрібно ввести знову.</string>
+
+    <!-- Кроки, на яких банк може повідомити про помилку -->
+    <string name="op_login">Вхід</string>
+    <string name="op_session">Отримання сеансу</string>
+    <string name="op_request_tan">Запит TAN</string>
+    <string name="op_activate_tan">Активація підтвердження</string>
+    <string name="op_banking_access">Доступ до банкінгу</string>
+    <string name="op_accounts">Рахунки</string>
+    <string name="op_depots">Депо</string>
+    <string name="op_positions">Склад депо</string>
+    <string name="op_transactions">Операції</string>
+    <string name="op_pending_transactions">Операції в обробці</string>
+    <string name="op_other">Запит</string>
+</resources>

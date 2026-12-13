@@ -16,17 +16,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.core.model.InstrumentType
 import io.github.t0m5d1n3r.kontolupe.core.model.Position
 import io.github.t0m5d1n3r.kontolupe.core.model.sum
+import io.github.t0m5d1n3r.kontolupe.ui.rememberFmt
 
 /** Depotbestand: Summe oben, darunter jede Position. Auswertungen folgen in Etappe 3. */
 @Composable
 fun DepotScreen(positions: List<Position>, modifier: Modifier = Modifier) {
     if (positions.isEmpty()) {
-        PlaceholderScreen("Kein Depotbestand vorhanden oder noch nicht geladen.", modifier)
+        PlaceholderScreen(stringResource(R.string.depot_empty), modifier)
         return
     }
     val sorted = remember(positions) { positions.sortedByDescending { it.currentValue.cents } }
@@ -37,13 +40,13 @@ fun DepotScreen(positions: List<Position>, modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(Modifier.padding(20.dp)) {
-                    Text("Depotwert", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                    Text(stringResource(R.string.depot_value), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     MoneyText(positions.map { it.currentValue }.sum(), style = MaterialTheme.typography.headlineMedium)
-                    LabeledAmount("Heute", positions.map { it.changeToday }.sum(), colored = true, signed = true)
-                    LabeledAmount("Gewinn/Verlust gesamt", positions.map { it.profitLoss }.sum(), colored = true, signed = true)
+                    LabeledAmount(stringResource(R.string.depot_today), positions.map { it.changeToday }.sum(), colored = true, signed = true)
+                    LabeledAmount(stringResource(R.string.depot_profit_loss), positions.map { it.profitLoss }.sum(), colored = true, signed = true)
                 }
             }
-            SectionTitle("Positionen")
+            SectionTitle(stringResource(R.string.depot_positions))
         }
         items(sorted) { p ->
             PositionRow(p)
@@ -58,7 +61,7 @@ private fun PositionRow(p: Position) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(p.name, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(
-                "${typeLabel(p.type)} · ${quantity(p.quantityMilli)} Stück · WKN ${p.wkn}",
+                stringResource(R.string.depot_position_detail, stringResource(typeLabel(p.type)), rememberFmt().quantity(p.quantityMilli), p.wkn),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -73,15 +76,9 @@ private fun PositionRow(p: Position) {
 }
 
 private fun typeLabel(t: InstrumentType) = when (t) {
-    InstrumentType.ETF -> "ETF"
-    InstrumentType.SHARE -> "Aktie"
-    InstrumentType.FUND -> "Fonds"
-    InstrumentType.BOND -> "Anleihe"
-    InstrumentType.OTHER -> "Wertpapier"
-}
-
-private fun quantity(milli: Long): String {
-    val whole = milli / 1000
-    val frac = (milli % 1000).let { if (it < 0) -it else it }
-    return if (frac == 0L) whole.toString() else "$whole," + frac.toString().padStart(3, '0').trimEnd('0')
+    InstrumentType.ETF -> R.string.instrument_etf
+    InstrumentType.SHARE -> R.string.instrument_share
+    InstrumentType.FUND -> R.string.instrument_fund
+    InstrumentType.BOND -> R.string.instrument_bond
+    InstrumentType.OTHER -> R.string.instrument_other
 }

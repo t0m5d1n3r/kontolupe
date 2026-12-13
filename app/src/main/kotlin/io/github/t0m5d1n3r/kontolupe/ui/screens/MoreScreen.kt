@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -19,11 +18,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.t0m5d1n3r.kontolupe.BuildConfig
 import io.github.t0m5d1n3r.kontolupe.Connection
+import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.UiState
 import io.github.t0m5d1n3r.kontolupe.core.bank.TanGuard
+import io.github.t0m5d1n3r.kontolupe.ui.LanguageButton
+import io.github.t0m5d1n3r.kontolupe.ui.currentLanguageName
+import io.github.t0m5d1n3r.kontolupe.ui.rememberFmt
 
 @Composable
 fun MoreScreen(
@@ -38,76 +42,70 @@ fun MoreScreen(
 ) {
     var confirmReset by remember { mutableStateOf(false) }
     var confirmWipe by remember { mutableStateOf(false) }
+    val fmt = rememberFmt()
 
     Column(modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
         if (state.demo) {
-            SectionTitle("Demo")
-            InfoCard("Sie sehen erfundene Beispieldaten. Mit echten Daten arbeiten Sie nach der Einrichtung.") {
-                OutlinedButton(onClick = onEndDemo) { Text("Demo beenden") }
+            SectionTitle(stringResource(R.string.chip_demo))
+            InfoCard(stringResource(R.string.more_demo_text)) {
+                OutlinedButton(onClick = onEndDemo) { Text(stringResource(R.string.more_end_demo)) }
             }
         } else {
-            SectionTitle("Verbindung")
+            SectionTitle(stringResource(R.string.more_connection))
             val online = state.connection == Connection.Online
-            InfoCard(
-                (if (online) "Verbunden mit comdirect." else "Nicht verbunden.") +
-                    (state.snapshot?.fetchedAtMillis?.let { " Daten vom ${formatStand(it)}." } ?: ""),
-            ) {
-                if (online) OutlinedButton(onClick = onDisconnect) { Text("Verbindung trennen") }
-                OutlinedButton(onClick = onLock) { Text("App sperren") }
+            val status = stringResource(if (online) R.string.more_connected else R.string.more_not_connected)
+            val dataFrom = state.snapshot?.fetchedAtMillis?.let { stringResource(R.string.more_data_from, fmt.timestamp(it)) }
+            InfoCard(listOfNotNull(status, dataFrom).joinToString(" ")) {
+                if (online) OutlinedButton(onClick = onDisconnect) { Text(stringResource(R.string.more_disconnect)) }
+                OutlinedButton(onClick = onLock) { Text(stringResource(R.string.more_lock)) }
             }
 
-            SectionTitle("Schutz vor Kontosperre")
+            SectionTitle(stringResource(R.string.more_guard_title))
             val g = state.guard
             InfoCard(
-                "Die comdirect sperrt den Zugang nach ${TanGuard.BANK_LIMIT_OPEN} nicht bestätigten TAN-Anfragen oder 3 falschen Eingaben. " +
-                    "Kontolupe hört lange vorher auf und fragt nie von selbst nach einer TAN.\n\n" +
-                    "Nicht bestätigte Anfragen: ${g.openChallenges} (App stoppt bei ${TanGuard.BLOCK_OPEN})\n" +
-                    "Falsche TANs: ${g.wrongTans} (App stoppt bei ${TanGuard.BLOCK_WRONG_TANS})\n" +
-                    "Abgelehnte Anmeldungen: ${g.wrongLogins} (App stoppt bei ${TanGuard.BLOCK_LOGINS})",
+                stringResource(R.string.more_guard_text, TanGuard.BANK_LIMIT_OPEN, 3) + "\n\n" +
+                    stringResource(R.string.more_guard_open, g.openChallenges, TanGuard.BLOCK_OPEN) + "\n" +
+                    stringResource(R.string.more_guard_wrong_tans, g.wrongTans, TanGuard.BLOCK_WRONG_TANS) + "\n" +
+                    stringResource(R.string.more_guard_wrong_logins, g.wrongLogins, TanGuard.BLOCK_LOGINS),
             ) {
                 if (g.openChallenges > 0 || g.wrongTans > 0) {
-                    OutlinedButton(onClick = { confirmReset = true }) { Text("Zähler zurücksetzen") }
+                    OutlinedButton(onClick = { confirmReset = true }) { Text(stringResource(R.string.more_guard_reset)) }
                 }
             }
 
-            SectionTitle("Zugangsdaten")
-            InfoCard("Client-ID, Client-Secret, Zugangsnummer und PIN liegen verschlüsselt nur auf diesem Handy.") {
-                OutlinedButton(onClick = onChangeCredentials) { Text("Zugangsdaten ändern") }
-                OutlinedButton(onClick = { confirmWipe = true }) { Text("Alles von diesem Handy löschen") }
+            SectionTitle(stringResource(R.string.more_credentials))
+            InfoCard(stringResource(R.string.more_credentials_text)) {
+                OutlinedButton(onClick = onChangeCredentials) { Text(stringResource(R.string.more_change_credentials)) }
+                OutlinedButton(onClick = { confirmWipe = true }) { Text(stringResource(R.string.more_wipe)) }
             }
         }
 
-        SectionTitle("Über Kontolupe")
-        InfoCard(
-            "Version ${BuildConfig.VERSION_NAME}\n\n" +
-                "Kostenlos und quelloffen (MIT-Lizenz). Kontolupe liest nur: kein Handel, keine Überweisungen. " +
-                "Ihre Daten gehen ausschließlich an die comdirect, nie an Dritte oder den Entwickler. " +
-                "Kontolupe ist kein Angebot der comdirect bank AG.",
-        )
+        SectionTitle(stringResource(R.string.more_language))
+        InfoCard(currentLanguageName()) {
+            LanguageButton { onClick -> OutlinedButton(onClick = onClick) { Text(stringResource(R.string.more_language_change)) } }
+        }
+
+        SectionTitle(stringResource(R.string.more_about))
+        InfoCard(stringResource(R.string.more_version, BuildConfig.VERSION_NAME) + "\n\n" + stringResource(R.string.more_about_text))
         Spacer(Modifier.height(16.dp))
     }
 
     if (confirmReset) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
-            title = { Text("Zähler zurücksetzen?") },
-            text = {
-                Text(
-                    "Nur zurücksetzen, wenn Sie sich gerade erfolgreich auf der comdirect-Website oder in der comdirect-App angemeldet haben. " +
-                        "Erst dann setzt auch die Bank ihren Zähler zurück. Sonst droht die Sperre des Zugangs.",
-                )
-            },
-            confirmButton = { TextButton(onClick = { confirmReset = false; onResetGuard() }) { Text("Ich habe mich angemeldet") } },
-            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Abbrechen") } },
+            title = { Text(stringResource(R.string.reset_title)) },
+            text = { Text(stringResource(R.string.reset_text)) },
+            confirmButton = { TextButton(onClick = { confirmReset = false; onResetGuard() }) { Text(stringResource(R.string.reset_confirm)) } },
+            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
     if (confirmWipe) {
         AlertDialog(
             onDismissRequest = { confirmWipe = false },
-            title = { Text("Alles löschen?") },
-            text = { Text("Zugangsdaten, zwischengespeicherte Kontodaten und Schlüssel werden von diesem Handy entfernt. Das lässt sich nicht rückgängig machen. Ihr Konto bei der comdirect bleibt unberührt.") },
-            confirmButton = { TextButton(onClick = { confirmWipe = false; onWipe() }) { Text("Endgültig löschen") } },
-            dismissButton = { TextButton(onClick = { confirmWipe = false }) { Text("Abbrechen") } },
+            title = { Text(stringResource(R.string.wipe_title)) },
+            text = { Text(stringResource(R.string.wipe_text)) },
+            confirmButton = { TextButton(onClick = { confirmWipe = false; onWipe() }) { Text(stringResource(R.string.wipe_confirm)) } },
+            dismissButton = { TextButton(onClick = { confirmWipe = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }

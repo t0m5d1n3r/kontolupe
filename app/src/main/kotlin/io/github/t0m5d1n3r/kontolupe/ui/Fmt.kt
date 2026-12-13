@@ -1,0 +1,62 @@
+package io.github.t0m5d1n3r.kontolupe.ui
+
+import android.icu.text.DateFormat
+import android.icu.text.NumberFormat
+import android.icu.util.Currency
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import io.github.t0m5d1n3r.kontolupe.core.model.Money
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.number
+import java.math.BigDecimal
+import java.util.Date
+import java.util.GregorianCalendar
+import java.util.Locale
+
+/**
+ * Zahlen, Beträge und Daten in der Sprache der App (ICU des Systems).
+ * Die Währung kommt aus den Bankdaten (meist EUR) und wird nicht umgerechnet.
+ */
+class Fmt(val locale: Locale) {
+    private val currencyFormats = HashMap<String, NumberFormat>()
+    private val dateFormat = DateFormat.getDateInstance(DateFormat.MEDIUM, locale)
+    private val monthYearFormat = DateFormat.getInstanceForSkeleton("yMMMM", locale)
+    private val timestampFormat = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale)
+    private val quantityFormat = NumberFormat.getNumberInstance(locale).apply { maximumFractionDigits = 3 }
+
+    /** Betrag mit Währung; mit [signed] bekommen positive Beträge ein „+“. Minus als echtes Minuszeichen. */
+    fun money(m: Money, signed: Boolean = false): String {
+        val nf = currencyFormats.getOrPut(m.currency) {
+            NumberFormat.getCurrencyInstance(locale).apply {
+                runCatching { currency = Currency.getInstance(m.currency) }
+            }
+        }
+        val text = nf.format(BigDecimal.valueOf(m.cents, 2)).replace('-', MINUS)
+        return if (signed && m.cents > 0) "+$text" else text
+    }
+
+    fun date(d: LocalDate): String = dateFormat.format(d.toDate())
+
+    /** z. B. „Dezember 2026“, „December 2026“, „2026年12月“. */
+    fun monthYear(d: LocalDate): String = monthYearFormat.format(d.toDate())
+
+    /** Zeitpunkt des Datenabrufs. */
+    fun timestamp(millis: Long): String = timestampFormat.format(Date(millis))
+
+    /** Stückzahl in Tausendsteln. */
+    fun quantity(milli: Long): String = quantityFormat.format(BigDecimal.valueOf(milli, 3))
+
+    private fun LocalDate.toDate(): Date = GregorianCalendar(year, month.number - 1, day, 12, 0).time
+
+    private companion object {
+        const val MINUS = '−'
+    }
+}
+
+/** Formatierer für die aktuelle Sprache der Oberfläche. */
+@Composable
+fun rememberFmt(): Fmt {
+    val locale = LocalConfiguration.current.locales[0]
+    return remember(locale) { Fmt(locale) }
+}

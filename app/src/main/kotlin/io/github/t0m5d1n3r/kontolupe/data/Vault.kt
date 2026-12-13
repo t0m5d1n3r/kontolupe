@@ -36,10 +36,12 @@ class Vault(private val context: Context) {
     private val keyStore: KeyStore = KeyStore.getInstance(PROVIDER).apply { load(null) }
 
     /** Fehler, nach dem die Zugangsdaten neu eingegeben werden müssen. */
-    class CredentialsLost(message: String) : Exception(message)
+    class CredentialsLost(val reason: Reason) : Exception("credentials lost: $reason") {
+        enum class Reason { NONE_SAVED, KEY_MISSING, KEY_INVALIDATED }
+    }
 
     /** Das Entsperren ist zu lange her (oder hat nicht stattgefunden). */
-    class NeedsUnlock : Exception("Bitte zuerst entsperren.")
+    class NeedsUnlock : Exception("user authentication required")
 
     fun isDeviceSecure(): Boolean =
         (context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isDeviceSecure
@@ -65,9 +67,9 @@ class Vault(private val context: Context) {
 
     /** Nur direkt nach erfolgreichem Entsperren aufrufen. */
     fun loadCredentials(): ApiCredentials {
-        val data = credFile.takeIf { it.exists() }?.readBytes() ?: throw CredentialsLost("Keine Zugangsdaten gespeichert.")
+        val data = credFile.takeIf { it.exists() }?.readBytes() ?: throw CredentialsLost(CredentialsLost.Reason.NONE_SAVED)
         val key = (keyStore.getKey(CRED_KEY, null) as? SecretKey)
-            ?: throw CredentialsLost("Der Schlüssel für die Zugangsdaten fehlt. Bitte Zugangsdaten neu eingeben.")
+            ?: throw CredentialsLost(CredentialsLost.Reason.KEY_MISSING)
         val json = JSONObject(String(decrypt(key, data)))
         return ApiCredentials(
             clientId = json.getString("clientId"),
@@ -152,10 +154,7 @@ class Vault(private val context: Context) {
         block()
     } catch (_: KeyPermanentlyInvalidatedException) {
         forgetCredentials()
-        throw CredentialsLost(
-            "Die Sicherheitseinstellungen des Handys wurden geändert (z. B. neuer Fingerabdruck). " +
-                "Aus Sicherheitsgründen müssen die Zugangsdaten neu eingegeben werden.",
-        )
+        throw CredentialsLost(CredentialsLost.Reason.KEY_INVALIDATED)
     } catch (_: UserNotAuthenticatedException) {
         throw NeedsUnlock()
     }

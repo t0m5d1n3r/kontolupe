@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.t0m5d1n3r.kontolupe.core.bank.ApiCredentials
 import io.github.t0m5d1n3r.kontolupe.core.bank.BankException
 import io.github.t0m5d1n3r.kontolupe.core.bank.ComdirectClient
+import io.github.t0m5d1n3r.kontolupe.core.bank.GuardNotice
 import io.github.t0m5d1n3r.kontolupe.core.bank.GuardState
 import io.github.t0m5d1n3r.kontolupe.core.bank.LoginStep
 import io.github.t0m5d1n3r.kontolupe.core.bank.SnapshotFetcher
@@ -18,6 +19,9 @@ import io.github.t0m5d1n3r.kontolupe.core.model.Snapshot
 import io.github.t0m5d1n3r.kontolupe.core.storage.SnapshotCodec
 import io.github.t0m5d1n3r.kontolupe.data.PrefsGuardStore
 import io.github.t0m5d1n3r.kontolupe.data.Vault
+import io.github.t0m5d1n3r.kontolupe.ui.UiText
+import io.github.t0m5d1n3r.kontolupe.ui.toUiText
+import io.github.t0m5d1n3r.kontolupe.ui.uiText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -49,9 +53,9 @@ data class UiState(
     val snapshot: Snapshot? = null,
     val connection: Connection = Connection.Offline,
     /** Fehlermeldung zum Anzeigen (einmalig). */
-    val error: String? = null,
+    val error: UiText? = null,
     val guard: GuardState = GuardState(),
-    val guardWarning: String? = null,
+    val guardWarning: GuardNotice? = null,
     val guardBlocked: Boolean = false,
     /** Einrichtung über „Zugangsdaten ändern“ statt beim ersten Start. */
     val setupIsChange: Boolean = false,
@@ -127,7 +131,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         vault.prepareCredentialsKey()
         true
     } catch (e: Exception) {
-        showError("Der sichere Schlüsselspeicher des Handys ist nicht verfügbar: ${e.message ?: e::class.simpleName}")
+        showError(uiText(R.string.error_keystore, e.message ?: e::class.simpleName.orEmpty()))
         false
     }
 
@@ -154,7 +158,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         try {
             credentials = vault.loadCredentials()
         } catch (e: Vault.CredentialsLost) {
-            _state.update { it.copy(screen = Screen.WELCOME, error = e.message) }
+            _state.update { it.copy(screen = Screen.WELCOME, error = e.toUiText()) }
             return
         } catch (e: Exception) {
             showError(friendly(e))
@@ -181,7 +185,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Startet genau eine Anmeldung mit Push-Freigabe. Nur auf Fingertipp des Nutzers aufrufen. */
     fun connect() {
-        val c = credentials ?: return showError("Bitte zuerst entsperren.")
+        val c = credentials ?: return showError(uiText(R.string.error_unlock_first))
         if (connectJob?.isActive == true) return
         connectJob = viewModelScope.launch {
             try {
@@ -280,7 +284,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun dismissError() = _state.update { it.copy(error = null) }
 
-    fun showError(message: String) = _state.update { it.copy(error = message) }
+    fun showError(message: UiText) = _state.update { it.copy(error = message) }
 
     // ------------------------------------------------------------------ intern
 
@@ -290,11 +294,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _state.update { it.copy(connection = if (client.isLoggedIn) Connection.Online else Connection.Offline, error = friendly(e)) }
     }
 
-    private fun friendly(e: Exception): String = when (e) {
-        is BankException -> e.userMessage
-        is Vault.NeedsUnlock -> "Bitte erneut entsperren und es noch einmal versuchen."
-        is Vault.CredentialsLost -> e.message ?: "Bitte Zugangsdaten neu eingeben."
-        else -> "Unerwarteter Fehler: ${e::class.simpleName}"
+    private fun friendly(e: Exception): UiText = when (e) {
+        is BankException -> e.toUiText()
+        is Vault.NeedsUnlock -> uiText(R.string.error_needs_unlock)
+        is Vault.CredentialsLost -> e.toUiText()
+        else -> uiText(R.string.error_unexpected, e::class.simpleName.orEmpty())
     }
 
     private fun refreshGuard() = _state.update {

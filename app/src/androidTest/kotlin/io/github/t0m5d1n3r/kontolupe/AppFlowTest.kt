@@ -22,6 +22,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
+import io.github.t0m5d1n3r.kontolupe.data.AppLanguage
 import io.github.t0m5d1n3r.kontolupe.data.Vault
 import org.junit.After
 import org.junit.Before
@@ -34,6 +35,7 @@ import org.junit.runner.RunWith
  * Oberflächentests gegen die nachgebaute comdirect (Variante „mock“).
  * Die PIN der Testbank wählt das Verhalten, siehe MockBankTransport.
  * Das Gerät bekommt die Displaysperre-PIN [DEVICE_PIN], damit Keystore und Entsperren echt laufen.
+ * Die Tests suchen deutsche Texte; die App-Sprache wird deshalb vor jedem Test auf Deutsch gestellt.
  */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
@@ -42,14 +44,26 @@ class AppFlowTest {
     val compose = createEmptyComposeRule()
 
     private val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+    private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
     private var scenario: ActivityScenario<MainActivity>? = null
 
     @Before
     fun start() {
         unlockDevice()
-        Vault(InstrumentationRegistry.getInstrumentation().targetContext).wipe()
+        Vault(context).wipe()
+        launch(language = "de")
+    }
+
+    private fun launch(language: String) {
+        scenario?.close()
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { AppLanguage.store(context, language) }
         scenario = ActivityScenario.launch(MainActivity::class.java)
     }
+
+    /** Ressourcen in einer bestimmten Sprache, um die erwarteten Texte nicht doppelt zu pflegen. */
+    private fun localized(tag: String): android.content.Context = context.createConfigurationContext(
+        android.content.res.Configuration(context.resources.configuration).apply { setLocales(android.os.LocaleList.forLanguageTags(tag)) },
+    )
 
     @After
     fun stop() {
@@ -124,6 +138,28 @@ class AppFlowTest {
         input("TAN", "123456")
         click("TAN senden")
         waitFor("Mit comdirect verbunden", 30_000)
+    }
+
+    @Test
+    fun languagePickerSwitchesWizardToEnglish() {
+        val en = localized("en")
+        click("Sprache: Deutsch")
+        click("English")
+        waitFor(en.getString(R.string.welcome_title))
+        click(en.getString(R.string.welcome_setup))
+        waitFor(en.getString(R.string.wizard_phototan_title))
+        compose.onNodeWithText(en.getString(R.string.wizard_phototan_yes)).assertExists()
+    }
+
+    @Test
+    fun startsInSimplifiedChinese() {
+        launch(language = "zh-Hans")
+        val zh = localized("zh-Hans")
+        waitFor(zh.getString(R.string.welcome_title))
+        click(zh.getString(R.string.welcome_setup))
+        waitFor(zh.getString(R.string.wizard_phototan_title))
+        click(zh.getString(R.string.wizard_phototan_yes))
+        waitFor(zh.getString(R.string.wizard_access_title))
     }
 
     // ------------------------------------------------------------------ Hilfen

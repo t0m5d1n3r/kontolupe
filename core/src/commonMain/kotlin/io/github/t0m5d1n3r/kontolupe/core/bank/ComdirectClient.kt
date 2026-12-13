@@ -95,7 +95,7 @@ class ComdirectClient(
         // 2.2 Session
         val s = raw("GET", "$API/session/clients/user/v1/sessions", firstToken)
         val sid = parseJsonOrNull(s.body).values.firstOrNull()["identifier"].string
-        if (!s.ok || sid == null) throw BankException.Server(s.status, "Sitzung abrufen")
+        if (!s.ok || sid == null) throw BankException.Server(s.status, BankOperation.SESSION)
         sessionId = sid
 
         // 2.3 TAN-Challenge anfordern (zählt für den Sperrschutz, bevor die Bank sie sieht)
@@ -108,7 +108,7 @@ class ComdirectClient(
         guard.beforeChallenge()
         val v = raw("POST", "$API/session/clients/user/v1/sessions/$sid/validate", firstToken, body = body)
         val info = v.header("x-once-authentication-info")
-        if (!v.ok || info == null) throw BankException.Server(v.status, "TAN anfordern")
+        if (!v.ok || info == null) throw BankException.Server(v.status, BankOperation.REQUEST_TAN)
         val challenge = parseChallenge(info)
 
         var tan = ""
@@ -117,7 +117,7 @@ class ComdirectClient(
             TanChallenge.TYPE_FREE -> Unit
             else -> {
                 val left = guard.tanAttemptsLeft
-                if (left <= 0) throw BankException.GuardBlocked(guard.blockReason ?: "Keine weiteren TAN-Versuche.")
+                if (left <= 0) throw BankException.GuardBlocked(guard.blockReason ?: BlockReason.WrongTans(guard.state.wrongTans))
                 onStep(LoginStep.AwaitingTan(challenge, left))
                 tan = tanInput(challenge, left).trim()
                 if (!Regex("^[0-9A-Za-z]{4,12}$").matches(tan)) throw BankException.WrongTan()
@@ -138,7 +138,7 @@ class ComdirectClient(
                 guard.onWrongTan()
                 throw BankException.WrongTan()
             }
-            throw BankException.Server(act.status, "Freigabe aktivieren")
+            throw BankException.Server(act.status, BankOperation.ACTIVATE_TAN)
         }
         guard.onChallengeApproved()
 
@@ -152,7 +152,7 @@ class ComdirectClient(
             ),
         )
         if (second.status != 200 || second.json["access_token"].string == null) {
-            throw BankException.Server(second.status, "Banking-Zugang")
+            throw BankException.Server(second.status, BankOperation.BANKING_ACCESS)
         }
         setTokens(second.json)
     }
@@ -185,7 +185,7 @@ class ComdirectClient(
     }
 
     /** GET auf die Banking-API, mit Token-Erneuerung. */
-    suspend fun get(path: String, query: Map<String, String> = emptyMap(), what: String): JsonElement? {
+    suspend fun get(path: String, query: Map<String, String> = emptyMap(), what: BankOperation): JsonElement? {
         sleep(throttleMs) // comdirect erlaubt etwa 10 Anfragen pro Sekunde
         val token = validToken()
         val q = if (query.isEmpty()) "" else "?" + query.entries.joinToString("&") { urlEncode(it.key) + "=" + urlEncode(it.value) }
@@ -229,14 +229,14 @@ class ComdirectClient(
     private fun setTokens(j: JsonElement?) {
         val expiresIn = j["expires_in"].string?.toLongOrNull() ?: 599
         tokens = Tokens(
-            access = j["access_token"].string ?: throw BankException.Protocol("Token fehlt"),
+            access = j["access_token"].string ?: throw BankException.Protocol("token missing"),
             refresh = j["refresh_token"].string,
             expiresAt = clock() + expiresIn * 1000,
         )
     }
 
     private suspend fun pollPush(challenge: TanChallenge, token: String, onStep: (LoginStep) -> Unit) {
-        val path = challenge.pollPath ?: throw BankException.Protocol("Push-Freigabe ohne Abfrage-Adresse")
+        val path = challenge.pollPath ?: throw BankException.Protocol("push challenge without poll link")
         val url = when {
             path.startsWith("https://") -> path
             path.startsWith("/api") -> HOST + path
@@ -262,9 +262,9 @@ class ComdirectClient(
     }
 
     private fun parseChallenge(header: String): TanChallenge {
-        val j = parseJsonOrNull(header) ?: throw BankException.Protocol("TAN-Anforderung unlesbar")
+        val j = parseJsonOrNull(header) ?: throw BankException.Protocol("unreadable TAN challenge")
         return TanChallenge(
-            id = j["id"].string ?: throw BankException.Protocol("TAN-Anforderung ohne Kennung"),
+            id = j["id"].string ?: throw BankException.Protocol("TAN challenge without id"),
             type = j["typ"].string ?: "",
             availableTypes = j["availableTypes"].array.mapNotNull { it.string },
             challenge = j["challenge"].string,
@@ -279,7 +279,7 @@ class ComdirectClient(
             error == "invalid_client" || status == 401 -> BankException.InvalidClient()
             listOf("gesperrt", "locked", "blocked", "sperre").any { it in description } -> BankException.AccountLocked()
             error == "invalid_grant" || status == 400 -> BankException.InvalidLogin(guard.onLoginRejected())
-            else -> BankException.Server(status, "Anmeldung")
+            else -> BankException.Server(status, BankOperation.LOGIN)
         }
     }
 

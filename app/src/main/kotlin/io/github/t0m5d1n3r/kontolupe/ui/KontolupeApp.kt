@@ -1,6 +1,7 @@
 package io.github.t0m5d1n3r.kontolupe.ui
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -20,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -39,12 +41,12 @@ import io.github.t0m5d1n3r.kontolupe.ui.setup.LockedScreen
 import io.github.t0m5d1n3r.kontolupe.ui.setup.SetupWizard
 import io.github.t0m5d1n3r.kontolupe.ui.setup.WelcomeScreen
 
-enum class Tab(val label: String, @DrawableRes val icon: Int) {
-    OVERVIEW("Übersicht", R.drawable.ic_nav_overview),
-    TRANSACTIONS("Umsätze", R.drawable.ic_nav_transactions),
-    PLANNING("Planung", R.drawable.ic_nav_planning),
-    DEPOT("Depot", R.drawable.ic_nav_depot),
-    MORE("Mehr", R.drawable.ic_nav_more),
+enum class Tab(@StringRes val label: Int, @DrawableRes val icon: Int) {
+    OVERVIEW(R.string.tab_overview, R.drawable.ic_nav_overview),
+    TRANSACTIONS(R.string.tab_transactions, R.drawable.ic_nav_transactions),
+    PLANNING(R.string.tab_planning, R.drawable.ic_nav_planning),
+    DEPOT(R.string.tab_depot, R.drawable.ic_nav_depot),
+    MORE(R.string.tab_more, R.drawable.ic_nav_more),
 }
 
 private val EMPTY = Snapshot(emptyList(), emptyList(), emptyList())
@@ -72,9 +74,9 @@ fun KontolupeRoot(vm: AppViewModel = viewModel()) {
     state.error?.let { message ->
         AlertDialog(
             onDismissRequest = vm::dismissError,
-            title = { Text("Hinweis") },
-            text = { Text(message) },
-            confirmButton = { TextButton(onClick = vm::dismissError) { Text("OK") } },
+            title = { Text(stringResource(R.string.dialog_notice_title)) },
+            text = { Text(message.resolve()) },
+            confirmButton = { TextButton(onClick = vm::dismissError) { Text(stringResource(R.string.action_ok)) } },
         )
     }
 }
@@ -89,12 +91,12 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (tab == Tab.OVERVIEW) "Kontolupe" else tab.label) },
+                title = { Text(stringResource(if (tab == Tab.OVERVIEW) R.string.app_name else tab.label)) },
                 actions = {
                     if (state.demo) {
-                        AssistChip(onClick = { tab = Tab.MORE }, label = { Text("Demo") }, modifier = Modifier.padding(end = 12.dp))
+                        AssistChip(onClick = { tab = Tab.MORE }, label = { Text(stringResource(R.string.chip_demo)) }, modifier = Modifier.padding(end = 12.dp))
                     } else if (BuildEnvironment.TEST_BANK) {
-                        AssistChip(onClick = {}, label = { Text("Testbank") }, modifier = Modifier.padding(end = 12.dp))
+                        AssistChip(onClick = {}, label = { Text(stringResource(R.string.chip_test_bank)) }, modifier = Modifier.padding(end = 12.dp))
                     }
                 },
             )
@@ -106,7 +108,7 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                         selected = t == tab,
                         onClick = { tab = t },
                         icon = { Icon(painterResource(t.icon), contentDescription = null) },
-                        label = { Text(t.label) },
+                        label = { Text(stringResource(t.label)) },
                     )
                 }
             }
@@ -121,7 +123,7 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                 header = { StatusCard(state, onConnect = vm::connect, onRefresh = vm::refresh) },
             )
             Tab.TRANSACTIONS -> TransactionsScreen(snapshot.transactions, modifier)
-            Tab.PLANNING -> PlaceholderScreen("Budgets, Prognose und Ziele folgen in Etappe 2.", modifier)
+            Tab.PLANNING -> PlaceholderScreen(stringResource(R.string.planning_placeholder), modifier)
             Tab.DEPOT -> DepotScreen(snapshot.positions, modifier)
             Tab.MORE -> MoreScreen(
                 state,

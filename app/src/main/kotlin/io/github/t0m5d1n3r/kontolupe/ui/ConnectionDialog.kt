@@ -31,11 +31,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import io.github.t0m5d1n3r.kontolupe.Connection
+import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.core.bank.LoginStep
 import io.github.t0m5d1n3r.kontolupe.core.bank.TanChallenge
 import kotlinx.coroutines.delay
@@ -51,7 +54,7 @@ fun ConnectionDialog(connection: Connection, onCancel: () -> Unit, onSubmitTan: 
     AlertDialog(
         onDismissRequest = {},
         properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
-        title = { Text(if (step is LoginStep.AwaitingTan) "TAN eingeben" else "Anmeldung bei comdirect") },
+        title = { Text(stringResource(if (step is LoginStep.AwaitingTan) R.string.conn_title_tan else R.string.conn_title_login)) },
         text = {
             // Scrollbar, damit Grafik, Feld und Hinweise auch auf kleinen Bildschirmen erreichbar sind
             Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -60,19 +63,19 @@ fun ConnectionDialog(connection: Connection, onCancel: () -> Unit, onSubmitTan: 
                     is LoginStep.AwaitingTan -> TanEntry(step.challenge, step.attemptsLeft, tan, { tan = it }) {
                         if (canSend) onSubmitTan(tan)
                     }
-                    LoginStep.CheckingCredentials -> Progress("Zugangsdaten werden geprüft …")
-                    LoginStep.RequestingTan -> Progress("Freigabe wird angefordert …")
-                    LoginStep.Finishing -> Progress("Freigabe erhalten, Verbindung wird hergestellt …")
+                    LoginStep.CheckingCredentials -> Progress(stringResource(R.string.conn_checking))
+                    LoginStep.RequestingTan -> Progress(stringResource(R.string.conn_requesting))
+                    LoginStep.Finishing -> Progress(stringResource(R.string.conn_finishing))
                 }
             }
         },
         confirmButton = {
             if (step is LoginStep.AwaitingTan) {
-                TextButton(onClick = { onSubmitTan(tan) }, enabled = canSend) { Text("TAN senden") }
+                TextButton(onClick = { onSubmitTan(tan) }, enabled = canSend) { Text(stringResource(R.string.conn_send_tan)) }
             }
         },
         dismissButton = {
-            if (step !is LoginStep.Finishing) TextButton(onClick = onCancel) { Text("Abbrechen") }
+            if (step !is LoginStep.Finishing) TextButton(onClick = onCancel) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -97,14 +100,14 @@ private fun PushWait(deadlineMillis: Long) {
     val total = 150_000f
     val left = ((deadlineMillis - now).coerceAtLeast(0) / 1000)
     Column {
-        Text("Bitte öffnen Sie jetzt die photoTAN-App und bestätigen Sie die Anmeldung.", style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(R.string.push_wait_text), style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(16.dp))
         LinearProgressIndicator(progress = { ((deadlineMillis - now) / total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
-        Text("Noch ${left / 60}:${(left % 60).toString().padStart(2, '0')} Minuten", style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.push_time_left, "${left / 60}:${(left % 60).toString().padStart(2, '0')}"), style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(12.dp))
         Text(
-            "Hinweis: Auch eine abgebrochene Anfrage zählt bei der Bank als nicht bestätigt.",
+            stringResource(R.string.push_cancel_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -128,17 +131,17 @@ private fun TanEntry(
     }
     Column {
         when (challenge.type) {
-            TanChallenge.TYPE_PHOTO -> Text("Die Bank hat keine Push-Freigabe geschickt. Bitte scannen Sie die Grafik mit der photoTAN-App und geben Sie die angezeigte TAN ein.")
-            TanChallenge.TYPE_SMS -> Text("Bitte geben Sie die TAN aus der SMS ein${challenge.challenge?.let { " (gesendet an $it)" } ?: ""}.")
-            else -> Text("Bitte geben Sie die TAN ein (Verfahren: ${challenge.type}).")
+            TanChallenge.TYPE_PHOTO -> Text(stringResource(R.string.tan_photo_text))
+            TanChallenge.TYPE_SMS -> Text(challenge.challenge?.let { stringResource(R.string.tan_sms_text_to, it) } ?: stringResource(R.string.tan_sms_text))
+            else -> Text(stringResource(R.string.tan_other_text, challenge.type))
         }
         if (image != null) {
             Spacer(Modifier.height(12.dp))
-            Image(image, contentDescription = "photoTAN-Grafik", modifier = Modifier.size(220.dp).align(Alignment.CenterHorizontally))
+            Image(image, contentDescription = stringResource(R.string.tan_image_desc), modifier = Modifier.size(220.dp).align(Alignment.CenterHorizontally))
         } else if (challenge.type == TanChallenge.TYPE_PHOTO) {
             Spacer(Modifier.height(12.dp))
             Text(
-                "Die Grafik der Bank ließ sich nicht anzeigen. Bitte brechen Sie ab und versuchen Sie es später erneut. Geben Sie keine geratene TAN ein.",
+                stringResource(R.string.tan_image_error),
                 color = MaterialTheme.colorScheme.error,
             )
         }
@@ -146,7 +149,7 @@ private fun TanEntry(
         OutlinedTextField(
             value = tan,
             onValueChange = { v -> onTanChange(v.filter { it.isLetterOrDigit() }.take(12)) },
-            label = { Text("TAN") },
+            label = { Text(stringResource(R.string.label_tan)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Number,
@@ -157,7 +160,7 @@ private fun TanEntry(
             modifier = Modifier.fillMaxWidth(),
         )
         Text(
-            "Noch $attemptsLeft Versuch${if (attemptsLeft == 1) "" else "e"}, danach stoppt Kontolupe zum Schutz vor einer Sperre.",
+            pluralStringResource(R.plurals.tan_attempts_left, attemptsLeft, attemptsLeft),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
         )

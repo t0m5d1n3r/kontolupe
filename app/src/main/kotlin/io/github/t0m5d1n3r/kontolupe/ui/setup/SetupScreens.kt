@@ -43,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -54,6 +55,10 @@ import io.github.t0m5d1n3r.kontolupe.core.bank.ApiCredentials
 import io.github.t0m5d1n3r.kontolupe.data.UnlockResult
 import io.github.t0m5d1n3r.kontolupe.data.canUnlock
 import io.github.t0m5d1n3r.kontolupe.data.requestUnlock
+import io.github.t0m5d1n3r.kontolupe.ui.LanguageButton
+import io.github.t0m5d1n3r.kontolupe.ui.UiText
+import io.github.t0m5d1n3r.kontolupe.ui.currentLanguageName
+import io.github.t0m5d1n3r.kontolupe.ui.uiText
 import kotlinx.coroutines.launch
 
 /** Gerüst für alle Seiten außerhalb der Hauptansicht. */
@@ -107,22 +112,25 @@ private fun Logo() {
 fun WelcomeScreen(onSetup: () -> Unit, onDemo: () -> Unit) {
     SetupPage {
         Logo()
-        Heading("Willkommen bei Kontolupe")
-        Para("Kontolupe zeigt Ihre comdirect-Konten, Umsätze und Ihr Depot übersichtlich auf dem Handy.")
-        Bullet("Kostenlos, ohne Werbung, quelloffen")
-        Bullet("Liest nur: kein Handel, keine Überweisungen")
-        Bullet("Ihre Daten bleiben auf diesem Handy und gehen nur an die comdirect")
-        Bullet("Freigabe ganz normal mit der photoTAN-App")
+        Heading(stringResource(R.string.welcome_title))
+        Para(stringResource(R.string.welcome_intro))
+        Bullet(stringResource(R.string.welcome_bullet_free))
+        Bullet(stringResource(R.string.welcome_bullet_readonly))
+        Bullet(stringResource(R.string.welcome_bullet_local))
+        Bullet(stringResource(R.string.welcome_bullet_phototan))
         Spacer(Modifier.height(24.dp))
-        Button(onClick = onSetup, modifier = Modifier.fillMaxWidth()) { Text("Einrichten") }
+        Button(onClick = onSetup, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.welcome_setup)) }
         Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = onDemo, modifier = Modifier.fillMaxWidth()) { Text("Erst einmal mit Beispieldaten ansehen") }
+        OutlinedButton(onClick = onDemo, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.welcome_demo)) }
         Spacer(Modifier.height(16.dp))
         Text(
-            "Kontolupe ist kein Angebot der comdirect bank AG.",
+            stringResource(R.string.disclaimer),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Spacer(Modifier.height(8.dp))
+        val languageLabel = stringResource(R.string.more_language) + ": " + currentLanguageName()
+        LanguageButton { onClick -> TextButton(onClick = onClick) { Text(languageLabel) } }
     }
 }
 
@@ -137,14 +145,16 @@ private fun Bullet(text: String) {
 // ---------------------------------------------------------------------- Sperrbildschirm
 
 @Composable
-fun LockedScreen(onUnlocked: () -> Unit, onError: (String) -> Unit) {
+fun LockedScreen(onUnlocked: () -> Unit, onError: (UiText) -> Unit) {
     val activity = LocalActivity.current as FragmentActivity
     val scope = rememberCoroutineScope()
+    val promptTitle = stringResource(R.string.unlock_prompt_title)
+    val promptSubtitle = stringResource(R.string.unlock_prompt_subtitle)
     val unlock: () -> Unit = {
         scope.launch {
-            when (val r = activity.requestUnlock("Kontolupe entsperren", "Mit Fingerabdruck, Gesicht oder Geräte-PIN")) {
+            when (val r = activity.requestUnlock(promptTitle, promptSubtitle)) {
                 UnlockResult.Success -> onUnlocked()
-                is UnlockResult.Failed -> r.message?.let(onError)
+                is UnlockResult.Failed -> r.message?.let { onError(UiText.Raw(it)) }
             }
         }
     }
@@ -160,14 +170,14 @@ fun LockedScreen(onUnlocked: () -> Unit, onError: (String) -> Unit) {
         Spacer(Modifier.height(48.dp))
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Logo()
-            Heading("Kontolupe ist gesperrt")
+            Heading(stringResource(R.string.locked_title))
             Text(
-                "Ihre Daten sind verschlüsselt. Zum Öffnen bitte entsperren.",
+                stringResource(R.string.locked_text),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyLarge,
             )
             Spacer(Modifier.height(24.dp))
-            Button(onClick = unlock) { Text("Entsperren") }
+            Button(onClick = unlock) { Text(stringResource(R.string.locked_unlock)) }
         }
     }
 }
@@ -187,7 +197,7 @@ fun SetupWizard(
     prepareSave: () -> Boolean,
     onSave: (ApiCredentials) -> Unit,
     onCancel: () -> Unit,
-    onError: (String) -> Unit,
+    onError: (UiText) -> Unit,
 ) {
     var step by rememberSaveable { mutableIntStateOf(if (isChange) 2 else 0) }
     // Bewusst remember statt rememberTextFieldState: Letzteres legt den Text im gespeicherten Zustand ab.
@@ -209,7 +219,7 @@ fun SetupWizard(
     SetupPage {
         LinearProgressIndicator(progress = { (step + 1f) / STEPS }, modifier = Modifier.fillMaxWidth())
         Text(
-            "Schritt ${step + 1} von $STEPS",
+            stringResource(R.string.wizard_step, step + 1, STEPS),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
@@ -217,75 +227,69 @@ fun SetupWizard(
 
         when (step) {
             0 -> {
-                Heading("photoTAN-App bereit?")
-                Para("Kontolupe fragt die Freigabe genauso an wie die comdirect-Website: als Nachricht in der photoTAN-App, die Sie dort bestätigen.")
-                Para("Ist die comdirect photoTAN-App auf diesem oder einem anderen Handy eingerichtet und die Freigabe per Push aktiv?")
-                if (showPushHelp) {
-                    Hint(
-                        "So geht's: Installieren Sie die photoTAN-App der comdirect aus Google Play und folgen Sie dort der Aktivierung. " +
-                            "In den Einstellungen der photoTAN-App lässt sich die Freigabe per Push einschalten. " +
-                            "Danach geht es hier weiter.",
-                    )
-                }
+                Heading(stringResource(R.string.wizard_phototan_title))
+                Para(stringResource(R.string.wizard_phototan_text1))
+                Para(stringResource(R.string.wizard_phototan_text2))
+                if (showPushHelp) Hint(stringResource(R.string.wizard_phototan_help))
                 NavRow(
-                    back = "Zurück" to onCancel,
-                    next = "Ja, ist eingerichtet" to { step = 1 },
+                    back = stringResource(R.string.action_back) to onCancel,
+                    next = stringResource(R.string.wizard_phototan_yes) to { step = 1 },
                 )
-                if (!showPushHelp) TextButton(onClick = { showPushHelp = true }) { Text("Nein, wie geht das?") }
+                if (!showPushHelp) TextButton(onClick = { showPushHelp = true }) { Text(stringResource(R.string.wizard_phototan_no)) }
             }
             1 -> {
-                Heading("Zugang für Apps freischalten")
-                Para("Damit Kontolupe mit Ihrer Bank sprechen darf, braucht es einmalig einen „Entwicklerzugang“. Der ist kostenlos und gehört nur Ihnen.")
-                Numbered(1, "Melden Sie sich im Browser im comdirect Online-Banking an (am Handy oder am Computer).")
-                Numbered(2, "Öffnen Sie den Bereich „Verwaltung“ und dort „Entwicklerzugang“.")
-                Numbered(3, "Schalten Sie den Zugang frei, falls noch nicht geschehen. Bestätigen Sie dabei wie gewohnt mit der photoTAN-App.")
-                Numbered(4, "Dort stehen dann Ihre „Client-ID“ und Ihr „Client-Secret“. Die brauchen Sie im nächsten Schritt.")
-                Hint("Tipp: Am einfachsten öffnen Sie das Online-Banking im Browser dieses Handys, kopieren die beiden Werte und fügen sie im nächsten Schritt ein. Behandeln Sie beides wie ein Passwort und verschicken Sie es nicht per E-Mail oder Messenger.")
-                NavRow(back = "Zurück" to { step = 0 }, next = "Weiter" to { step = 2 })
+                Heading(stringResource(R.string.wizard_access_title))
+                Para(stringResource(R.string.wizard_access_intro))
+                Numbered(1, stringResource(R.string.wizard_access_step1))
+                Numbered(2, stringResource(R.string.wizard_access_step2))
+                Numbered(3, stringResource(R.string.wizard_access_step3))
+                Numbered(4, stringResource(R.string.wizard_access_step4))
+                Hint(stringResource(R.string.wizard_access_tip))
+                NavRow(back = stringResource(R.string.action_back) to { step = 0 }, next = stringResource(R.string.action_next) to { step = 2 })
             }
             2 -> {
-                Heading("Client-ID und Client-Secret")
-                Para("Bitte genau so eingeben, wie sie im Online-Banking unter „Entwicklerzugang“ stehen.")
-                PlainField("Client-ID", clientIdState, NoWhitespace, KeyboardType.Ascii)
-                SecretField("Client-Secret", clientSecretState, NoWhitespace)
+                Heading(stringResource(R.string.wizard_client_title))
+                Para(stringResource(R.string.wizard_client_text))
+                PlainField(stringResource(R.string.label_client_id), clientIdState, NoWhitespace, KeyboardType.Ascii)
+                SecretField(stringResource(R.string.label_client_secret), clientSecretState, NoWhitespace)
                 val ok = clientId.length >= 6 && clientSecret.length >= 6
                 NavRow(
-                    back = "Zurück" to { if (isChange) onCancel() else step = 1 },
-                    next = "Weiter" to { step = 3 },
+                    back = stringResource(R.string.action_back) to { if (isChange) onCancel() else step = 1 },
+                    next = stringResource(R.string.action_next) to { step = 3 },
                     nextEnabled = ok,
                 )
             }
             3 -> {
-                Heading("Zugangsnummer und PIN")
-                Para("Dieselben Daten wie bei der Anmeldung auf der comdirect-Website.")
-                PlainField("Zugangsnummer", zugangsnummerState, DigitsOnly, KeyboardType.Number)
-                SecretField("PIN", pinState, null)
-                Hint("Beides wird nur verschlüsselt auf diesem Handy gespeichert. Achtung: Nach 3 falschen Eingaben sperrt die Bank den Zugang. Kontolupe versucht es deshalb nie von selbst erneut.")
+                Heading(stringResource(R.string.wizard_login_title))
+                Para(stringResource(R.string.wizard_login_text))
+                PlainField(stringResource(R.string.label_zugangsnummer), zugangsnummerState, DigitsOnly, KeyboardType.Number)
+                SecretField(stringResource(R.string.label_pin), pinState, null)
+                Hint(stringResource(R.string.wizard_login_hint))
                 NavRow(
-                    back = "Zurück" to { step = 2 },
-                    next = "Weiter" to { step = 4 },
+                    back = stringResource(R.string.action_back) to { step = 2 },
+                    next = stringResource(R.string.action_next) to { step = 4 },
                     nextEnabled = zugangsnummer.length in 6..12 && pin.length >= 4,
                 )
             }
             else -> {
-                Heading("Sichern und verbinden")
-                if (!deviceSecure()) {
-                    Hint("Auf diesem Handy ist keine Displaysperre eingerichtet. Bitte richten Sie in den Android-Einstellungen eine PIN, ein Muster oder einen Fingerabdruck ein. Ohne Displaysperre kann Kontolupe Ihre Zugangsdaten nicht sicher speichern.")
-                }
-                Para("Ihre Zugangsdaten werden jetzt mit einem Schlüssel verschlüsselt, den nur Ihr Fingerabdruck, Ihr Gesicht oder Ihre Geräte-PIN freigibt.")
-                Para("Danach fragt Kontolupe die erste Freigabe an. Halten Sie die photoTAN-App bereit und bestätigen Sie die Nachricht dort.")
+                Heading(stringResource(R.string.wizard_save_title))
+                if (!deviceSecure()) Hint(stringResource(R.string.wizard_save_no_lock))
+                Para(stringResource(R.string.wizard_save_text1))
+                Para(stringResource(R.string.wizard_save_text2))
+                val promptTitle = stringResource(R.string.save_prompt_title)
+                val promptSubtitle = stringResource(R.string.unlock_prompt_subtitle)
                 NavRow(
-                    back = "Zurück" to { step = 3 },
-                    next = "Sichern und verbinden" to {
+                    back = stringResource(R.string.action_back) to { step = 3 },
+                    next = stringResource(R.string.wizard_save_button) to {
                         if (!deviceSecure()) {
-                            onError("Bitte zuerst eine Displaysperre einrichten.")
+                            onError(uiText(R.string.error_no_screen_lock))
                         } else if (!activity.canUnlock()) {
-                            onError("Entsperren per Fingerabdruck, Gesicht oder Geräte-PIN ist auf diesem Handy gerade nicht möglich.")
+                            onError(uiText(R.string.error_unlock_unavailable))
                         } else if (prepareSave()) {
                             scope.launch {
-                                when (val r = activity.requestUnlock("Zugangsdaten sichern", "Mit Fingerabdruck, Gesicht oder Geräte-PIN")) {
+                                when (val r = activity.requestUnlock(promptTitle, promptSubtitle)) {
                                     UnlockResult.Success -> onSave(ApiCredentials(clientId, clientSecret, zugangsnummer, pin))
-                                    is UnlockResult.Failed -> r.message?.let(onError)
+                                    is UnlockResult.Failed -> r.message?.let { onError(UiText.Raw(it)) }
                                 }
                             }
                         }

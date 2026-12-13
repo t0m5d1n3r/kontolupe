@@ -15,6 +15,29 @@ data class GuardState(
     val wrongLogins: Int = 0,
 )
 
+/** Hinweis des Sperrschutzes für die Anzeige. */
+sealed interface GuardNotice {
+    /** Schon [count] TAN-Anforderungen ohne Freigabe; die Bank sperrt bei [bankLimit]. */
+    data class ManyOpenChallenges(val count: Int, val bankLimit: Int) : GuardNotice
+
+    /** Die letzte Anmeldung wurde abgelehnt (Zugangsnummer oder PIN). */
+    data object LastLoginRejected : GuardNotice
+}
+
+/** Grund, warum die App keine weitere Anmeldung oder TAN zulässt. */
+sealed interface BlockReason : GuardNotice {
+    val count: Int
+
+    /** [count] Anfragen wurden nicht freigegeben. */
+    data class OpenChallenges(override val count: Int) : BlockReason
+
+    /** Zugangsnummer oder PIN wurden [count]-mal abgelehnt. */
+    data class WrongLogins(override val count: Int) : BlockReason
+
+    /** [count] TANs waren falsch. */
+    data class WrongTans(override val count: Int) : BlockReason
+}
+
 class MemoryGuardStore(private var state: GuardState = GuardState()) : GuardStore {
     override fun load() = state
     override fun save(state: GuardState) { this.state = state }
@@ -28,32 +51,25 @@ class MemoryGuardStore(private var state: GuardState = GuardState()) : GuardStor
 class TanGuard(private val store: GuardStore) {
     val state: GuardState get() = store.load()
 
-    /** Ab hier zeigt die App eine deutliche Warnung. */
-    val warning: String?
+    /** Ab hier zeigt die App eine deutliche Warnung (Text formuliert die App). */
+    val warning: GuardNotice?
         get() {
             val s = state
-            return when {
-                blockReason != null -> blockReason
-                s.openChallenges >= WARN_OPEN -> "Es gibt bereits ${s.openChallenges} TAN-Anforderungen ohne Freigabe. " +
-                    "Nach $BANK_LIMIT_OPEN sperrt die Bank den Zugang. Bitte die nächste Anfrage unbedingt in der photoTAN-App bestätigen."
-                s.wrongLogins >= 1 -> "Die letzte Anmeldung wurde abgelehnt (Zugangsnummer oder PIN). Nach 3 Fehlversuchen sperrt die Bank den Zugang."
+            return blockReason ?: when {
+                s.openChallenges >= WARN_OPEN -> GuardNotice.ManyOpenChallenges(s.openChallenges, BANK_LIMIT_OPEN)
+                s.wrongLogins >= 1 -> GuardNotice.LastLoginRejected
                 else -> null
             }
         }
 
     /** Grund, warum die App gerade keine Anmeldung zulässt, sonst null. */
-    val blockReason: String?
+    val blockReason: BlockReason?
         get() {
             val s = state
             return when {
-                s.openChallenges >= BLOCK_OPEN -> "Zum Schutz vor einer Sperre fordert die App keine weitere TAN an: " +
-                    "${s.openChallenges} Anfragen wurden nicht freigegeben. Bitte melden Sie sich einmal auf der comdirect-Website " +
-                    "oder in der comdirect-App an. Danach können Sie den Zähler in Kontolupe unter „Mehr“ zurücksetzen."
-                s.wrongLogins >= BLOCK_LOGINS -> "Zum Schutz vor einer Sperre versucht die App keine weitere Anmeldung: " +
-                    "Zugangsnummer oder PIN wurden ${s.wrongLogins}-mal abgelehnt. Bitte prüfen und unter „Mehr“ neu eingeben."
-                s.wrongTans >= BLOCK_WRONG_TANS -> "Zum Schutz vor einer Sperre nimmt die App keine weitere TAN an: " +
-                    "${s.wrongTans} TANs waren falsch. Bitte melden Sie sich einmal auf der comdirect-Website oder in der " +
-                    "comdirect-App an und setzen Sie danach den Zähler unter „Mehr“ zurück."
+                s.openChallenges >= BLOCK_OPEN -> BlockReason.OpenChallenges(s.openChallenges)
+                s.wrongLogins >= BLOCK_LOGINS -> BlockReason.WrongLogins(s.wrongLogins)
+                s.wrongTans >= BLOCK_WRONG_TANS -> BlockReason.WrongTans(s.wrongTans)
                 else -> null
             }
         }
