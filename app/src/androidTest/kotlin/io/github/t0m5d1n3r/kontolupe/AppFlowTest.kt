@@ -152,6 +152,14 @@ class AppFlowTest {
     }
 
     @Test
+    fun unsupportedLanguageFallsBackToEnglish() {
+        launch(language = "ja")
+        val en = localized("en")
+        waitFor(en.getString(R.string.welcome_title))
+        compose.onNodeWithText(en.getString(R.string.welcome_setup)).assertExists()
+    }
+
+    @Test
     fun startsInSimplifiedChinese() {
         launch(language = "zh-Hans")
         val zh = localized("zh-Hans")

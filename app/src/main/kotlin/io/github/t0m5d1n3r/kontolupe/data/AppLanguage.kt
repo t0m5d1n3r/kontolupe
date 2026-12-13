@@ -26,7 +26,7 @@ object AppLanguage {
         "it" to "Italiano",
         "nl" to "Nederlands",
         "pl" to "Polski",
-        "pt-PT" to "Português (Portugal)",
+        "pt" to "Português",
         "tr" to "Türkçe",
         "ru" to "Русский",
         "uk" to "Українська",
@@ -72,13 +72,12 @@ object AppLanguage {
         return base.createConfigurationContext(config)
     }
 
-    /** Ordnet z. B. „zh-Hans-CN“ oder „pt-PT“ einem angebotenen Eintrag zu. */
+    /** Ordnet z. B. „zh-Hans-CN“ oder „pt-BR“ einem angebotenen Eintrag zu. */
     private fun match(tag: String): String? {
         options.firstOrNull { it.first.equals(tag, ignoreCase = true) }?.let { return it.first }
         val locale = Locale.forLanguageTag(tag)
         return when (locale.language) {
             "zh" -> "zh-Hans"
-            "pt" -> "pt-PT"
             else -> options.firstOrNull { it.first == locale.language }?.first
         }
     }

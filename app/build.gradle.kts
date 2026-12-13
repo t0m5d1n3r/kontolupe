@@ -67,10 +67,10 @@ android {
 
     androidResources {
         // Sprachliste für die Sprache pro App (Android 13+) aus den values-*-Ordnern erzeugen;
-        // Quellsprache steht in res/resources.properties.
+        // Standardsprache in values/ (Englisch) steht in res/resources.properties.
         generateLocaleConfig = true
         // Nur die angebotenen Sprachen ins APK (auch aus Bibliotheken), passend zur Sprachauswahl
-        localeFilters += listOf("de", "en", "fr", "es", "it", "nl", "pl", "pt-rPT", "tr", "ru", "uk", "b+zh+Hans")
+        localeFilters += listOf("de", "en", "fr", "es", "it", "nl", "pl", "pt", "tr", "ru", "uk", "b+zh+Hans")
     }
 
     // Alle Sprachen in jedem Paket: die Sprache ist in der App umschaltbar (ohne Nachladen über Google Play)
