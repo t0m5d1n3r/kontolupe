@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.t0m5d1n3r.kontolupe.BuildConfig
@@ -38,6 +39,8 @@ fun MoreScreen(
     onChangeCredentials: () -> Unit,
     onWipe: () -> Unit,
     onEndDemo: () -> Unit,
+    onOpenTax: () -> Unit,
+    onOpenPostbox: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var confirmReset by remember { mutableStateOf(false) }
@@ -45,6 +48,15 @@ fun MoreScreen(
     val fmt = rememberFmt()
 
     Column(modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
+        SectionTitle(stringResource(R.string.more_tax))
+        InfoCard(stringResource(R.string.more_tax_text)) {
+            OutlinedButton(onClick = onOpenTax, Modifier.testTag("open-tax")) { Text(stringResource(R.string.action_open)) }
+        }
+        SectionTitle(stringResource(R.string.more_postbox))
+        InfoCard(stringResource(R.string.more_postbox_text)) {
+            OutlinedButton(onClick = onOpenPostbox, Modifier.testTag("open-postbox")) { Text(stringResource(R.string.action_open)) }
+        }
+
         if (state.demo) {
             SectionTitle(stringResource(R.string.chip_demo))
             InfoCard(stringResource(R.string.more_demo_text)) {

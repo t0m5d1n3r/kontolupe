@@ -1,6 +1,7 @@
 package io.github.t0m5d1n3r.kontolupe
 
 import android.app.Application
+import android.content.res.Resources
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
@@ -12,16 +13,24 @@ import io.github.t0m5d1n3r.kontolupe.core.bank.ComdirectClient
 import io.github.t0m5d1n3r.kontolupe.core.bank.GuardNotice
 import io.github.t0m5d1n3r.kontolupe.core.bank.GuardState
 import io.github.t0m5d1n3r.kontolupe.core.bank.LoginStep
+import io.github.t0m5d1n3r.kontolupe.core.bank.PostboxFetcher
 import io.github.t0m5d1n3r.kontolupe.core.bank.SnapshotFetcher
 import io.github.t0m5d1n3r.kontolupe.core.bank.TanGuard
 import io.github.t0m5d1n3r.kontolupe.core.demo.DemoData
 import io.github.t0m5d1n3r.kontolupe.core.insights.Goal
 import io.github.t0m5d1n3r.kontolupe.core.insights.PlanningSettings
+import io.github.t0m5d1n3r.kontolupe.core.insights.TaxReport
+import io.github.t0m5d1n3r.kontolupe.core.insights.docFileName
+import io.github.t0m5d1n3r.kontolupe.core.insights.taxDocuments
 import io.github.t0m5d1n3r.kontolupe.core.model.Money
+import io.github.t0m5d1n3r.kontolupe.core.model.PostboxDocument
 import io.github.t0m5d1n3r.kontolupe.core.model.Snapshot
 import io.github.t0m5d1n3r.kontolupe.core.storage.PlanningCodec
 import io.github.t0m5d1n3r.kontolupe.core.storage.SnapshotCodec
+import io.github.t0m5d1n3r.kontolupe.data.DemoDocuments
 import io.github.t0m5d1n3r.kontolupe.data.PrefsGuardStore
+import io.github.t0m5d1n3r.kontolupe.data.SharedFiles
+import io.github.t0m5d1n3r.kontolupe.data.TaxPack
 import io.github.t0m5d1n3r.kontolupe.data.Vault
 import io.github.t0m5d1n3r.kontolupe.ui.UiText
 import io.github.t0m5d1n3r.kontolupe.ui.toUiText
@@ -42,6 +51,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
+import java.io.File
 
 enum class Screen { WELCOME, SETUP, LOCKED, MAIN }
 
@@ -67,6 +77,11 @@ data class UiState(
     val setupIsChange: Boolean = false,
     /** Budgets, Sparziele und eigene Kategorie-Regeln. */
     val planning: PlanningSettings = PlanningSettings(),
+    /** Postbox-Dokumente (nur im Arbeitsspeicher; null = noch nicht geladen). */
+    val documents: List<PostboxDocument>? = null,
+    val documentsLoading: Boolean = false,
+    /** Läuft gerade das Abrufen eines Dokuments oder das Erstellen des Steuer-Pakets? */
+    val busy: Boolean = false,
 )
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -74,6 +89,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val guard = TanGuard(PrefsGuardStore(app))
     private val client = ComdirectClient(BuildEnvironment.transport(), guard, clock = System::currentTimeMillis)
     private val fetcher = SnapshotFetcher(client, System::currentTimeMillis)
+    private val postbox = PostboxFetcher(client)
 
     private val _state = MutableStateFlow(UiState(screen = if (vault.hasCredentials()) Screen.LOCKED else Screen.WELCOME))
     val state: StateFlow<UiState> = _state.asStateFlow()
@@ -103,6 +119,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     init {
         ProcessLifecycleOwner.get().lifecycle.addObserver(processObserver)
         refreshGuard()
+        // Reste vom letzten Lauf (geteilte Dokumente, Pakete) entfernen
+        SharedFiles.clear(app)
     }
 
     override fun onCleared() {
@@ -121,8 +139,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
-    fun endDemo() = _state.update {
-        it.copy(screen = if (vault.hasCredentials()) Screen.LOCKED else Screen.WELCOME, demo = false, snapshot = null, planning = PlanningSettings())
+    fun endDemo() {
+        SharedFiles.clear(getApplication())
+        _state.update {
+            it.copy(
+                screen = if (vault.hasCredentials()) Screen.LOCKED else Screen.WELCOME, demo = false, snapshot = null, planning = PlanningSettings(),
+                documents = null, busy = false,
+            )
+        }
     }
 
     /** Beispiel-Budgets und -Sparziel für den Demo-Modus; werden nicht gespeichert. */
@@ -217,12 +241,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { withContext(NonCancellable) { client.logout() } }
         keepAliveJob?.cancel()
         credentials = null
+        if (_state.value.demo) return
+        documentJob?.cancel()
+        SharedFiles.clear(getApplication())
         _state.update {
-            if (it.demo) it else it.copy(
+            it.copy(
                 screen = if (vault.hasCredentials()) Screen.LOCKED else Screen.WELCOME,
                 snapshot = null,
                 connection = Connection.Offline,
                 planning = PlanningSettings(),
+                documents = null,
+                documentsLoading = false,
+                busy = false,
             )
         }
     }
@@ -313,6 +343,101 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _state.update { it.copy(connection = Connection.Offline) }
     }
 
+    // ------------------------------------------------------------------ Postbox und Steuer-Paket
+
+    /** Postbox ist nur mit bestehender Sitzung (bzw. im Demo-Modus) abrufbar; es wird nie eine TAN angefordert. */
+    val postboxAvailable: Boolean get() = _state.value.demo || client.isLoggedIn
+
+    private var documentJob: Job? = null
+
+    /** Lädt die Dokumentliste über die bestehende Sitzung. Ohne Verbindung passiert nichts. */
+    fun loadDocuments() {
+        val s = _state.value
+        if (s.documentsLoading) return
+        if (s.demo) {
+            _state.update { it.copy(documents = DemoData.documents(today())) }
+            return
+        }
+        if (!client.isLoggedIn) return
+        _state.update { it.copy(documentsLoading = true) }
+        documentJob = viewModelScope.launch {
+            try {
+                val docs = postbox.list()
+                _state.update { it.copy(documents = docs) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                fail(e)
+            } finally {
+                _state.update { it.copy(documentsLoading = false) }
+            }
+        }
+    }
+
+    private suspend fun documentBytes(doc: PostboxDocument): ByteArray =
+        if (_state.value.demo) withContext(Dispatchers.Default) { DemoDocuments.content(doc) } else postbox.content(doc)
+
+    /** Ruft ein Dokument ab und legt es zum Anzeigen/Teilen in den Cache. null bei Fehlern (Meldung wird angezeigt). */
+    suspend fun documentFile(doc: PostboxDocument): File? = busy {
+        val bytes = documentBytes(doc)
+        withContext(Dispatchers.IO) { SharedFiles.write(getApplication(), docFileName(doc), bytes) }
+    }
+
+    /** Zahlungen des Steuerjahres als CSV (wie in der Finance Console). */
+    suspend fun taxCsvFile(year: Int, res: Resources): File? = busy {
+        val snapshot = _state.value.snapshot ?: return@busy null
+        val settings = _state.value.planning
+        val csv = withContext(Dispatchers.Default) { TaxReport(snapshot, settings, year).csv() }
+        withContext(Dispatchers.IO) { SharedFiles.write(getApplication(), TaxPack(res).csvName(year), csv.encodeToByteArray()) }
+    }
+
+    /**
+     * Steuer-Paket als ZIP. Postbox-Dokumente nur, wenn gewünscht und eine Sitzung besteht; ein Dokument,
+     * das eine TAN verlangen würde, wird übersprungen (zählt als „nicht abrufbar“) – es wird keine TAN angefordert.
+     * [onProgress] meldet (erledigt, gesamt) beim Abrufen der Dokumente.
+     */
+    suspend fun taxPackFile(year: Int, withDocs: Boolean, res: Resources, onProgress: (Int, Int) -> Unit): Pair<File, Int>? = busy {
+        val snapshot = _state.value.snapshot ?: return@busy null
+        val settings = _state.value.planning
+        val today = today()
+        val report = withContext(Dispatchers.Default) { TaxReport(snapshot, settings, year) }
+        val docs = mutableListOf<Pair<PostboxDocument, ByteArray>>()
+        var failed = 0
+        if (withDocs && postboxAvailable) {
+            val all = _state.value.documents ?: if (_state.value.demo) DemoData.documents(today) else postbox.list().also { d -> _state.update { it.copy(documents = d) } }
+            val wanted = taxDocuments(all, year).take(MAX_PACK_DOCS)
+            wanted.forEachIndexed { i, doc ->
+                onProgress(i, wanted.size)
+                try {
+                    docs += doc to documentBytes(doc)
+                } catch (e: BankException.Server) {
+                    failed++
+                } catch (e: BankException.Network) {
+                    failed++
+                }
+            }
+            onProgress(wanted.size, wanted.size)
+        }
+        val zip = withContext(Dispatchers.Default) { TaxPack(res).zip(report, today, docs, failed) }
+        val file = withContext(Dispatchers.IO) { SharedFiles.write(getApplication(), TaxPack(res).zipName(year), zip) }
+        file to docs.size
+    }
+
+    /** Führt [block] mit Hinweis „beschäftigt“ aus; Fehler werden angezeigt und ergeben null. */
+    private suspend fun <T> busy(block: suspend () -> T?): T? {
+        _state.update { it.copy(busy = true) }
+        return try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            fail(e)
+            null
+        } finally {
+            _state.update { it.copy(busy = false) }
+        }
+    }
+
     // ------------------------------------------------------------------ Sperrschutz, Löschen
 
     fun resetGuardAfterExternalLogin() {
@@ -324,6 +449,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         disconnect()
         credentials = null
         vault.wipe()
+        SharedFiles.clear(getApplication())
         refreshGuard()
         _state.update { UiState(screen = Screen.WELCOME, guard = it.guard) }
     }
@@ -355,5 +481,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     companion object {
         private const val BACKGROUND_LOCK_MS = 5 * 60_000L
+
+        /** Höchstens so viele Postbox-Dokumente kommen ins Steuer-Paket (wie die Obergrenze der Web-App). */
+        private const val MAX_PACK_DOCS = 100
     }
 }

@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -107,6 +108,52 @@ class AppFlowTest {
         tab("Planung")
         tab("Ziele")
         waitFor("Urlaub")
+    }
+
+    @Test
+    fun demoDepotShowsIncomeCostsAndAllocation() {
+        click("Erst einmal mit Beispieldaten ansehen")
+        waitFor("28.500,50", substring = true)
+        tab("Depot")
+        waitFor("Gewinn/Verlust gesamt")
+        tab("Erträge")
+        waitFor("Dividenden- und Zinskalender")
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Vorabpauschale", substring = true))
+        tab("Kosten")
+        waitFor("Bank- und Depotkosten", substring = true)
+        tab("Aufteilung")
+        waitFor("Nach Region")
+        compose.onNodeWithText("Welt (gemischt)", substring = true).assertExists()
+    }
+
+    @Test
+    fun demoTaxOverviewAndPostbox() {
+        click("Erst einmal mit Beispieldaten ansehen")
+        waitFor("28.500,50", substring = true)
+        tab("Mehr")
+        compose.onNodeWithTag("open-tax").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("Steuer-Übersicht", substring = true)
+        val list = compose.onNodeWithTag("tax-list")
+        list.performScrollToNode(hasText("Beleg-Checkliste", substring = true))
+        waitFor("erledigt", substring = true)
+        // Kindergeld kommt in den Beispieldaten jeden Monat
+        list.performScrollToNode(hasText("Kindergeld & Sozialleistungen"))
+        list.performScrollToNode(hasText("Steuer-Paket erstellen (ZIP)"))
+        compose.onNodeWithText("CSV (Excel)").assertExists()
+        // zurück zu „Mehr“, dann Postbox
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        compose.onNodeWithTag("open-postbox").performSemanticsAction(SemanticsActions.OnClick)
+        // Die Beispiel-Postbox hat immer die Dividendengutschrift vom Dezember des Vorjahres
+        waitFor("Dividendengutschrift", substring = true)
+        // Werbung ist standardmäßig ausgeblendet
+        compose.onNodeWithText("Werbung ausblenden").assertExists()
+        check(compose.onAllNodes(hasText("Werbung: Neue Konditionen")).fetchSemanticsNodes().isEmpty())
+        val doc = compose.onAllNodes(hasText("Dividendengutschrift", substring = true) and hasClickAction())[0]
+        doc.performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("Teilen")
+        compose.onNodeWithText("Öffnen").assertExists()
+        click("Zurück")
+        waitFor("Werbung ausblenden")
     }
 
     @Test

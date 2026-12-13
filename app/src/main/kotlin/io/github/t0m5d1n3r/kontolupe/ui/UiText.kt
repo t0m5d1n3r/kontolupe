@@ -73,6 +73,8 @@ private fun BankOperation.toUiText(): UiText = uiText(
         BankOperation.POSITIONS -> R.string.op_positions
         BankOperation.TRANSACTIONS -> R.string.op_transactions
         BankOperation.PENDING_TRANSACTIONS -> R.string.op_pending_transactions
+        BankOperation.DOCUMENTS -> R.string.op_documents
+        BankOperation.DOCUMENT -> R.string.op_document
         BankOperation.OTHER -> R.string.op_other
     },
 )

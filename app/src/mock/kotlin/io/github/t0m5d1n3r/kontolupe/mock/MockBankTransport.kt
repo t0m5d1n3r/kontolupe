@@ -7,6 +7,7 @@ import io.github.t0m5d1n3r.kontolupe.core.demo.DemoData
 import io.github.t0m5d1n3r.kontolupe.core.model.AccountType
 import io.github.t0m5d1n3r.kontolupe.core.model.Money
 import io.github.t0m5d1n3r.kontolupe.core.model.TransactionKind
+import io.github.t0m5d1n3r.kontolupe.data.DemoDocuments
 import kotlinx.coroutines.delay
 import kotlinx.datetime.LocalDate
 import org.json.JSONArray
@@ -52,6 +53,8 @@ class MockBankTransport : HttpTransport {
             path.matches(Regex("/api/banking/v1/accounts/[^/]+/transactions")) -> transactions(path.split('/')[5], query)
             path == "/api/brokerage/clients/user/v3/depots" -> json(JSONObject().put("values", JSONArray().put(JSONObject().put("depotId", "D1"))))
             path == "/api/brokerage/v3/depots/D1/positions" -> json(positions())
+            path == "/api/messages/clients/user/v2/documents" -> documents(query)
+            path.startsWith("/api/messages/v2/documents/") -> document(path.substringAfterLast('/'))
             else -> HttpResponse(404, body = "{}")
         }
     }
@@ -174,12 +177,32 @@ class MockBankTransport : HttpTransport {
                         .put(
                             "instrument",
                             JSONObject().put("name", p.name).put("isin", p.isin).put("wkn", p.wkn)
-                                .put("staticData", JSONObject().put("instrumentType", p.type.name)),
-                        ),
+                                .put("staticData", JSONObject().put("instrumentType", p.instrumentType.ifEmpty { p.type.name })),
+                        ).apply { p.price?.let { put("currentPrice", JSONObject().put("price", amount(it))) } },
                 )
             }
         },
     )
+
+    private fun documents(query: Map<String, String>): HttpResponse {
+        val all = DemoData.documents(today)
+        val first = query["paging-first"]?.toIntOrNull() ?: 0
+        val count = query["paging-count"]?.toIntOrNull() ?: 20
+        val values = JSONArray()
+        all.drop(first).take(count).forEach { d ->
+            values.put(
+                JSONObject().put("documentId", d.id).put("name", d.name).put("dateCreation", d.created.toString())
+                    .put("mimeType", d.mimeType).put("advertisement", d.advertisement)
+                    .put("documentMetaData", JSONObject().put("alreadyRead", !d.unread)),
+            )
+        }
+        return json(JSONObject().put("paging", JSONObject().put("index", first).put("matches", all.size)).put("values", values))
+    }
+
+    private fun document(id: String): HttpResponse {
+        val doc = DemoData.documents(today).firstOrNull { it.id == id } ?: return HttpResponse(404, body = "{}")
+        return HttpResponse(200, mapOf("content-type" to doc.mimeType), bytes = DemoDocuments.content(doc))
+    }
 
     private fun json(body: Any) = HttpResponse(200, mapOf("content-type" to "application/json"), body.toString())
 

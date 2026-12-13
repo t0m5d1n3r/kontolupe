@@ -1,5 +1,6 @@
 package io.github.t0m5d1n3r.kontolupe.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
@@ -7,6 +8,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -35,12 +37,17 @@ import io.github.t0m5d1n3r.kontolupe.ui.screens.DepotScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.MoreScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.OverviewScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.PlanningScreen
+import io.github.t0m5d1n3r.kontolupe.ui.screens.PostboxScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.StatusCard
+import io.github.t0m5d1n3r.kontolupe.ui.screens.TaxScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.TransactionsScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.TxFilter
 import io.github.t0m5d1n3r.kontolupe.ui.setup.LockedScreen
 import io.github.t0m5d1n3r.kontolupe.ui.setup.SetupWizard
 import io.github.t0m5d1n3r.kontolupe.ui.setup.WelcomeScreen
+
+/** Unterseiten aus „Mehr“. */
+enum class MorePage(@StringRes val label: Int) { TAX(R.string.more_tax), POSTBOX(R.string.more_postbox) }
 
 enum class Tab(@StringRes val label: Int, @DrawableRes val icon: Int) {
     OVERVIEW(R.string.tab_overview, R.drawable.ic_nav_overview),
@@ -91,13 +98,23 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
     var tab by rememberSaveable { mutableStateOf(Tab.OVERVIEW) }
     // Auswahl aus der Planung (Radar, Kategorie); gilt, bis der Nutzer selbst den Reiter wechselt
     var txFilter by remember { mutableStateOf<TxFilter?>(null) }
+    var page by rememberSaveable { mutableStateOf<MorePage?>(null) }
+    val subPage = page.takeIf { tab == Tab.MORE }
+    BackHandler(enabled = subPage != null) { page = null }
     val snapshot = state.snapshot ?: EMPTY
     val today = remember { vm.today() }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(if (tab == Tab.OVERVIEW) R.string.app_name else tab.label)) },
+                title = { Text(stringResource(subPage?.label ?: if (tab == Tab.OVERVIEW) R.string.app_name else tab.label)) },
+                navigationIcon = {
+                    if (subPage != null) {
+                        IconButton(onClick = { page = null }) {
+                            Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.action_back))
+                        }
+                    }
+                },
                 actions = {
                     if (state.demo) {
                         AssistChip(onClick = { tab = Tab.MORE }, label = { Text(stringResource(R.string.chip_demo)) }, modifier = Modifier.padding(end = 12.dp))
@@ -112,7 +129,7 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                 Tab.entries.forEach { t ->
                     NavigationBarItem(
                         selected = t == tab,
-                        onClick = { tab = t; txFilter = null },
+                        onClick = { tab = t; txFilter = null; page = null },
                         icon = { Icon(painterResource(t.icon), contentDescription = null) },
                         label = { Text(stringResource(t.label)) },
                     )
@@ -135,17 +152,23 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                 onShowTransactions = { txFilter = it; tab = Tab.TRANSACTIONS },
                 modifier = modifier,
             )
-            Tab.DEPOT -> DepotScreen(snapshot.positions, modifier)
-            Tab.MORE -> MoreScreen(
-                state,
-                onDisconnect = vm::disconnect,
-                onLock = vm::lock,
-                onResetGuard = vm::resetGuardAfterExternalLogin,
-                onChangeCredentials = vm::changeCredentials,
-                onWipe = vm::wipeAll,
-                onEndDemo = vm::endDemo,
-                modifier = modifier,
-            )
+            Tab.DEPOT -> DepotScreen(snapshot, state.planning, today, onChange = vm::updatePlanning, modifier = modifier)
+            Tab.MORE -> when (subPage) {
+                MorePage.TAX -> TaxScreen(state, vm, today, modifier)
+                MorePage.POSTBOX -> PostboxScreen(state, vm, modifier)
+                null -> MoreScreen(
+                    state,
+                    onDisconnect = vm::disconnect,
+                    onLock = vm::lock,
+                    onResetGuard = vm::resetGuardAfterExternalLogin,
+                    onChangeCredentials = vm::changeCredentials,
+                    onWipe = vm::wipeAll,
+                    onEndDemo = vm::endDemo,
+                    onOpenTax = { page = MorePage.TAX },
+                    onOpenPostbox = { page = MorePage.POSTBOX },
+                    modifier = modifier,
+                )
+            }
         }
     }
 }

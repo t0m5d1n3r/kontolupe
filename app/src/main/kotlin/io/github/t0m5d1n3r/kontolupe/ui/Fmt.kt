@@ -54,6 +54,20 @@ class Fmt(val locale: Locale) {
             maximumFractionDigits = decimals
         }.format(fraction).replace('-', MINUS)
 
+    /** Zahl mit höchstens [decimals] Nachkommastellen, z. B. Prozentwerte „2,53“. */
+    fun number(x: Double, decimals: Int = 2): String =
+        NumberFormat.getNumberInstance(locale).apply {
+            maximumFractionDigits = decimals
+            minimumFractionDigits = 0
+        }.format(x).replace('-', MINUS)
+
+    /** Zahl für Eingabefelder ohne Tausendertrennzeichen, z. B. „2,53“. */
+    fun plainNumber(x: Double): String =
+        NumberFormat.getNumberInstance(locale).apply {
+            maximumFractionDigits = 4
+            isGroupingUsed = false
+        }.format(x)
+
     /** Betrag ohne Währung und Tausendertrennzeichen für Eingabefelder, z. B. „12,50“ oder „300“. */
     fun plainAmount(m: Money): String {
         val abs = kotlin.math.abs(m.cents)
@@ -75,6 +89,10 @@ class Fmt(val locale: Locale) {
  */
 fun parseAmount(text: String): Money? =
     io.github.t0m5d1n3r.kontolupe.core.model.parseScaled(text.filterNot { it.isWhitespace() || it == '\'' || it == '€' }, 2)?.let { Money(it) }
+
+/** Liest eine Zahl wie „2,53“ oder „2.53“; leere oder ungültige Eingaben ergeben null. */
+fun parseNumber(text: String): Double? =
+    text.trim().replace(',', '.').takeIf { it.matches(Regex("""-?\d{1,6}(\.\d{1,4})?""")) }?.toDoubleOrNull()
 
 /** Formatierer für die aktuelle Sprache der Oberfläche. */
 @Composable

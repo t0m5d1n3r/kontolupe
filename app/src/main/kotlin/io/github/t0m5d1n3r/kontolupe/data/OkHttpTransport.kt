@@ -56,11 +56,14 @@ class OkHttpTransport : HttpTransport {
                     override fun onResponse(call: Call, response: Response) {
                         val result = try {
                             response.use { r ->
-                                HttpResponse(
-                                    status = r.code,
-                                    headers = r.headers.names().associate { it.lowercase() to (r.headers[it] ?: "") },
-                                    body = r.body.string(),
-                                )
+                                val headers = r.headers.names().associate { it.lowercase() to (r.headers[it] ?: "") }
+                                if (request.binary && r.isSuccessful) {
+                                    val bytes = r.body.bytes()
+                                    require(bytes.size <= MAX_DOCUMENT_BYTES) { "document too large" }
+                                    HttpResponse(r.code, headers, bytes = bytes)
+                                } else {
+                                    HttpResponse(r.code, headers, r.body.string())
+                                }
                             }
                         } catch (e: IOException) {
                             if (cont.isActive) cont.resumeWithException(e)
@@ -75,5 +78,8 @@ class OkHttpTransport : HttpTransport {
 
     companion object {
         const val ALLOWED_HOST = "api.comdirect.de"
+
+        /** Obergrenze für ein Postbox-Dokument (Schutz vor Speicherüberlauf). */
+        private const val MAX_DOCUMENT_BYTES = 50 * 1024 * 1024
     }
 }
