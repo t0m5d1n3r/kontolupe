@@ -29,6 +29,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -82,13 +83,14 @@ fun DepotScreen(snapshot: Snapshot, settings: PlanningSettings, today: LocalDate
         when {
             section != DepotSection.INCOME && section != DepotSection.COSTS && snapshot.positions.isEmpty() ->
                 PlaceholderScreen(stringResource(R.string.depot_empty))
-            r == null -> PlaceholderScreen(stringResource(R.string.planning_loading))
-            else -> LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
-                when (section) {
-                    DepotSection.POSITIONS -> positionsSection(snapshot.positions)
-                    DepotSection.INCOME -> incomeSection(r)
-                    DepotSection.COSTS -> costsSection(r)
-                    DepotSection.ALLOCATION -> allocationSection(r, onChange)
+            // Die Positionen brauchen keine Auswertung und erscheinen sofort
+            r == null && section != DepotSection.POSITIONS -> PlaceholderScreen(stringResource(R.string.planning_loading))
+            else -> LazyColumn(Modifier.testTag("depot-list"), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
+                when {
+                    section == DepotSection.POSITIONS || r == null -> positionsSection(snapshot.positions)
+                    section == DepotSection.INCOME -> incomeSection(r)
+                    section == DepotSection.COSTS -> costsSection(r)
+                    else -> allocationSection(r, onChange)
                 }
                 item { Spacer(Modifier.height(16.dp)) }
             }

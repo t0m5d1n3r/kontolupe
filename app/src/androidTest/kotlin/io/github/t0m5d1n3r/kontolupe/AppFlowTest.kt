@@ -80,7 +80,7 @@ class AppFlowTest {
         // Die Liste baut nur Sichtbares auf: hinscrollen statt nur suchen
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
         tab("Depot")
-        compose.onNodeWithText("iShares Core MSCI World UCITS ETF").assertExists()
+        compose.onNodeWithTag("depot-list").performScrollToNode(hasText("iShares Core MSCI World UCITS ETF"))
         tab("Mehr")
         click("Demo beenden")
         compose.onNodeWithText("Willkommen bei Kontolupe").assertExists()
@@ -118,12 +118,13 @@ class AppFlowTest {
         waitFor("Gewinn/Verlust gesamt")
         tab("Erträge")
         waitFor("Dividenden- und Zinskalender")
-        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Vorabpauschale", substring = true))
+        // nur die Liste, nicht die waagerecht scrollbare Reiterleiste
+        compose.onNodeWithTag("depot-list").performScrollToNode(hasText("Vorabpauschale", substring = true))
         tab("Kosten")
         waitFor("Bank- und Depotkosten", substring = true)
         tab("Aufteilung")
         waitFor("Nach Region")
-        compose.onNodeWithText("Welt (gemischt)", substring = true).assertExists()
+        compose.onNodeWithTag("depot-list").performScrollToNode(hasText("Welt (gemischt)"))
     }
 
     @Test
@@ -136,8 +137,9 @@ class AppFlowTest {
         val list = compose.onNodeWithTag("tax-list")
         list.performScrollToNode(hasText("Beleg-Checkliste", substring = true))
         waitFor("erledigt", substring = true)
-        // Kindergeld kommt in den Beispieldaten jeden Monat
-        list.performScrollToNode(hasText("Kindergeld & Sozialleistungen"))
+        // Steuerbereich (nicht Kategorie): Kita-Beiträge kommen in den Beispieldaten jeden Monat der letzten 14 Monate,
+        // also in jedem vorausgewählten Steuerjahr
+        list.performScrollToNode(hasText("Kinderbetreuung"))
         list.performScrollToNode(hasText("Steuer-Paket erstellen (ZIP)"))
         compose.onNodeWithText("CSV (Excel)").assertExists()
         // zurück zu „Mehr“, dann Postbox
