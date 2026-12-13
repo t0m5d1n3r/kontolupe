@@ -130,14 +130,23 @@ class SnapshotFetcher(private val client: ComdirectClient, private val clock: ()
                     else -> TransactionKind.TRANSFER
                 },
                 pending = pending,
+                counterpartyIban = party(j, amount.isNegative)["iban"].string.orEmpty(),
+                typeText = j["transactionType"]["text"].string.orEmpty(),
+                typeKey = typeKey,
+                mandateId = j["directDebitMandateId"].string.orEmpty(),
+                creditorId = j["directDebitCreditorId"].string.orEmpty(),
             )
         }
 
         /** Empfänger bei Ausgaben, Auftraggeber bei Eingängen (wie in der Finance Console). */
-        private fun counterparty(j: JsonElement, outgoing: Boolean): String {
+        private fun counterparty(j: JsonElement, outgoing: Boolean): String =
+            party(j, outgoing)["holderName"].string?.trim().orEmpty()
+
+        /** Erste vorhandene Gegenpartei in der Reihenfolge der Finance Console (`counterparty` in shared.mjs). */
+        private fun party(j: JsonElement, outgoing: Boolean): JsonElement? {
             val debtor = j["deptor"] ?: j["debtor"]
             val candidates = if (outgoing) listOf(j["creditor"], j["remitter"], debtor) else listOf(j["remitter"], debtor, j["creditor"])
-            return candidates.firstNotNullOfOrNull { it["holderName"].string?.trim()?.takeIf(String::isNotEmpty) }.orEmpty()
+            return candidates.firstOrNull { it is kotlinx.serialization.json.JsonObject }
         }
 
         /** Verwendungszweck ohne die comdirect-Zeilenpräfixe "01", "02" … */

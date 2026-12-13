@@ -64,6 +64,14 @@ data class Transaction(
     val kind: TransactionKind,
     /** Vorgemerkt, also noch nicht gebucht. */
     val pending: Boolean = false,
+    /** IBAN der Gegenpartei (leer, wenn unbekannt). Erkennt Umbuchungen und wiederkehrende Zahlungen. */
+    val counterpartyIban: String = "",
+    /** Umsatzart, wie die Bank sie nennt (z. B. „Lastschrift“, „Kartenverfügung“) und ihr Schlüssel. */
+    val typeText: String = "",
+    val typeKey: String = "",
+    /** Mandatsreferenz und Gläubiger-ID bei Lastschriften. */
+    val mandateId: String = "",
+    val creditorId: String = "",
 )
 
 enum class InstrumentType { ETF, SHARE, FUND, BOND, OTHER }

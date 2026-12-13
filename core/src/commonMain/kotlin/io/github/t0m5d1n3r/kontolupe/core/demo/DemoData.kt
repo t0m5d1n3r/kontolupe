@@ -43,9 +43,23 @@ object DemoData {
     fun transactions(today: LocalDate): List<Transaction> {
         val tx = mutableListOf<Transaction>()
         var ref = 1
-        fun add(date: LocalDate?, amount: Money, who: String, purpose: String, kind: TransactionKind = TransactionKind.TRANSFER) {
+        // Umsatzart, IBAN, Mandat und Gläubiger-ID wie in der Finance Console, damit Radar und Kategorien greifen
+        fun add(
+            date: LocalDate?, amount: Money, who: String, purpose: String, kind: TransactionKind = TransactionKind.TRANSFER,
+            iban: String = "", mandate: String = "", creditor: String = "",
+        ) {
             if (date == null || date > today) return
-            tx += Transaction("R${ref++}", GIRO, date, amount, who, purpose, kind)
+            val (typeText, typeKey) = when (kind) {
+                TransactionKind.DIRECT_DEBIT -> "Lastschrift" to "DIRECT_DEBIT"
+                TransactionKind.CARD -> "Kartenverfügung" to "CARD"
+                TransactionKind.DIVIDEND -> "Kupon/Dividende" to "TRANSFER"
+                TransactionKind.FEE -> "Abschluss" to "TRANSFER"
+                TransactionKind.TRANSFER -> "Übertrag / Überweisung" to "TRANSFER"
+            }
+            tx += Transaction(
+                "R${ref++}", GIRO, date, amount, who, purpose, kind,
+                counterpartyIban = iban, typeText = typeText, typeKey = typeKey, mandateId = mandate, creditorId = creditor,
+            )
         }
 
         val firstOfThisMonth = LocalDate(today.year, today.month, 1)
@@ -53,27 +67,27 @@ object DemoData {
             val base = firstOfThisMonth.minus(i, DateTimeUnit.MONTH)
             fun day(n: Int): LocalDate = LocalDate(base.year, base.month, n)
 
-            add(day(1), Money.euros(3500), "Arbeitgeber GmbH", "Gehalt")
-            add(day(2), Money.euros(-1200), "Hausverwaltung Schmidt", "Miete Wohnung", TransactionKind.DIRECT_DEBIT)
+            add(day(1), Money.euros(3500), "Arbeitgeber GmbH", "Gehalt", iban = "DE11")
+            add(day(2), Money.euros(-1200), "Hausverwaltung Schmidt", "Miete Wohnung", TransactionKind.DIRECT_DEBIT, "DE22", "M1", "DE98ZZZ0001")
             add(day(5), if (i <= 1) Money.euros(-13, -99) else Money.euros(-12, -99),
-                "Netflix International B.V.", "Netflix Abo", TransactionKind.DIRECT_DEBIT)
-            add(day(7), Money.euros(-10, -99), "Spotify AB", "Spotify Premium", TransactionKind.DIRECT_DEBIT)
+                "Netflix International B.V.", "Netflix Abo", TransactionKind.DIRECT_DEBIT, "NL33", "M2", "NL98ZZZ0002")
+            add(day(7), Money.euros(-10, -99), "Spotify AB", "Spotify Premium", TransactionKind.DIRECT_DEBIT, "SE44", "M3", "SE98ZZZ0003")
             for (n in listOf(3, 10, 17, 24)) {
                 add(day(n), Money.euros(-(60L + n)), "REWE Markt GmbH", "REWE SAGT DANKE", TransactionKind.CARD)
             }
-            add(day(12), Money.euros(-250), "Kita Sonnenschein e.V.", "Elternbeitrag Kita")
+            add(day(12), Money.euros(-250), "Kita Sonnenschein e.V.", "Elternbeitrag Kita", iban = "DE55")
             if (i % 3 == 0) {
                 add(day(20), Money.euros(45, 50), "Depot", "Dividende iShares Core MSCI World", TransactionKind.DIVIDEND)
             }
             add(day(28), Money.euros(-4, -90), "Bank", "Kontoführungsentgelt", TransactionKind.FEE)
         }
 
-        // Kürzlich: neue Lastschrift und eine doppelte Abbuchung (für spätere Radar-Hinweise)
+        // Kürzlich: neue Lastschrift und eine doppelte Abbuchung (für die Radar-Hinweise)
         val r1 = today.minus(10, DateTimeUnit.DAY)
         val r2 = r1.plus(1, DateTimeUnit.DAY)
-        add(r1, Money.euros(-29, -90), "FitX Deutschland GmbH", "Mitgliedsbeitrag", TransactionKind.DIRECT_DEBIT)
-        add(r1, Money.euros(-79), "Stadtwerke Muster", "Abschlag Strom", TransactionKind.DIRECT_DEBIT)
-        add(r2, Money.euros(-79), "Stadtwerke Muster", "Abschlag Strom", TransactionKind.DIRECT_DEBIT)
+        add(r1, Money.euros(-29, -90), "FitX Deutschland GmbH", "Mitgliedsbeitrag", TransactionKind.DIRECT_DEBIT, "DE99", "M9", "DE98ZZZ0099")
+        add(r1, Money.euros(-79), "Stadtwerke Muster", "Abschlag Strom", TransactionKind.DIRECT_DEBIT, "DE12", "M8", "DE98ZZZ0088")
+        add(r2, Money.euros(-79), "Stadtwerke Muster", "Abschlag Strom", TransactionKind.DIRECT_DEBIT, "DE12", "M8", "DE98ZZZ0088")
 
         return tx.sortedWith(compareByDescending<Transaction> { it.bookingDate }.thenByDescending { it.reference.drop(1).toInt() })
     }

@@ -55,6 +55,9 @@ object SnapshotCodec {
                     put("ref", t.reference); put("acc", t.accountId); put("date", t.bookingDate.toString())
                     money("amount", t.amount); put("cp", t.counterparty); put("purpose", t.purpose)
                     put("kind", t.kind.name); put("pending", t.pending)
+                    // seit Etappe 2; fehlen in älteren Zwischenspeichern und gelten dann als leer
+                    optional("iban", t.counterpartyIban); optional("typeText", t.typeText); optional("typeKey", t.typeKey)
+                    optional("mandate", t.mandateId); optional("creditorId", t.creditorId)
                 })
             }
         })
@@ -79,6 +82,8 @@ object SnapshotCodec {
                     Transaction(
                         t.s("ref"), t.s("acc"), LocalDate.parse(t.s("date")), t.m("amount"), t.s("cp"), t.s("purpose"),
                         enumOr(t.s("kind"), TransactionKind.TRANSFER), t["pending"]?.jsonPrimitive?.content == "true",
+                        counterpartyIban = t.s("iban"), typeText = t.s("typeText"), typeKey = t.s("typeKey"),
+                        mandateId = t.s("mandate"), creditorId = t.s("creditorId"),
                     )
                 },
                 fetchedAtMillis = j["fetchedAt"]?.jsonPrimitive?.longOrNull,
@@ -90,6 +95,10 @@ object SnapshotCodec {
 
     private fun kotlinx.serialization.json.JsonObjectBuilder.money(key: String, m: Money) {
         put(key, buildJsonObject { put("c", m.cents); put("u", m.currency) })
+    }
+
+    private fun kotlinx.serialization.json.JsonObjectBuilder.optional(key: String, value: String) {
+        if (value.isNotEmpty()) put(key, value)
     }
 
     private fun JsonObject.list(key: String): List<JsonObject> = getValue(key).jsonArray.map { it.jsonObject }
