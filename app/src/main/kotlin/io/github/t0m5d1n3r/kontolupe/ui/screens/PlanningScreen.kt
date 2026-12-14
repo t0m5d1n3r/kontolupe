@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -100,7 +101,7 @@ fun PlanningScreen(
         when {
             snapshot.transactions.isEmpty() -> PlaceholderScreen(stringResource(R.string.planning_no_data))
             r == null -> PlaceholderScreen(stringResource(R.string.planning_loading))
-            else -> LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
+            else -> LazyColumn(Modifier.testTag("planning-list"), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
                 when (section) {
                     PlanningSection.CATEGORIES -> categoriesSection(r, onChange, onShowTransactions)
                     PlanningSection.BUDGETS -> budgetsSection(r, onChange)
