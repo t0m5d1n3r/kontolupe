@@ -1,7 +1,9 @@
 package io.github.t0m5d1n3r.kontolupe.ui.screens
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -19,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.core.model.Money
 import io.github.t0m5d1n3r.kontolupe.core.model.Transaction
@@ -39,7 +43,43 @@ fun MoneyText(
         amount.isNegative -> negativeColor()
         else -> positiveColor()
     }
-    Text(rememberFmt().money(amount, signed), modifier = modifier, style = style, color = color, maxLines = 1)
+    // Beträge nie umbrechen oder abschneiden: passt der Betrag auch allein nicht in die Zeile
+    // (sehr große Schrift, schmales Display), wird er so weit wie nötig verkleinert.
+    Text(
+        rememberFmt().money(amount, signed),
+        modifier = modifier,
+        style = style,
+        color = color,
+        maxLines = 1,
+        softWrap = false,
+        autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+    )
+}
+
+/** Ab diesem Schriftgrößen-Faktor stehen Beschreibung und Betrag untereinander. */
+internal const val LARGE_FONT_SCALE = 1.5f
+
+/** Große Schrift in den Android-Einstellungen (ab 150 %). */
+@Composable
+fun largeFont(): Boolean = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
+
+/**
+ * Beschreibung links, Betrag rechts. Bei großer Schrift ([largeFont]) untereinander, Betrag rechtsbündig,
+ * damit weder Text noch Betrag abgeschnitten werden.
+ */
+@Composable
+fun AdaptiveAmountRow(modifier: Modifier = Modifier, text: @Composable ColumnScope.() -> Unit, amount: @Composable () -> Unit) {
+    if (largeFont()) {
+        Column(modifier.fillMaxWidth()) {
+            text()
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { amount() }
+        }
+    } else {
+        Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(end = 12.dp), content = text)
+            amount()
+        }
+    }
 }
 
 /**
@@ -72,8 +112,10 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
  */
 @Composable
 fun TransactionRow(tx: Transaction, modifier: Modifier = Modifier, category: String? = null) {
-    Row(modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+    val lines = if (largeFont()) 2 else 1
+    AdaptiveAmountRow(
+        modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(vertical = 10.dp),
+        text = {
             val fallback = stringResource(R.string.transaction_fallback)
             val title = tx.counterparty.ifBlank { tx.purpose.ifBlank { fallback } }
             val detail = when {
@@ -81,17 +123,17 @@ fun TransactionRow(tx: Transaction, modifier: Modifier = Modifier, category: Str
                 tx.counterparty.isBlank() -> ""
                 else -> " · ${tx.purpose}"
             }
-            Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = lines, overflow = TextOverflow.Ellipsis)
             Text(
                 (if (tx.pending) stringResource(R.string.transaction_pending) else rememberFmt().date(tx.bookingDate)) + detail,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = lines,
                 overflow = TextOverflow.Ellipsis,
             )
-        }
-        MoneyText(tx.amount, signed = true, colored = true)
-    }
+        },
+        amount = { MoneyText(tx.amount, signed = true, colored = true) },
+    )
 }
 
 @Composable

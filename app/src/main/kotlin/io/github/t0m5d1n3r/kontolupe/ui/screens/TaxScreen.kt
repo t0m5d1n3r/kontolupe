@@ -294,13 +294,13 @@ private fun GroupCard(g: TaxGroupResult, year: Int) {
     var open by rememberSaveable(g.id, year) { mutableStateOf(false) }
     AppCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Column(Modifier.clickable { open = !open }.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            AdaptiveAmountRow(
+                text = {
                     Text(webText(g.group.label), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                     Text(webText(g.group.anlage), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-                }
-                MoneyText(g.sum, colored = true, signed = true)
-            }
+                },
+                amount = { MoneyText(g.sum, colored = true, signed = true) },
+            )
             Hint(stringResource(R.string.tax_group_summary, g.items.size.toString(), fmt.money(g.sum)) + (if (open) "" else "  ›"))
             if (open) {
                 Hint(webText(g.group.hint))

@@ -219,6 +219,48 @@ class AppFlowTest {
     }
 
     @Test
+    fun largeFontKeepsAmountsReadable() {
+        // Größte Schrift der Android-Einstellungen (200 %); danach wieder normal
+        device.executeShellCommand("settings put system font_scale 2.0")
+        try {
+            launch(language = "de")
+            click("Erst einmal mit Beispieldaten ansehen")
+            waitFor("28.500,50", substring = true)
+            assertAmountsFit()
+            tab("Umsätze")
+            waitFor("Umsätze · Eingänge", substring = true)
+            assertAmountsFit()
+            tab("Planung")
+            waitFor("Ausgaben nach Kategorie")
+            assertAmountsFit()
+            tab("Depot")
+            waitFor("iShares", substring = true)
+            assertAmountsFit()
+        } finally {
+            device.executeShellCommand("settings put system font_scale 1.0")
+        }
+    }
+
+    /** Alle sichtbaren Beträge stehen vollständig in einer Zeile und innerhalb des Bildschirms. */
+    private fun assertAmountsFit() {
+        compose.waitForIdle()
+        val width = context.resources.displayMetrics.widthPixels
+        val amount = Regex("""^[+\-−]?[\s\u00A0\u202F]?[\d.]+,\d{2}[\s\u00A0\u202F]€$""")
+        val nodes = compose.onAllNodes(hasText("€", substring = true), useUnmergedTree = true).fetchSemanticsNodes()
+            .filter { n -> n.config.getOrNull(SemanticsProperties.Text)?.joinToString("")?.trim()?.let(amount::matches) == true }
+        check(nodes.isNotEmpty()) { "keine Beträge gefunden" }
+        nodes.forEach { n ->
+            val text = n.config[SemanticsProperties.Text].joinToString("")
+            val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+            check(n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts) != false)
+            layouts.firstOrNull()?.let { l ->
+                check(!l.hasVisualOverflow && l.lineCount == 1) { "Betrag abgeschnitten oder umbrochen: $text" }
+            }
+            check(n.boundsInRoot.right <= width + 1) { "Betrag ragt über den Bildschirmrand: $text" }
+        }
+    }
+
+    @Test
     fun demoDepotShowsIncomeCostsAndAllocation() {
         click("Erst einmal mit Beispieldaten ansehen")
         waitFor("28.500,50", substring = true)

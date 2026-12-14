@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -125,8 +126,10 @@ private fun LazyListScope.positionsSection(positions: List<Position>) {
 @Composable
 private fun PositionRow(p: Position) {
     val fmt = rememberFmt()
-    Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+    AdaptiveAmountRow(
+        Modifier.padding(vertical = 10.dp)
+            .semantics(mergeDescendants = true) {},
+        text = {
             Text(p.name, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(
                 stringResource(R.string.depot_position_detail, stringResource(typeLabel(p.type)), fmt.quantity(p.quantityMilli), p.wkn),
@@ -140,7 +143,8 @@ private fun PositionRow(p: Position) {
                 stringResource(R.string.depot_purchase_value) + " " + fmt.money(p.purchaseValue),
             ).joinToString(" · ")
             Text(details, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        },
+    ) {
         Column(horizontalAlignment = Alignment.End) {
             MoneyText(p.currentValue)
             MoneyText(p.profitLoss, signed = true, colored = true, style = MaterialTheme.typography.bodySmall)
@@ -356,10 +360,10 @@ private fun AllocationRowItem(row: AllocationRow, r: DepotReport, onChange: Plan
     var editing by remember { mutableStateOf(false) }
     val fmt = rememberFmt()
     Column(Modifier.fillMaxWidth().clickable { editing = true }.padding(vertical = 10.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(row.position.name, Modifier.weight(1f).padding(end = 12.dp), style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            MoneyText(row.value)
-        }
+        AdaptiveAmountRow(
+            text = { Text(row.position.name, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+            amount = { MoneyText(row.value) },
+        )
         Text(
             listOf(webText(row.type), webText(row.region), webText(row.sector)).joinToString(" · "),
             style = MaterialTheme.typography.bodySmall,

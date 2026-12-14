@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package io.github.t0m5d1n3r.kontolupe.ui.screens
 
 import android.graphics.Bitmap
@@ -19,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -107,7 +110,8 @@ fun PostboxScreen(state: UiState, vm: AppViewModel, modifier: Modifier = Modifie
                 label = { Text(stringResource(R.string.postbox_search)) },
                 modifier = Modifier.fillMaxWidth(),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // FlowRow: bei großer Schrift rutschen Chips und Knopf in die nächste Zeile statt abgeschnitten zu werden
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 FilterChip(selected = hideAds, onClick = { hideAds = !hideAds }, label = { Text(stringResource(R.string.postbox_hide_ads)) })
                 FilterChip(selected = unreadOnly, onClick = { unreadOnly = !unreadOnly }, label = { Text(stringResource(R.string.postbox_unread_only)) })
                 TextButton(onClick = vm::loadDocuments, enabled = available && !state.documentsLoading) { Text(stringResource(R.string.action_refresh)) }

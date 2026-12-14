@@ -145,16 +145,14 @@ internal fun AmountRow(
     signed: Boolean = false,
     onClick: (() -> Unit)? = null,
 ) {
-    Row(
+    AdaptiveAmountRow(
         modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+        text = {
             Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        MoneyText(amount, colored = colored, signed = signed)
-    }
+        },
+        amount = { MoneyText(amount, colored = colored, signed = signed) },
+    )
 }
 
 // ------------------------------------------------------------------ Kategorien
@@ -219,17 +217,17 @@ private fun CategoryList(list: List<CategoryTotal>, r: PlanningReport, month: Lo
                         onShow(TxFilter("$label · $monthText") { t -> t.bookingDate.monthStart() == month && r.categorizer.categorize(t) == c.cat })
                     }.padding(vertical = 8.dp),
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                    AdaptiveAmountRow(
+                        text = {
                             Text(label, style = MaterialTheme.typography.bodyLarge)
                             Text(
                                 pluralStringResource(R.plurals.categories_count, c.count, c.count),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                        }
-                        MoneyText(c.sum, colored = true, signed = true)
-                    }
+                        },
+                        amount = { MoneyText(c.sum, colored = true, signed = true) },
+                    )
                     Bar(kotlin.math.abs(c.sum.cents).toDouble() / max, color = color)
                 }
             }

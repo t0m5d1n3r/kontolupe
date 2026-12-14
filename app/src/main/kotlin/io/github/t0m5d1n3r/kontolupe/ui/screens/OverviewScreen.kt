@@ -30,6 +30,7 @@ import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.core.Format
@@ -106,13 +107,14 @@ fun OverviewScreen(
             Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                 snapshot.accounts.forEachIndexed { i, acc ->
                     if (i > 0) HorizontalDivider()
-                    Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
+                    AdaptiveAmountRow(
+                        Modifier.padding(vertical = 12.dp).semantics(mergeDescendants = true) {},
+                        text = {
                             Text(acc.label, style = MaterialTheme.typography.bodyLarge)
                             Text(Format.iban(acc.iban), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        MoneyText(acc.balance)
-                    }
+                        },
+                        amount = { MoneyText(acc.balance) },
+                    )
                 }
             }
         }
@@ -148,8 +150,9 @@ private const val OVERVIEW_ALERTS = 3
 
 @Composable
 fun LabeledAmount(label: String, amount: Money, colored: Boolean = false, signed: Boolean = false) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-        MoneyText(amount, colored = colored, signed = signed, style = MaterialTheme.typography.bodyMedium)
-    }
+    AdaptiveAmountRow(
+        Modifier.padding(vertical = 4.dp).semantics(mergeDescendants = true) {},
+        text = { Text(label, style = MaterialTheme.typography.bodyMedium) },
+        amount = { MoneyText(amount, colored = colored, signed = signed, style = MaterialTheme.typography.bodyMedium) },
+    )
 }
