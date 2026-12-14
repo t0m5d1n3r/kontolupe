@@ -1,5 +1,8 @@
+AntiFeatures:
+  NonFreeNet:
+    en-US: Depends on the comdirect REST API, a proprietary banking service.
 Categories:
-  - Money
+  - Finance Manager
 License: MIT
 AuthorName: t0m5d1n3r
 AuthorEmail: kontolupe@2csystems.de
@@ -22,11 +25,6 @@ Builds:
       - yes
 
 AllowedAPKSigningKeys: c0fddd6fa1574a916ab041a12f84d1b6f379db200dcbc281836143ea5eecc699
-
-AntiFeatures:
-  NonFreeNet:
-    en-US: Depends on the comdirect REST API, a proprietary banking service.
-    de: Benötigt die comdirect REST-Schnittstelle, einen proprietären Dienst der Bank.
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags

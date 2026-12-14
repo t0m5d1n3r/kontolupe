@@ -45,6 +45,9 @@ Dieser Ordner enthält den Entwurf der Metadatei für das offizielle F-Droid-Ver
    (dann meldet der Build „APKs differ“ – Ursache mit `diffoscope` suchen).
 8. Nach dem Merge dauert es meist einige Tage, bis die App im F-Droid-Verzeichnis erscheint.
 
+Hinweis: Die Kategorien stehen in `config/categories.yml` von fdroiddata (z. B. „Finance Manager“;
+die alte Kategorie „Money“ gibt es nicht mehr).
+
 ## Spätere Versionen
 
 `AutoUpdateMode: Version` und `UpdateCheckMode: Tags`: F-Droid erkennt neue Tags `v*` selbst
