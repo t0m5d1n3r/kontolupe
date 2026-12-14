@@ -179,7 +179,7 @@
     <string name="error_network">Немає з’єднання з comdirect. Перевірте підключення до інтернету.</string>
     <string name="error_server">%1$s: comdirect повідомляє про помилку (HTTP %2$d).</string>
     <string name="error_protocol">Неочікувана відповідь comdirect: %1$s</string>
-    <string name="error_keystore">Захищене сховище ключів телефона недоступне: %1$s</string>
+    <string name="error_keystore">Kontolupe зараз не може надійно зберегти ваші дані доступу: сховище ключів телефона не відповідає. Перевірте, чи налаштовано блокування екрана, перезапустіть телефон і знову налаштуйте Kontolupe.</string>
     <string name="error_needs_unlock">Розблокуйте застосунок ще раз і повторіть спробу.</string>
     <string name="error_unlock_first">Спочатку розблокуйте застосунок.</string>
     <string name="error_unexpected">Неочікувана помилка: %1$s</string>

@@ -15,17 +15,17 @@
     <string name="chip_test_bank">Banco de prueba</string>
 
     <string name="welcome_title">Bienvenido a Kontolupe</string>
-    <string name="welcome_intro">Kontolupe muestra de forma clara sus cuentas, movimientos y cartera de comdirect en el móvil.</string>
+    <string name="welcome_intro">Kontolupe muestra de forma clara tus cuentas, movimientos y cartera de comdirect en el móvil.</string>
     <string name="welcome_bullet_free">Gratis, sin publicidad, código abierto</string>
     <string name="welcome_bullet_readonly">Solo lectura: sin operaciones de bolsa ni transferencias</string>
-    <string name="welcome_bullet_local">Sus datos se quedan en este móvil y solo se envían a comdirect</string>
+    <string name="welcome_bullet_local">Tus datos se quedan en este móvil y solo se envían a comdirect</string>
     <string name="welcome_bullet_phototan">Autorización habitual con la app photoTAN</string>
     <string name="welcome_setup">Configurar</string>
     <string name="welcome_demo">Probar primero con datos de ejemplo</string>
     <string name="disclaimer">Kontolupe no es una oferta de comdirect bank AG.</string>
 
     <string name="locked_title">Kontolupe está bloqueada</string>
-    <string name="locked_text">Sus datos están cifrados. Desbloquee para abrir.</string>
+    <string name="locked_text">Tus datos están cifrados. Desbloquea para abrir.</string>
     <string name="locked_unlock">Desbloquear</string>
     <string name="unlock_prompt_title">Desbloquear Kontolupe</string>
     <string name="unlock_prompt_subtitle">Con huella, rostro o PIN del dispositivo</string>
@@ -35,18 +35,18 @@
     <string name="wizard_phototan_title">¿App photoTAN lista?</string>
     <string name="wizard_phototan_text1">Kontolupe solicita la autorización igual que la web de comdirect: como un mensaje en la app photoTAN que se confirma allí.</string>
     <string name="wizard_phototan_text2">¿Está la app photoTAN de comdirect configurada en este u otro móvil y activada la autorización por Push?</string>
-    <string name="wizard_phototan_help">Así se hace: instale la app photoTAN de comdirect desde Google Play y siga allí la activación. La autorización por Push se activa en los ajustes de la app photoTAN. Después, continúe aquí.</string>
+    <string name="wizard_phototan_help">Así se hace: instala la app photoTAN de comdirect desde Google Play y sigue allí la activación. La autorización por Push se activa en los ajustes de la app photoTAN. Después, continúa aquí.</string>
     <string name="wizard_phototan_yes">Sí, está configurada</string>
     <string name="wizard_phototan_no">No, ¿cómo se hace?</string>
     <string name="wizard_access_title">Habilitar acceso para apps</string>
-    <string name="wizard_access_intro">Para que Kontolupe pueda comunicarse con su banco, se necesita una única vez un «acceso de desarrollador» («Entwicklerzugang»). Es gratuito y solo le pertenece a usted.</string>
-    <string name="wizard_access_step1">Inicie sesión en la banca online de comdirect en el navegador (en el móvil o en el ordenador).</string>
-    <string name="wizard_access_step2">Abra la sección «Administración» («Verwaltung») y allí «Acceso de desarrollador» («Entwicklerzugang»).</string>
-    <string name="wizard_access_step3">Habilite el acceso si aún no lo ha hecho. Confirme como siempre con la app photoTAN.</string>
-    <string name="wizard_access_step4">Allí aparecerán su «Client-ID» y su «Client-Secret». Los necesitará en el siguiente paso.</string>
-    <string name="wizard_access_tip">Consejo: lo más fácil es abrir la banca online en el navegador de este móvil, copiar ambos valores y pegarlos en el siguiente paso. Trátelos como una contraseña y no los envíe nunca por correo ni mensajería.</string>
+    <string name="wizard_access_intro">Para que Kontolupe pueda comunicarse con tu banco, se necesita una única vez un «acceso de desarrollador» («Entwicklerzugang»). Es gratuito y solo te pertenece a ti.</string>
+    <string name="wizard_access_step1">Inicia sesión en la banca online de comdirect en el navegador (en el móvil o en el ordenador).</string>
+    <string name="wizard_access_step2">Abre la sección «Administración» («Verwaltung») y allí «Acceso de desarrollador» («Entwicklerzugang»).</string>
+    <string name="wizard_access_step3">Habilita el acceso si aún no lo has hecho. Confirma como siempre con la app photoTAN.</string>
+    <string name="wizard_access_step4">Allí aparecerán tu «Client-ID» y tu «Client-Secret». Los necesitarás en el siguiente paso.</string>
+    <string name="wizard_access_tip">Consejo: lo más fácil es abrir la banca online en el navegador de este móvil, copiar ambos valores y pegarlos en el siguiente paso. Trátalos como una contraseña y no los envíes nunca por correo ni mensajería.</string>
     <string name="wizard_client_title">Client-ID y Client-Secret</string>
-    <string name="wizard_client_text">Introdúzcalos exactamente como aparecen en la banca online en «Acceso de desarrollador» («Entwicklerzugang»).</string>
+    <string name="wizard_client_text">Introdúcelos exactamente como aparecen en la banca online en «Acceso de desarrollador» («Entwicklerzugang»).</string>
     <string name="label_client_id">Client-ID</string>
     <string name="label_client_secret">Client-Secret</string>
     <string name="wizard_login_title">Número de acceso y PIN</string>
@@ -55,9 +55,9 @@
     <string name="label_pin">PIN</string>
     <string name="wizard_login_hint">Ambos se guardan solo cifrados en este móvil. Atención: tras 3 intentos erróneos, el banco bloquea el acceso. Por eso Kontolupe nunca vuelve a intentarlo por sí misma.</string>
     <string name="wizard_save_title">Proteger y conectar</string>
-    <string name="wizard_save_no_lock">Este móvil no tiene bloqueo de pantalla. Configure un PIN, un patrón o una huella en los ajustes de Android. Sin bloqueo de pantalla, Kontolupe no puede guardar sus credenciales de forma segura.</string>
-    <string name="wizard_save_text1">Sus credenciales se cifrarán ahora con una clave que solo su huella, su rostro o el PIN del dispositivo pueden liberar.</string>
-    <string name="wizard_save_text2">Después, Kontolupe solicitará la primera autorización. Tenga a mano la app photoTAN y confirme allí el mensaje.</string>
+    <string name="wizard_save_no_lock">Este móvil no tiene bloqueo de pantalla. Configura un PIN, un patrón o una huella en los ajustes de Android. Sin bloqueo de pantalla, Kontolupe no puede guardar tus credenciales de forma segura.</string>
+    <string name="wizard_save_text1">Tus credenciales se cifrarán ahora con una clave que solo tu huella, tu rostro o el PIN del dispositivo pueden liberar.</string>
+    <string name="wizard_save_text2">Después, Kontolupe solicitará la primera autorización. Ten a mano la app photoTAN y confirma allí el mensaje.</string>
     <string name="wizard_save_button">Proteger y conectar</string>
 
     <string name="conn_title_tan">Introducir TAN</string>
@@ -66,15 +66,15 @@
     <string name="conn_requesting">Solicitando autorización …</string>
     <string name="conn_finishing">Autorización recibida, conectando …</string>
     <string name="conn_send_tan">Enviar TAN</string>
-    <string name="push_wait_text">Abra ahora la app photoTAN y confirme el inicio de sesión.</string>
+    <string name="push_wait_text">Abre ahora la app photoTAN y confirma el inicio de sesión.</string>
     <string name="push_time_left">Quedan %1$s minutos</string>
     <string name="push_cancel_note">Nota: una solicitud cancelada también cuenta como no confirmada para el banco.</string>
-    <string name="tan_photo_text">El banco no ha enviado una autorización por Push. Escanee el gráfico con la app photoTAN e introduzca la TAN que se muestra.</string>
-    <string name="tan_sms_text">Introduzca la TAN del SMS.</string>
-    <string name="tan_sms_text_to">Introduzca la TAN del SMS (enviado a %1$s).</string>
-    <string name="tan_other_text">Introduzca la TAN (procedimiento: %1$s).</string>
+    <string name="tan_photo_text">El banco no ha enviado una autorización por Push. Escanea el gráfico con la app photoTAN e introduce la TAN que se muestra.</string>
+    <string name="tan_sms_text">Introduce la TAN del SMS.</string>
+    <string name="tan_sms_text_to">Introduce la TAN del SMS (enviado a %1$s).</string>
+    <string name="tan_other_text">Introduce la TAN (procedimiento: %1$s).</string>
     <string name="tan_image_desc">Gráfico photoTAN</string>
-    <string name="tan_image_error">No se pudo mostrar el gráfico del banco. Cancele e inténtelo más tarde. No introduzca una TAN al azar.</string>
+    <string name="tan_image_error">No se pudo mostrar el gráfico del banco. Cancela e inténtalo más tarde. No introduzcas una TAN al azar.</string>
     <string name="label_tan">TAN</string>
     <plurals name="tan_attempts_left">
         <item quantity="one">Queda %d intento; después Kontolupe se detiene para evitar un bloqueo.</item>
@@ -89,8 +89,8 @@
     <string name="status_connecting">Iniciando sesión …</string>
     <string name="status_no_data">Aún no hay datos cargados</string>
     <string name="status_offline">Sin conexión</string>
-    <string name="status_offline_with_data">Estado: %1$s. Conecte con comdirect para obtener datos actuales; la autorización se realiza en la app photoTAN.</string>
-    <string name="status_offline_no_data">Conecte con comdirect para cargar los datos. La autorización se realiza en la app photoTAN.</string>
+    <string name="status_offline_with_data">Estado: %1$s. Conecta con comdirect para obtener datos actuales; la autorización se realiza en la app photoTAN.</string>
+    <string name="status_offline_no_data">Conecta con comdirect para cargar los datos. La autorización se realiza en la app photoTAN.</string>
     <string name="status_connect">Conectar y actualizar</string>
 
     <string name="overview_net_worth">Patrimonio total</string>
@@ -117,7 +117,7 @@
     <string name="instrument_bond">Bono</string>
     <string name="instrument_other">Valor</string>
 
-    <string name="more_demo_text">Está viendo datos de ejemplo inventados. Trabajará con datos reales tras la configuración.</string>
+    <string name="more_demo_text">Estás viendo datos de ejemplo inventados. Trabajarás con datos reales tras la configuración.</string>
     <string name="more_end_demo">Salir de la demo</string>
     <string name="more_connection">Conexión</string>
     <string name="more_connected">Conectado con comdirect.</string>
@@ -141,40 +141,40 @@
     <string name="language_dialog_title">Elegir idioma</string>
     <string name="more_about">Acerca de Kontolupe</string>
     <string name="more_version">Versión %1$s</string>
-    <string name="more_about_text">Gratis y de código abierto (licencia MIT). Kontolupe solo lee: sin operaciones de bolsa ni transferencias. Sus datos van exclusivamente a comdirect, nunca a terceros ni al desarrollador. Kontolupe no es una oferta de comdirect bank AG.</string>
+    <string name="more_about_text">Gratis y de código abierto (licencia MIT). Kontolupe solo lee: sin operaciones de bolsa ni transferencias. Tus datos van exclusivamente a comdirect, nunca a terceros ni al desarrollador. Kontolupe no es una oferta de comdirect bank AG.</string>
     <string name="reset_title">¿Restablecer contadores?</string>
-    <string name="reset_text">Restablezca solo si acaba de iniciar sesión correctamente en la web o en la app de comdirect. Solo entonces el banco también restablece su contador. De lo contrario, el acceso podría bloquearse.</string>
+    <string name="reset_text">Restablece solo si acabas de iniciar sesión correctamente en la web o en la app de comdirect. Solo entonces el banco también restablece su contador. De lo contrario, el acceso podría bloquearse.</string>
     <string name="reset_confirm">He iniciado sesión</string>
     <string name="wipe_title">¿Borrar todo?</string>
-    <string name="wipe_text">Se eliminarán de este móvil las credenciales, los datos de cuenta en caché y las claves. No se puede deshacer. Su cuenta en comdirect no se ve afectada.</string>
+    <string name="wipe_text">Se eliminarán de este móvil las credenciales, los datos de cuenta en caché y las claves. No se puede deshacer. Tu cuenta en comdirect no se ve afectada.</string>
     <string name="wipe_confirm">Borrar definitivamente</string>
 
     <string name="guard_many_open" tools:ignore="PluralsCandidate">Solicitudes de TAN sin autorizar: %1$d. A partir de %2$d, el banco bloquea el acceso. Confirme sin falta la próxima solicitud en la app photoTAN.</string>
     <string name="guard_last_login_rejected">El último inicio de sesión fue rechazado (número de acceso o PIN). Tras 3 intentos fallidos, el banco bloquea el acceso.</string>
-    <string name="guard_block_open">Para evitar un bloqueo, la app no solicitará más TAN. Solicitudes sin autorizar: %1$d. Inicie sesión una vez en la web o en la app de comdirect. Después podrá restablecer el contador en Kontolupe en «Más».</string>
-    <string name="guard_block_logins">Para evitar un bloqueo, la app no intentará más inicios de sesión. Inicios rechazados (número de acceso o PIN): %1$d. Compruébelos e introdúzcalos de nuevo en «Más».</string>
-    <string name="guard_block_tans">Para evitar un bloqueo, la app no aceptará más TAN. TAN erróneas: %1$d. Inicie sesión una vez en la web o en la app de comdirect y después restablezca el contador en «Más».</string>
+    <string name="guard_block_open">Para evitar un bloqueo, la app no solicitará más TAN. Solicitudes sin autorizar: %1$d. Inicia sesión una vez en la web o en la app de comdirect. Después podrás restablecer el contador en Kontolupe en «Más».</string>
+    <string name="guard_block_logins">Para evitar un bloqueo, la app no intentará más inicios de sesión. Inicios rechazados (número de acceso o PIN): %1$d. Compruébalos e introdúcelos de nuevo en «Más».</string>
+    <string name="guard_block_tans">Para evitar un bloqueo, la app no aceptará más TAN. TAN erróneas: %1$d. Inicia sesión una vez en la web o en la app de comdirect y después restablece el contador en «Más».</string>
 
-    <string name="error_invalid_client">Las credenciales del acceso de desarrollador (Client-ID o Client-Secret) no son correctas. Cópielas de nuevo.</string>
+    <string name="error_invalid_client">Las credenciales del acceso de desarrollador (Client-ID o Client-Secret) no son correctas. Cópialas de nuevo.</string>
     <string name="error_invalid_login">El número de acceso o el PIN no son correctos. Atención: tras 3 intentos fallidos, el banco bloquea el acceso.</string>
-    <string name="error_account_locked">Su acceso está bloqueado por el banco. Puede desbloquearlo en la web de comdirect o por teléfono con comdirect.</string>
-    <string name="error_push_timeout">No se recibió confirmación en la app photoTAN. Puede volver a intentarlo.</string>
-    <string name="error_push_rejected">El inicio de sesión fue rechazado en la app photoTAN o ha caducado. Puede volver a intentarlo. (Mensaje del banco: %1$s)</string>
+    <string name="error_account_locked">Tu acceso está bloqueado por el banco. Puedes desbloquearlo en la web de comdirect o por teléfono con comdirect.</string>
+    <string name="error_push_timeout">No se recibió confirmación en la app photoTAN. Puedes volver a intentarlo.</string>
+    <string name="error_push_rejected">El inicio de sesión fue rechazado en la app photoTAN o ha caducado. Puedes volver a intentarlo. (Mensaje del banco: %1$s)</string>
     <string name="error_wrong_tan">La TAN no era correcta.</string>
     <string name="error_cancelled">Cancelado.</string>
     <string name="error_not_logged_in">Sin conexión con comdirect.</string>
-    <string name="error_session_expired">La conexión con comdirect ha caducado. Vuelva a conectar.</string>
-    <string name="error_network">Sin conexión con comdirect. Compruebe la conexión a Internet.</string>
+    <string name="error_session_expired">La conexión con comdirect ha caducado. Vuelve a conectar.</string>
+    <string name="error_network">Sin conexión con comdirect. Comprueba la conexión a Internet.</string>
     <string name="error_server">%1$s: comdirect informa de un error (HTTP %2$d).</string>
     <string name="error_protocol">Respuesta inesperada de comdirect: %1$s</string>
-    <string name="error_keystore">El almacén seguro de claves del móvil no está disponible: %1$s</string>
-    <string name="error_needs_unlock">Desbloquee de nuevo y vuelva a intentarlo.</string>
-    <string name="error_unlock_first">Desbloquee primero.</string>
+    <string name="error_keystore">Kontolupe no puede guardar tus credenciales de forma segura en este momento porque el almacén de claves del móvil no responde. Comprueba que hay un bloqueo de pantalla configurado, reinicia el móvil y vuelve a configurar Kontolupe.</string>
+    <string name="error_needs_unlock">Desbloquea de nuevo y vuelve a intentarlo.</string>
+    <string name="error_unlock_first">Desbloquea primero.</string>
     <string name="error_unexpected">Error inesperado: %1$s</string>
-    <string name="error_no_screen_lock">Configure primero un bloqueo de pantalla.</string>
+    <string name="error_no_screen_lock">Configura primero un bloqueo de pantalla.</string>
     <string name="error_unlock_unavailable">El desbloqueo con huella, rostro o PIN del dispositivo no es posible ahora mismo en este móvil.</string>
     <string name="error_credentials_none">No hay credenciales guardadas.</string>
-    <string name="error_credentials_key_missing">Falta la clave de las credenciales. Introduzca de nuevo sus credenciales.</string>
+    <string name="error_credentials_key_missing">Falta la clave de las credenciales. Introduce de nuevo tus credenciales.</string>
     <string name="error_credentials_invalidated">Los ajustes de seguridad del móvil han cambiado (p. ej., una huella nueva). Por motivos de seguridad, hay que volver a introducir las credenciales.</string>
 
     <string name="op_login">Inicio de sesión</string>
@@ -194,7 +194,7 @@
     <string name="planning_radar">Radar</string>
     <string name="planning_forecast">Previsión</string>
     <string name="planning_goals">Metas</string>
-    <string name="planning_no_data">Todavía no se han cargado movimientos. Su planificación aparecerá aquí en cuanto se carguen los datos.</string>
+    <string name="planning_no_data">Todavía no se han cargado movimientos. Tu planificación aparecerá aquí en cuanto se carguen los datos.</string>
     <string name="planning_loading">Analizando movimientos …</string>
     <string name="planning_radar_title">Radar de suscripciones y contratos</string>
     <string name="planning_goals_title">Metas de ahorro</string>
@@ -202,7 +202,7 @@
     <string name="categories_prev_month">Mes anterior</string>
     <string name="categories_next_month">Mes siguiente</string>
     <string name="categories_none">No hay movimientos en este mes.</string>
-    <string name="categories_hint">Toque una categoría para ver sus movimientos. Los traspasos entre sus propias cuentas se muestran aparte.</string>
+    <string name="categories_hint">Toca una categoría para ver sus movimientos. Los traspasos entre tus propias cuentas se muestran aparte.</string>
     <string name="categories_expenses_title">Gastos por categoría</string>
     <string name="categories_income_title">Ingresos por categoría</string>
     <plurals name="categories_count">
@@ -211,7 +211,7 @@
         <item quantity="other">%d movimientos</item>
     </plurals>
     <string name="rules_title">Reglas propias</string>
-    <string name="rules_text">Las reglas propias se comprueban antes de la asignación integrada. Separe las palabras clave con comas; las palabras de menos de 6 letras solo coinciden al principio de una palabra.</string>
+    <string name="rules_text">Las reglas propias se comprueban antes de la asignación integrada. Separa las palabras clave con comas; las palabras de menos de 6 letras solo coinciden al principio de una palabra.</string>
     <string name="rules_empty">Todavía no hay reglas propias.</string>
     <string name="rules_add">Añadir regla</string>
     <string name="rule_dialog_title">Regla de categoría</string>
@@ -224,7 +224,7 @@
     <string name="rule_dir_in">Solo ingresos</string>
     <string name="action_save">Guardar</string>
     <string name="action_delete">Eliminar</string>
-    <string name="amount_invalid">Introduzca un importe mayor que 0.</string>
+    <string name="amount_invalid">Introduce un importe mayor que 0.</string>
 
     <string name="budgets_title">Presupuestos de %1$s</string>
     <string name="budgets_text" formatted="false">Límite mensual por categoría. Verde: dentro del plan. Amarillo: a partir del 80 % o si la proyección supera claramente el presupuesto. Rojo: superado.</string>
@@ -249,7 +249,7 @@
     <string name="radar_new_approx">Nuevo pago periódico (%1$s, aprox. %2$s) desde el %3$s</string>
     <string name="radar_missing">No ha llegado el pago esperado (%1$s, vencimiento aprox. %2$s): ¿cancelado o modificado?</string>
     <string name="radar_double">Posible cargo duplicado: 2 × %1$s el %2$s y el %3$s</string>
-    <string name="radar_creditor">Nuevo acreedor de domiciliación desde el %1$s (%2$s): ¿lo reconoce?</string>
+    <string name="radar_creditor">Nuevo acreedor de domiciliación desde el %1$s (%2$s): ¿lo reconoces?</string>
     <string name="radar_show">Ver movimientos</string>
     <string name="recurring_title">Pagos periódicos</string>
     <plurals name="recurring_summary">
@@ -258,7 +258,7 @@
         <item quantity="other">%1$d pagos periódicos detectados, en total %2$s al mes.</item>
     </plurals>
     <string name="recurring_detail">%1$s · %2$s · próximo aprox. %3$s</string>
-    <string name="recurring_per_month_hint">Los importes de la derecha están calculados por mes. Toque un pago para ver sus movimientos.</string>
+    <string name="recurring_per_month_hint">Los importes de la derecha están calculados por mes. Toca un pago para ver sus movimientos.</string>
     <string name="interval_weekly">semanal</string>
     <string name="interval_monthly">mensual</string>
     <string name="interval_quarterly">trimestral</string>
@@ -273,7 +273,7 @@
     <string name="forecast_no_events">No quedan movimientos periódicos conocidos hasta fin de mes.</string>
     <string name="forecast_chart">Gráfico del saldo previsto: hoy %1$s, a fin de mes %2$s, punto más bajo %3$s</string>
 
-    <string name="goals_text">Si una meta está vinculada a una cuenta (p. ej. cuenta de ahorro), su saldo cuenta como progreso. Si no, usted mismo introduce lo ahorrado.</string>
+    <string name="goals_text">Si una meta está vinculada a una cuenta (p. ej. cuenta de ahorro), su saldo cuenta como progreso. Si no, introduces tú lo ahorrado.</string>
     <string name="goals_empty">Todavía no hay metas de ahorro.</string>
     <string name="goals_add">Añadir meta de ahorro</string>
     <string name="goal_dialog_title">Meta de ahorro</string>

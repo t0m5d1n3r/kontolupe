@@ -168,7 +168,7 @@
     <string name="error_network">Brak połączenia z comdirect. Sprawdź połączenie z internetem.</string>
     <string name="error_server">%1$s: comdirect zgłasza błąd (HTTP %2$d).</string>
     <string name="error_protocol">Nieoczekiwana odpowiedź comdirect: %1$s</string>
-    <string name="error_keystore">Bezpieczny magazyn kluczy telefonu jest niedostępny: %1$s</string>
+    <string name="error_keystore">Kontolupe nie może teraz bezpiecznie zapisać Twoich danych dostępowych, ponieważ magazyn kluczy telefonu nie odpowiada. Sprawdź, czy ustawiona jest blokada ekranu, uruchom ponownie telefon i skonfiguruj Kontolupe od nowa.</string>
     <string name="error_needs_unlock">Odblokuj ponownie i spróbuj jeszcze raz.</string>
     <string name="error_unlock_first">Najpierw odblokuj.</string>
     <string name="error_unexpected">Nieoczekiwany błąd: %1$s</string>

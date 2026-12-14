@@ -167,7 +167,7 @@
     <string name="error_network">Pas de connexion à comdirect. Vérifiez la connexion Internet.</string>
     <string name="error_server">%1$s : comdirect signale une erreur (HTTP %2$d).</string>
     <string name="error_protocol">Réponse inattendue de comdirect : %1$s</string>
-    <string name="error_keystore">Le stockage sécurisé des clés du téléphone n’est pas disponible : %1$s</string>
+    <string name="error_keystore">Kontolupe ne peut pas enregistrer vos données d’accès en toute sécurité pour le moment, car le stockage des clés du téléphone ne répond pas. Vérifiez qu’un verrouillage d’écran est configuré, redémarrez le téléphone, puis configurez à nouveau Kontolupe.</string>
     <string name="error_needs_unlock">Déverrouillez à nouveau et réessayez.</string>
     <string name="error_unlock_first">Veuillez d’abord déverrouiller.</string>
     <string name="error_unexpected">Erreur inattendue : %1$s</string>

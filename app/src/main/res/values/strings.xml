@@ -171,7 +171,7 @@
     <string name="error_network">No connection to comdirect. Please check your internet connection.</string>
     <string name="error_server">%1$s: comdirect reports an error (HTTP %2$d).</string>
     <string name="error_protocol">Unexpected response from comdirect: %1$s</string>
-    <string name="error_keystore">The phone\'s secure key storage is not available: %1$s</string>
+    <string name="error_keystore">Kontolupe can’t store your access data securely right now because the phone’s key storage isn’t responding. Check that a screen lock is set up, restart the phone and then set up Kontolupe again.</string>
     <string name="error_needs_unlock">Please unlock again and retry.</string>
     <string name="error_unlock_first">Please unlock first.</string>
     <string name="error_unexpected">Unexpected error: %1$s</string>

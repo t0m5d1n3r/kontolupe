@@ -167,7 +167,7 @@
     <string name="error_network">Nessuna connessione a comdirect. Controlla la connessione Internet.</string>
     <string name="error_server">%1$s: comdirect segnala un errore (HTTP %2$d).</string>
     <string name="error_protocol">Risposta inattesa da comdirect: %1$s</string>
-    <string name="error_keystore">L’archivio sicuro delle chiavi del telefono non è disponibile: %1$s</string>
+    <string name="error_keystore">Kontolupe non riesce a salvare in modo sicuro i tuoi dati di accesso perché l’archivio delle chiavi del telefono non risponde. Verifica che sia impostato un blocco schermo, riavvia il telefono e configura di nuovo Kontolupe.</string>
     <string name="error_needs_unlock">Sblocca di nuovo e riprova.</string>
     <string name="error_unlock_first">Sblocca prima l’app.</string>
     <string name="error_unexpected">Errore imprevisto: %1$s</string>

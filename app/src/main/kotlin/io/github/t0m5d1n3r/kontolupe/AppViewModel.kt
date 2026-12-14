@@ -2,6 +2,7 @@ package io.github.t0m5d1n3r.kontolupe
 
 import android.app.Application
 import android.content.res.Resources
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
@@ -206,7 +207,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         vault.prepareCredentialsKey()
         true
     } catch (e: Exception) {
-        showError(uiText(R.string.error_keystore, e.message ?: e::class.simpleName.orEmpty()))
+        // Technische Einzelheiten nur ins Log; die Meldung erklärt, was zu tun ist
+        Log.w("Kontolupe", "Schlüsselspeicher nicht verfügbar", e)
+        showError(uiText(R.string.error_keystore))
         false
     }
 

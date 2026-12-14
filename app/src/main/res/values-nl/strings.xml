@@ -166,7 +166,7 @@
     <string name="error_network">Geen verbinding met comdirect. Controleer je internetverbinding.</string>
     <string name="error_server">%1$s: comdirect meldt een fout (HTTP %2$d).</string>
     <string name="error_protocol">Onverwacht antwoord van comdirect: %1$s</string>
-    <string name="error_keystore">De beveiligde sleutelopslag van de telefoon is niet beschikbaar: %1$s</string>
+    <string name="error_keystore">Kontolupe kan je toegangsgegevens nu niet veilig opslaan, omdat de sleutelopslag van de telefoon niet reageert. Controleer of er een schermvergrendeling is ingesteld, start de telefoon opnieuw op en stel Kontolupe daarna opnieuw in.</string>
     <string name="error_needs_unlock">Ontgrendel opnieuw en probeer het nog een keer.</string>
     <string name="error_unlock_first">Ontgrendel eerst.</string>
     <string name="error_unexpected">Onverwachte fout: %1$s</string>

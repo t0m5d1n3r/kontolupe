@@ -166,7 +166,7 @@
     <string name="error_network">comdirect’e bağlantı yok. Lütfen internet bağlantınızı kontrol edin.</string>
     <string name="error_server">%1$s: comdirect bir hata bildiriyor (HTTP %2$d).</string>
     <string name="error_protocol">comdirect’ten beklenmeyen yanıt: %1$s</string>
-    <string name="error_keystore">Telefonun güvenli anahtar deposu kullanılamıyor: %1$s</string>
+    <string name="error_keystore">Telefonun anahtar deposu yanıt vermediği için Kontolupe erişim bilgilerinizi şu anda güvenli şekilde kaydedemiyor. Ekran kilidinin ayarlı olup olmadığını kontrol edin, telefonu yeniden başlatın ve ardından Kontolupe’yi yeniden kurun.</string>
     <string name="error_needs_unlock">Lütfen kilidi yeniden açın ve tekrar deneyin.</string>
     <string name="error_unlock_first">Lütfen önce kilidi açın.</string>
     <string name="error_unexpected">Beklenmeyen hata: %1$s</string>

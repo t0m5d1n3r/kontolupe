@@ -176,7 +176,7 @@
     <string name="error_network">无法连接 comdirect。请检查网络连接。</string>
     <string name="error_server">%1$s：comdirect 报告错误（HTTP %2$d）。</string>
     <string name="error_protocol">comdirect 返回了意外的响应：%1$s</string>
-    <string name="error_keystore">手机的安全密钥存储不可用：%1$s</string>
+    <string name="error_keystore">手机的密钥存储没有响应，Kontolupe 暂时无法安全保存你的访问数据。请检查是否已设置屏幕锁，重启手机后重新设置 Kontolupe。</string>
     <string name="error_needs_unlock">请重新解锁后再试一次。</string>
     <string name="error_unlock_first">请先解锁。</string>
     <string name="error_unexpected">意外错误：%1$s</string>

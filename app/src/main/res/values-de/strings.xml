@@ -23,10 +23,10 @@
 
     <!-- Willkommen -->
     <string name="welcome_title">Willkommen bei Kontolupe</string>
-    <string name="welcome_intro">Kontolupe zeigt Ihre comdirect-Konten, Umsätze und Ihr Depot übersichtlich auf dem Handy.</string>
+    <string name="welcome_intro">Kontolupe zeigt deine comdirect-Konten, Umsätze und dein Depot übersichtlich auf dem Handy.</string>
     <string name="welcome_bullet_free">Kostenlos, ohne Werbung, quelloffen</string>
     <string name="welcome_bullet_readonly">Liest nur: kein Handel, keine Überweisungen</string>
-    <string name="welcome_bullet_local">Ihre Daten bleiben auf diesem Handy und gehen nur an die comdirect</string>
+    <string name="welcome_bullet_local">Deine Daten bleiben auf diesem Handy und gehen nur an die comdirect</string>
     <string name="welcome_bullet_phototan">Freigabe ganz normal mit der photoTAN-App</string>
     <string name="welcome_setup">Einrichten</string>
     <string name="welcome_demo">Erst einmal mit Beispieldaten ansehen</string>
@@ -34,7 +34,7 @@
 
     <!-- Sperrbildschirm und Entsperr-Abfrage -->
     <string name="locked_title">Kontolupe ist gesperrt</string>
-    <string name="locked_text">Ihre Daten sind verschlüsselt. Zum Öffnen bitte entsperren.</string>
+    <string name="locked_text">Deine Daten sind verschlüsselt. Zum Öffnen bitte entsperren.</string>
     <string name="locked_unlock">Entsperren</string>
     <string name="unlock_prompt_title">Kontolupe entsperren</string>
     <string name="unlock_prompt_subtitle">Mit Fingerabdruck, Gesicht oder Geräte-PIN</string>
@@ -43,18 +43,18 @@
     <!-- Einrichtungsassistent -->
     <string name="wizard_step" tools:ignore="PluralsCandidate">Schritt %1$d von %2$d</string>
     <string name="wizard_phototan_title">photoTAN-App bereit?</string>
-    <string name="wizard_phototan_text1">Kontolupe fragt die Freigabe genauso an wie die comdirect-Website: als Nachricht in der photoTAN-App, die Sie dort bestätigen.</string>
+    <string name="wizard_phototan_text1">Kontolupe fragt die Freigabe genauso an wie die comdirect-Website: als Nachricht in der photoTAN-App, die du dort bestätigst.</string>
     <string name="wizard_phototan_text2">Ist die comdirect photoTAN-App auf diesem oder einem anderen Handy eingerichtet und die Freigabe per Push aktiv?</string>
-    <string name="wizard_phototan_help">So geht’s: Installieren Sie die photoTAN-App der comdirect aus Google Play und folgen Sie dort der Aktivierung. In den Einstellungen der photoTAN-App lässt sich die Freigabe per Push einschalten. Danach geht es hier weiter.</string>
+    <string name="wizard_phototan_help">So geht’s: Installiere die photoTAN-App der comdirect aus Google Play und folge dort der Aktivierung. In den Einstellungen der photoTAN-App lässt sich die Freigabe per Push einschalten. Danach geht es hier weiter.</string>
     <string name="wizard_phototan_yes">Ja, ist eingerichtet</string>
     <string name="wizard_phototan_no">Nein, wie geht das?</string>
     <string name="wizard_access_title">Zugang für Apps freischalten</string>
-    <string name="wizard_access_intro">Damit Kontolupe mit Ihrer Bank sprechen darf, braucht es einmalig einen „Entwicklerzugang“. Der ist kostenlos und gehört nur Ihnen.</string>
-    <string name="wizard_access_step1">Melden Sie sich im Browser im comdirect Online-Banking an (am Handy oder am Computer).</string>
-    <string name="wizard_access_step2">Öffnen Sie den Bereich „Verwaltung“ und dort „Entwicklerzugang“.</string>
-    <string name="wizard_access_step3">Schalten Sie den Zugang frei, falls noch nicht geschehen. Bestätigen Sie dabei wie gewohnt mit der photoTAN-App.</string>
-    <string name="wizard_access_step4">Dort stehen dann Ihre „Client-ID“ und Ihr „Client-Secret“. Die brauchen Sie im nächsten Schritt.</string>
-    <string name="wizard_access_tip">Tipp: Am einfachsten öffnen Sie das Online-Banking im Browser dieses Handys, kopieren die beiden Werte und fügen sie im nächsten Schritt ein. Behandeln Sie beides wie ein Passwort und verschicken Sie es nicht per E-Mail oder Messenger.</string>
+    <string name="wizard_access_intro">Damit Kontolupe mit deiner Bank sprechen darf, braucht es einmalig einen „Entwicklerzugang“. Der ist kostenlos und gehört nur dir.</string>
+    <string name="wizard_access_step1">Melde dich im Browser im comdirect Online-Banking an (am Handy oder am Computer).</string>
+    <string name="wizard_access_step2">Öffne den Bereich „Verwaltung“ und dort „Entwicklerzugang“.</string>
+    <string name="wizard_access_step3">Schalte den Zugang frei, falls noch nicht geschehen. Bestätige dabei wie gewohnt mit der photoTAN-App.</string>
+    <string name="wizard_access_step4">Dort stehen dann deine „Client-ID“ und dein „Client-Secret“. Die brauchst du im nächsten Schritt.</string>
+    <string name="wizard_access_tip">Tipp: Am einfachsten öffnest du das Online-Banking im Browser dieses Handys, kopierst die beiden Werte und fügst sie im nächsten Schritt ein. Behandle beides wie ein Passwort und verschick es nicht per E-Mail oder Messenger.</string>
     <string name="wizard_client_title">Client-ID und Client-Secret</string>
     <string name="wizard_client_text">Bitte genau so eingeben, wie sie im Online-Banking unter „Entwicklerzugang“ stehen.</string>
     <string name="label_client_id">Client-ID</string>
@@ -65,9 +65,9 @@
     <string name="label_pin">PIN</string>
     <string name="wizard_login_hint">Beides wird nur verschlüsselt auf diesem Handy gespeichert. Achtung: Nach 3 falschen Eingaben sperrt die Bank den Zugang. Kontolupe versucht es deshalb nie von selbst erneut.</string>
     <string name="wizard_save_title">Sichern und verbinden</string>
-    <string name="wizard_save_no_lock">Auf diesem Handy ist keine Displaysperre eingerichtet. Bitte richten Sie in den Android-Einstellungen eine PIN, ein Muster oder einen Fingerabdruck ein. Ohne Displaysperre kann Kontolupe Ihre Zugangsdaten nicht sicher speichern.</string>
-    <string name="wizard_save_text1">Ihre Zugangsdaten werden jetzt mit einem Schlüssel verschlüsselt, den nur Ihr Fingerabdruck, Ihr Gesicht oder Ihre Geräte-PIN freigibt.</string>
-    <string name="wizard_save_text2">Danach fragt Kontolupe die erste Freigabe an. Halten Sie die photoTAN-App bereit und bestätigen Sie die Nachricht dort.</string>
+    <string name="wizard_save_no_lock">Auf diesem Handy ist keine Displaysperre eingerichtet. Bitte richte in den Android-Einstellungen eine PIN, ein Muster oder einen Fingerabdruck ein. Ohne Displaysperre kann Kontolupe deine Zugangsdaten nicht sicher speichern.</string>
+    <string name="wizard_save_text1">Deine Zugangsdaten werden jetzt mit einem Schlüssel verschlüsselt, den nur dein Fingerabdruck, dein Gesicht oder deine Geräte-PIN freigibt.</string>
+    <string name="wizard_save_text2">Danach fragt Kontolupe die erste Freigabe an. Halte die photoTAN-App bereit und bestätige die Nachricht dort.</string>
     <string name="wizard_save_button">Sichern und verbinden</string>
 
     <!-- Anmeldung und TAN -->
@@ -77,15 +77,15 @@
     <string name="conn_requesting">Freigabe wird angefordert …</string>
     <string name="conn_finishing">Freigabe erhalten, Verbindung wird hergestellt …</string>
     <string name="conn_send_tan">TAN senden</string>
-    <string name="push_wait_text">Bitte öffnen Sie jetzt die photoTAN-App und bestätigen Sie die Anmeldung.</string>
+    <string name="push_wait_text">Bitte öffne jetzt die photoTAN-App und bestätige die Anmeldung.</string>
     <string name="push_time_left">Noch %1$s Minuten</string>
     <string name="push_cancel_note">Hinweis: Auch eine abgebrochene Anfrage zählt bei der Bank als nicht bestätigt.</string>
-    <string name="tan_photo_text">Die Bank hat keine Push-Freigabe geschickt. Bitte scannen Sie die Grafik mit der photoTAN-App und geben Sie die angezeigte TAN ein.</string>
-    <string name="tan_sms_text">Bitte geben Sie die TAN aus der SMS ein.</string>
-    <string name="tan_sms_text_to">Bitte geben Sie die TAN aus der SMS ein (gesendet an %1$s).</string>
-    <string name="tan_other_text">Bitte geben Sie die TAN ein (Verfahren: %1$s).</string>
+    <string name="tan_photo_text">Die Bank hat keine Push-Freigabe geschickt. Bitte scanne die Grafik mit der photoTAN-App und gib die angezeigte TAN ein.</string>
+    <string name="tan_sms_text">Bitte gib die TAN aus der SMS ein.</string>
+    <string name="tan_sms_text_to">Bitte gib die TAN aus der SMS ein (gesendet an %1$s).</string>
+    <string name="tan_other_text">Bitte gib die TAN ein (Verfahren: %1$s).</string>
     <string name="tan_image_desc">photoTAN-Grafik</string>
-    <string name="tan_image_error">Die Grafik der Bank ließ sich nicht anzeigen. Bitte brechen Sie ab und versuchen Sie es später erneut. Geben Sie keine geratene TAN ein.</string>
+    <string name="tan_image_error">Die Grafik der Bank ließ sich nicht anzeigen. Bitte brich ab und versuch es später erneut. Gib keine geratene TAN ein.</string>
     <string name="label_tan">TAN</string>
     <plurals name="tan_attempts_left">
         <item quantity="one">Noch %d Versuch, danach stoppt Kontolupe zum Schutz vor einer Sperre.</item>
@@ -130,7 +130,7 @@
     <string name="instrument_other">Wertpapier</string>
 
     <!-- Mehr -->
-    <string name="more_demo_text">Sie sehen erfundene Beispieldaten. Mit echten Daten arbeiten Sie nach der Einrichtung.</string>
+    <string name="more_demo_text">Du siehst erfundene Beispieldaten. Mit echten Daten arbeitest du nach der Einrichtung.</string>
     <string name="more_end_demo">Demo beenden</string>
     <string name="more_connection">Verbindung</string>
     <string name="more_connected">Verbunden mit comdirect.</string>
@@ -154,27 +154,27 @@
     <string name="language_dialog_title">Sprache wählen</string>
     <string name="more_about">Über Kontolupe</string>
     <string name="more_version">Version %1$s</string>
-    <string name="more_about_text">Kostenlos und quelloffen (MIT-Lizenz). Kontolupe liest nur: kein Handel, keine Überweisungen. Ihre Daten gehen ausschließlich an die comdirect, nie an Dritte oder den Entwickler. Kontolupe ist kein Angebot der comdirect bank AG.</string>
+    <string name="more_about_text">Kostenlos und quelloffen (MIT-Lizenz). Kontolupe liest nur: kein Handel, keine Überweisungen. Deine Daten gehen ausschließlich an die comdirect, nie an Dritte oder den Entwickler. Kontolupe ist kein Angebot der comdirect bank AG.</string>
     <string name="reset_title">Zähler zurücksetzen?</string>
-    <string name="reset_text">Nur zurücksetzen, wenn Sie sich gerade erfolgreich auf der comdirect-Website oder in der comdirect-App angemeldet haben. Erst dann setzt auch die Bank ihren Zähler zurück. Sonst droht die Sperre des Zugangs.</string>
+    <string name="reset_text">Nur zurücksetzen, wenn du dich gerade erfolgreich auf der comdirect-Website oder in der comdirect-App angemeldet haben. Erst dann setzt auch die Bank ihren Zähler zurück. Sonst droht die Sperre des Zugangs.</string>
     <string name="reset_confirm">Ich habe mich angemeldet</string>
     <string name="wipe_title">Alles löschen?</string>
-    <string name="wipe_text">Zugangsdaten, zwischengespeicherte Kontodaten und Schlüssel werden von diesem Handy entfernt. Das lässt sich nicht rückgängig machen. Ihr Konto bei der comdirect bleibt unberührt.</string>
+    <string name="wipe_text">Zugangsdaten, zwischengespeicherte Kontodaten und Schlüssel werden von diesem Handy entfernt. Das lässt sich nicht rückgängig machen. Dein Konto bei der comdirect bleibt unberührt.</string>
     <string name="wipe_confirm">Endgültig löschen</string>
 
     <!-- Sperrschutz -->
     <string name="guard_many_open" tools:ignore="PluralsCandidate">TAN-Anforderungen ohne Freigabe: %1$d. Ab %2$d sperrt die Bank den Zugang. Bitte die nächste Anfrage unbedingt in der photoTAN-App bestätigen.</string>
     <string name="guard_last_login_rejected">Die letzte Anmeldung wurde abgelehnt (Zugangsnummer oder PIN). Nach 3 Fehlversuchen sperrt die Bank den Zugang.</string>
-    <string name="guard_block_open">Zum Schutz vor einer Sperre fordert die App keine weitere TAN an. Nicht freigegebene Anfragen: %1$d. Bitte melden Sie sich einmal auf der comdirect-Website oder in der comdirect-App an. Danach können Sie den Zähler in Kontolupe unter „Mehr“ zurücksetzen.</string>
+    <string name="guard_block_open">Zum Schutz vor einer Sperre fordert die App keine weitere TAN an. Nicht freigegebene Anfragen: %1$d. Bitte melde dich einmal auf der comdirect-Website oder in der comdirect-App an. Danach kannst du den Zähler in Kontolupe unter „Mehr“ zurücksetzen.</string>
     <string name="guard_block_logins">Zum Schutz vor einer Sperre versucht die App keine weitere Anmeldung. Abgelehnte Anmeldungen (Zugangsnummer oder PIN): %1$d. Bitte prüfen und unter „Mehr“ neu eingeben.</string>
-    <string name="guard_block_tans">Zum Schutz vor einer Sperre nimmt die App keine weitere TAN an. Falsche TANs: %1$d. Bitte melden Sie sich einmal auf der comdirect-Website oder in der comdirect-App an und setzen Sie danach den Zähler unter „Mehr“ zurück.</string>
+    <string name="guard_block_tans">Zum Schutz vor einer Sperre nimmt die App keine weitere TAN an. Falsche TANs: %1$d. Bitte melde dich einmal auf der comdirect-Website oder in der comdirect-App an und setz danach den Zähler unter „Mehr“ zurück.</string>
 
     <!-- Fehler -->
     <string name="error_invalid_client">Die Zugangsdaten für den Entwicklerzugang (Client-ID oder Client-Secret) stimmen nicht. Bitte erneut kopieren.</string>
     <string name="error_invalid_login">Zugangsnummer oder PIN stimmen nicht. Achtung: Nach 3 Fehlversuchen sperrt die Bank den Zugang.</string>
-    <string name="error_account_locked">Ihr Zugang ist bei der Bank gesperrt. Entsperren können Sie ihn auf der comdirect-Website oder telefonisch bei der comdirect.</string>
-    <string name="error_push_timeout">Keine Bestätigung in der photoTAN-App erhalten. Sie können es erneut versuchen.</string>
-    <string name="error_push_rejected">Die Anmeldung wurde in der photoTAN-App abgelehnt oder ist abgelaufen. Sie können es erneut versuchen. (Meldung der Bank: %1$s)</string>
+    <string name="error_account_locked">Dein Zugang ist bei der Bank gesperrt. Entsperren kannst du ihn auf der comdirect-Website oder telefonisch bei der comdirect.</string>
+    <string name="error_push_timeout">Keine Bestätigung in der photoTAN-App erhalten. Du kannst es erneut versuchen.</string>
+    <string name="error_push_rejected">Die Anmeldung wurde in der photoTAN-App abgelehnt oder ist abgelaufen. Du kannst es erneut versuchen. (Meldung der Bank: %1$s)</string>
     <string name="error_wrong_tan">Die TAN war nicht richtig.</string>
     <string name="error_cancelled">Abgebrochen.</string>
     <string name="error_not_logged_in">Nicht mit comdirect verbunden.</string>
@@ -182,7 +182,7 @@
     <string name="error_network">Keine Verbindung zur comdirect. Bitte Internetverbindung prüfen.</string>
     <string name="error_server">%1$s: Die comdirect meldet einen Fehler (HTTP %2$d).</string>
     <string name="error_protocol">Unerwartete Antwort der comdirect: %1$s</string>
-    <string name="error_keystore">Der sichere Schlüsselspeicher des Handys ist nicht verfügbar: %1$s</string>
+    <string name="error_keystore">Kontolupe kann deine Zugangsdaten gerade nicht sicher speichern, weil der Schlüsselspeicher des Handys nicht reagiert. Prüfe, ob eine Displaysperre eingerichtet ist, starte das Handy neu und richte Kontolupe dann erneut ein.</string>
     <string name="error_needs_unlock">Bitte erneut entsperren und es noch einmal versuchen.</string>
     <string name="error_unlock_first">Bitte zuerst entsperren.</string>
     <string name="error_unexpected">Unerwarteter Fehler: %1$s</string>
@@ -211,7 +211,7 @@
     <string name="planning_radar">Radar</string>
     <string name="planning_forecast">Prognose</string>
     <string name="planning_goals">Ziele</string>
-    <string name="planning_no_data">Noch keine Umsätze geladen. Sobald Daten geladen sind, erscheint hier Ihre Planung.</string>
+    <string name="planning_no_data">Noch keine Umsätze geladen. Sobald Daten geladen sind, erscheint hier deine Planung.</string>
     <string name="planning_loading">Umsätze werden ausgewertet …</string>
     <string name="planning_radar_title">Abo- und Vertrags-Radar</string>
     <string name="planning_goals_title">Sparziele</string>
@@ -219,7 +219,7 @@
     <string name="categories_prev_month">Vormonat</string>
     <string name="categories_next_month">Nächster Monat</string>
     <string name="categories_none">Keine Umsätze in diesem Monat.</string>
-    <string name="categories_hint">Tippen Sie auf eine Kategorie, um die Umsätze zu sehen. Umbuchungen zwischen eigenen Konten stehen getrennt.</string>
+    <string name="categories_hint">Tippe auf eine Kategorie, um die Umsätze zu sehen. Umbuchungen zwischen eigenen Konten stehen getrennt.</string>
     <string name="categories_expenses_title">Ausgaben nach Kategorie</string>
     <string name="categories_income_title">Einnahmen nach Kategorie</string>
     <plurals name="categories_count">
@@ -265,7 +265,7 @@
     <string name="radar_new_approx">Neue wiederkehrende Zahlung (%1$s, ca. %2$s) seit %3$s</string>
     <string name="radar_missing">Erwartete Zahlung (%1$s, fällig ca. %2$s) ist ausgeblieben – gekündigt oder umgestellt?</string>
     <string name="radar_double">Mögliche Doppelabbuchung: 2 × %1$s am %2$s und %3$s</string>
-    <string name="radar_creditor">Neuer Lastschrift-Empfänger seit %1$s (%2$s) – kennen Sie ihn?</string>
+    <string name="radar_creditor">Neuer Lastschrift-Empfänger seit %1$s (%2$s) – kennst du ihn?</string>
     <string name="radar_show">Buchungen anzeigen</string>
     <string name="recurring_title">Wiederkehrende Zahlungen</string>
     <plurals name="recurring_summary">
@@ -273,7 +273,7 @@
         <item quantity="other">%1$d wiederkehrende Zahlungen erkannt, zusammen %2$s pro Monat.</item>
     </plurals>
     <string name="recurring_detail">%1$s · %2$s · nächste ca. %3$s</string>
-    <string name="recurring_per_month_hint">Beträge rechts auf einen Monat umgerechnet. Tippen Sie auf eine Zahlung, um die Buchungen zu sehen.</string>
+    <string name="recurring_per_month_hint">Beträge rechts auf einen Monat umgerechnet. Tippe auf eine Zahlung, um die Buchungen zu sehen.</string>
     <string name="interval_weekly">wöchentlich</string>
     <string name="interval_monthly">monatlich</string>
     <string name="interval_quarterly">quartalsweise</string>
@@ -288,7 +288,7 @@
     <string name="forecast_no_events">Bis Monatsende keine bekannten wiederkehrenden Buchungen mehr.</string>
     <string name="forecast_chart">Verlauf des erwarteten Kontostands: heute %1$s, am Monatsende %2$s, tiefster Stand %3$s</string>
 
-    <string name="goals_text">Ist ein Ziel mit einem Konto verknüpft (z. B. Tagesgeld), zählt dessen Saldo als Stand. Sonst tragen Sie den Stand selbst ein.</string>
+    <string name="goals_text">Ist ein Ziel mit einem Konto verknüpft (z. B. Tagesgeld), zählt dessen Saldo als Stand. Sonst trägst du den Stand selbst ein.</string>
     <string name="goals_empty">Noch keine Sparziele.</string>
     <string name="goals_add">Sparziel hinzufügen</string>
     <string name="goal_dialog_title">Sparziel</string>
