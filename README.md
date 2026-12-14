@@ -2,7 +2,7 @@
 
 Kostenlose Open-Source-App für Android, die dein comdirect-Konto und -Depot übersichtlich zeigt: Kontostände, Umsätze, Depot, Budgets, Prognosen, Steuer-Übersicht und Postbox.
 
-> **Status: Etappe 4 (Feinschliff), Depot/Steuern/Postbox noch nicht mit echtem Konto erprobt.** Einrichtungsassistent, Anmeldung per photoTAN-Push, Konten, Umsätze und Depotbestand; Zugangsdaten im Android Keystore, Schutz vor TAN-Sperre. Bereich **Planung**: Ausgaben und Einnahmen nach Kategorie (mit eigenen Regeln), Monatsbudgets, Abo- und Vertrags-Radar, Kontostand-Prognose und Sparziele. Ohne Einrichtung lässt sich die App mit erfundenen Demo-Daten ansehen.
+> **Status: Etappe 5 (Veröffentlichung) in Vorbereitung, Version 0.5.0.** Einrichtungsassistent, Anmeldung per photoTAN-Push, Konten, Umsätze und Depotbestand; Zugangsdaten im Android Keystore, Schutz vor TAN-Sperre. Bereich **Planung**: Ausgaben und Einnahmen nach Kategorie (mit eigenen Regeln), Monatsbudgets, Abo- und Vertrags-Radar, Kontostand-Prognose und Sparziele. Ohne Einrichtung lässt sich die App mit erfundenen Demo-Daten ansehen.
 
 ### Neu in Etappe 4
 
@@ -33,6 +33,33 @@ Die Berechnungen stammen 1:1 aus der Finance Console und werden mit Vergleichste
 
 Kontolupe ist eine **inoffizielle** App und steht in keiner Verbindung zur comdirect bzw. Commerzbank AG.
 
+## Installation
+
+**GitHub-Releases:** Unter [Releases](https://github.com/t0m5d1n3r/kontolupe/releases) liegt je Version ein signiertes `kontolupe-<Version>.apk` mit Prüfsumme `kontolupe-<Version>.apk.sha256`. Vor der Installation prüfen:
+
+```sh
+sha256sum -c kontolupe-0.5.0.apk.sha256                       # Linux/macOS
+(Get-FileHash kontolupe-0.5.0.apk -Algorithm SHA256).Hash     # Windows (PowerShell), mit der .sha256-Datei vergleichen
+```
+
+Die Release-Notizen nennen außerdem den SHA-256 des Signaturzertifikats; Android prüft bei jedem Update, dass es gleich bleibt. Zum Installieren auf dem Handy „Installation aus unbekannten Quellen“ für Browser oder Dateimanager erlauben.
+
+**Obtainium:** In [Obtainium](https://github.com/ImranR98/Obtainium) die Repo-Adresse `https://github.com/t0m5d1n3r/kontolupe` als App hinzufügen – dann kommen Updates direkt aus den GitHub-Releases.
+
+**F-Droid:** Die Aufnahme ins F-Droid-Verzeichnis ist vorbereitet (siehe [`fdroid/`](fdroid/README.md)). Der Build ist reproduzierbar, F-Droid liefert also dasselbe signierte APK aus wie GitHub.
+
+Die **Test-APKs** aus GitHub Actions (Artefakt `kontolupe-test-apk`) sind mit einem öffentlich bekannten Testschlüssel signiert und nur zum Ausprobieren gedacht; sie erscheinen als eigene App (Paketname mit `.debug`) neben der Release-Version.
+
+## Haftungsausschluss
+
+Kontolupe ist eine **inoffizielle** App und steht in keiner Verbindung zur comdirect bank AG oder Commerzbank AG. „comdirect“ ist eine Marke ihrer Inhaberin und wird hier nur beschreibend verwendet.
+
+Die App wird „wie besehen“ ohne jede Gewähr bereitgestellt (siehe [Lizenz](LICENSE)). Alle Auswertungen – Kategorien, Budgets, Prognosen, Steuer-Übersicht, Vorabpauschale, Depotkennzahlen – sind Schätzungen ohne Gewähr und **keine Steuer-, Rechts- oder Anlageberatung**. Maßgeblich sind die Unterlagen der Bank und des Finanzamts. Für Sperren des Online-Banking-Zugangs, Datenverluste oder Schäden aus der Nutzung wird keine Haftung übernommen, soweit gesetzlich zulässig.
+
+*English: Kontolupe is an **unofficial** app and is not affiliated with comdirect bank AG or Commerzbank AG; "comdirect" is used only descriptively. The app is provided "as is" without warranty (see [license](LICENSE)). All figures – categories, budgets, forecasts, tax overview, portfolio metrics – are estimates and **not tax, legal or investment advice**. To the extent permitted by law, no liability is accepted for blocked online-banking access, data loss or other damage arising from its use.*
+
+Datenschutz: siehe [PRIVACY.md](PRIVACY.md) (Deutsch/English).
+
 ## Technik
 
 - Kotlin Multiplatform: gemeinsamer Kern (`core/`) für Android und später iPhone
@@ -55,7 +82,42 @@ node tools/web-expected.mjs ../finance-console > core/src/commonTest/kotlin/io/g
 node tools/web-strings.mjs ../finance-console   # values*/strings_web.xml und WebTexts.kt
 ```
 
-Jeder Push baut in GitHub Actions ein Test-APK. Es ist mit einem öffentlich bekannten Testschlüssel (`keystore/debug.jks`) signiert und **nur zum Ausprobieren** gedacht.
+Jeder Push baut in GitHub Actions ein Test-APK. Es ist mit einem öffentlich bekannten Testschlüssel (`keystore/debug.jks`) signiert und **nur zum Ausprobieren** gedacht. Der Lauf der Oberflächentests erzeugt außerdem Bildschirmfotos aus dem Demo-Modus (Artefakt `store-screenshots`, Deutsch und Englisch).
+
+## Release bauen
+
+`./gradlew :app:assembleRelease` baut ohne weitere Angaben ein **unsigniertes** APK (`app-release-unsigned.apk`) – so baut auch F-Droid. Signiert wird nur, wenn alle vier Werte als Umgebungsvariable oder Gradle-Property (z. B. in `~/.gradle/gradle.properties`, nie im Repo) gesetzt sind:
+
+| Variable | Inhalt |
+|---|---|
+| `KONTOLUPE_KEYSTORE` | Pfad zur Keystore-Datei (`.jks`) |
+| `KONTOLUPE_KEYSTORE_PASSWORD` | Passwort des Keystores |
+| `KONTOLUPE_KEY_ALIAS` | Alias des Schlüssels |
+| `KONTOLUPE_KEY_PASSWORD` | Passwort des Schlüssels |
+
+**Schlüssel einmalig erzeugen** (fragt die Passwörter selbst ab; bei PKCS12 ist das Schlüssel-Passwort gleich dem Keystore-Passwort). Die Datei außerhalb des Repos aufbewahren und sicher sichern – ohne sie lassen sich keine Updates mehr signieren:
+
+```sh
+keytool -genkeypair -v -storetype PKCS12 -keystore kontolupe-release.jks -alias kontolupe -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Kontolupe"
+```
+
+**GitHub-Release:** Der Workflow [`release.yml`](.github/workflows/release.yml) startet bei einem Tag `v*` (z. B. `v0.5.0`, muss zu `versionName` passen), führt Tests und Lint aus, baut und signiert das APK, prüft die Signatur mit `apksigner` und legt ein Release mit APK, `.sha256` und den Änderungshinweisen aus `fastlane/metadata/android/*/changelogs/<versionCode>.txt` an. Dafür braucht das Repo diese **Actions-Secrets**:
+
+| Secret | Inhalt |
+|---|---|
+| `KONTOLUPE_KEYSTORE_BASE64` | Keystore-Datei als Base64 |
+| `KONTOLUPE_KEYSTORE_PASSWORD` | Passwort des Keystores |
+| `KONTOLUPE_KEY_ALIAS` | `kontolupe` (bzw. der gewählte Alias) |
+| `KONTOLUPE_KEY_PASSWORD` | Passwort des Schlüssels (bei PKCS12 = Keystore-Passwort) |
+
+```sh
+base64 -w0 kontolupe-release.jks | gh secret set KONTOLUPE_KEYSTORE_BASE64     # Linux
+gh secret set KONTOLUPE_KEYSTORE_PASSWORD                                       # fragt den Wert ab
+```
+
+Unter Windows (PowerShell): `[Convert]::ToBase64String([IO.File]::ReadAllBytes("kontolupe-release.jks")) | gh secret set KONTOLUPE_KEYSTORE_BASE64`.
+
+Fehlt ein Secret, bricht der Workflow mit einer Meldung ab, welche fehlen.
 
 ## Lizenz
 
