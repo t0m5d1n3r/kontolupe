@@ -9,7 +9,8 @@ Dieser Ordner enthält den Entwurf der Metadatei für das offizielle F-Droid-Ver
 1. Release `v0.5.0` ist auf GitHub veröffentlicht (Workflow „Release“, APK `kontolupe-0.5.0.apk`).
 2. Screenshots liegen in `fastlane/metadata/android/de-DE/images/phoneScreenshots/` und
    `.../en-US/images/phoneScreenshots/` (aus dem CI-Artefakt `store-screenshots`, Dateien `1_overview.png` … `6_postbox.png`; F-Droid sortiert nach Namen).
-3. Ein GitLab-Konto (legst du selbst an).
+3. Ein GitLab-Konto: `kontolupe` (angelegt 2026-12-14), Fork `gitlab.com/kontolupe/fdroiddata` vorhanden.
+4. **Mindestens 6 Monate öffentliche Pflege** (F-Droid-Aufnahmeregel). Repo öffentlich seit 2026-12-12 → Antrag frühestens ab Mitte Juni 2027.
 
 ## Schritt für Schritt
 
