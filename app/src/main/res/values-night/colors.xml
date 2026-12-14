@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="background">#FF111318</color>
+
+    <color name="illu_back">#FF1D2A3D</color>
+    <color name="illu_surface">#FF1A1C20</color>
+    <color name="illu_card">#FF2A2E36</color>
+    <color name="illu_line">#FFC4C6CF</color>
+    <color name="illu_line_soft">#FF5D6470</color>
+    <color name="illu_accent">#FFA7C8FF</color>
+    <color name="illu_on_accent">#FF0A305F</color>
+    <color name="illu_ok">#FF7FD69B</color>
+    <color name="illu_on_ok">#FF00391A</color>
 </resources>

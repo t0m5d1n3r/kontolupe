@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eigene Illustration für den Einrichtungsassistenten (Farben: values/ und values-night/colors.xml). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp" android:height="120dp"
+    android:viewportWidth="240" android:viewportHeight="150">
+    <path android:fillColor="@color/illu_back" android:pathData="M50,75a70,70 0,1 1,140,0a70,70 0,1 1,-140,0z" />
+    <path android:fillColor="@color/illu_accent" android:pathData="M120,14l46,16v34c0,30 -20,50 -46,60c-26,-10 -46,-30 -46,-60v-34z" />
+    <path android:fillColor="@color/illu_surface" android:pathData="M107,66h26a5,5 0,0 1,5,5v20a5,5 0,0 1,-5,5h-26a5,5 0,0 1,-5,-5v-20a5,5 0,0 1,5,-5z" />
+    <path android:strokeColor="@color/illu_surface" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M108,66v-8a12,12 0,0 1,24,0v8" />
+    <path android:fillColor="@color/illu_accent" android:pathData="M116,78a4,4 0,1 1,8,0a4,4 0,1 1,-8,0z" />
+    <path android:fillColor="@color/illu_accent" android:pathData="M120,80h0a2,2 0,0 1,2,2v5a2,2 0,0 1,-2,2h0a2,2 0,0 1,-2,-2v-5a2,2 0,0 1,2,-2z" />
+    <path android:fillColor="@color/illu_ok" android:pathData="M146,106a14,14 0,1 1,28,0a14,14 0,1 1,-28,0z" />
+    <path android:strokeColor="@color/illu_on_ok" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M153,106l5,5l9,-10" />
+</vector>

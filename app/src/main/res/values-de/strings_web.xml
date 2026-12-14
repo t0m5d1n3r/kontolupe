@@ -181,6 +181,11 @@
     <string name="faq_a7">Ohne Ihre Displaysperre kommt niemand an die gespeicherten Daten. Sicherheitshalber können Sie im Online-Banking unter „Entwicklerzugang“ die Client-Zugangsdaten zurücksetzen oder löschen und bei Bedarf die PIN ändern.</string>
     <string name="faq_q8">Kostet Kontolupe etwas? Wo melde ich Fehler?</string>
     <string name="faq_a8">Kontolupe ist kostenlos, ohne Werbung und quelloffen. Fragen und Fehler können Sie auf der Projektseite melden: %1$s</string>
+    <string name="illu_push_desc">Bild: Handy mit einer Freigabe-Nachricht, die mit einem Haken bestätigt wird</string>
+    <string name="illu_access_desc">Bild: Online-Banking im Browser; im Menü links öffnet ein Bereich ein Untermenü mit dem hervorgehobenen Eintrag</string>
+    <string name="illu_credentials_desc">Bild: Ausweiskarte und Schlüssel, stellvertretend für Client-ID und Client-Secret</string>
+    <string name="illu_login_desc">Bild: Handy mit Feldern für Zugangsnummer und verdeckte PIN</string>
+    <string name="illu_secure_desc">Bild: Schild mit Schloss; die Zugangsdaten werden verschlüsselt auf dem Handy gespeichert</string>
     <string name="overview_hints">Hinweise</string>
     <string name="overview_hints_all">Alle Hinweise (%1$s)</string>
     <string name="export_positions_csv">Depotbestand (CSV)</string>

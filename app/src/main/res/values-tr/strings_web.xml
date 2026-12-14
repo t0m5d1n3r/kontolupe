@@ -181,6 +181,11 @@
     <string name="faq_a7">Ekran kilidiniz olmadan kimse kayıtlı verilere erişemez. Güvenlik için internet bankacılığında “Entwicklerzugang” altında client bilgilerini sıfırlayabilir veya silebilir, gerekirse PIN’inizi değiştirebilirsiniz.</string>
     <string name="faq_q8">Kontolupe ücretli mi? Hataları nereye bildiririm?</string>
     <string name="faq_a8">Kontolupe ücretsizdir, reklamsızdır ve açık kaynaklıdır. Soruları ve hataları proje sayfasında bildirebilirsiniz: %1$s</string>
+    <string name="illu_push_desc">Görsel: onay işaretiyle onaylanan bir onay bildirimi gösteren telefon</string>
+    <string name="illu_access_desc">Görsel: tarayıcıda internet bankacılığı; soldaki menüde bir bölüm, vurgulanan girişin bulunduğu bir alt menü açar</string>
+    <string name="illu_credentials_desc">Görsel: client ID ve client secret’ı temsil eden kimlik kartı ve anahtar</string>
+    <string name="illu_login_desc">Görsel: erişim numarası ve gizli PIN alanları olan telefon</string>
+    <string name="illu_secure_desc">Görsel: kilitli kalkan; erişim bilgileri telefonda şifreli olarak saklanır</string>
     <string name="overview_hints">Uyarılar</string>
     <string name="overview_hints_all">Tüm uyarılar (%1$s)</string>
     <string name="export_positions_csv">Portföy (CSV)</string>

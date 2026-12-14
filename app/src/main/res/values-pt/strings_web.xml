@@ -181,6 +181,11 @@
     <string name="faq_a7">Sem o seu bloqueio de ecrã, ninguém acede aos dados guardados. Por segurança, pode repor ou eliminar as credenciais de cliente no online banking em «Entwicklerzugang» e, se necessário, alterar o PIN.</string>
     <string name="faq_q8">O Kontolupe custa alguma coisa? Onde comunico erros?</string>
     <string name="faq_a8">O Kontolupe é gratuito, sem publicidade e de código aberto. Pode comunicar dúvidas e erros na página do projeto: %1$s</string>
+    <string name="illu_push_desc">Ilustração: telemóvel com uma notificação de autorização confirmada com um visto</string>
+    <string name="illu_access_desc">Ilustração: online banking no browser; no menu à esquerda, uma secção abre um submenu com a entrada destacada</string>
+    <string name="illu_credentials_desc">Ilustração: cartão de identificação e chave, que representam o client ID e o client secret</string>
+    <string name="illu_login_desc">Ilustração: telemóvel com campos para o número de acesso e o PIN oculto</string>
+    <string name="illu_secure_desc">Ilustração: escudo com cadeado; os dados de acesso são guardados encriptados no telemóvel</string>
     <string name="overview_hints">Avisos</string>
     <string name="overview_hints_all">Todos os avisos (%1$s)</string>
     <string name="export_positions_csv">Carteira de títulos (CSV)</string>

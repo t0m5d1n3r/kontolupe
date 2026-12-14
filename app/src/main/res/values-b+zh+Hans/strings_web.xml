@@ -181,6 +181,11 @@
     <string name="faq_a7">没有你的屏幕锁，任何人都无法访问已存储的数据。为安全起见，你可以在网上银行的“Entwicklerzugang”中重置或删除客户端凭据，必要时更改 PIN。</string>
     <string name="faq_q8">Kontolupe 收费吗？在哪里反馈问题？</string>
     <string name="faq_a8">Kontolupe 免费、无广告且开源。问题和错误可在项目页面反馈：%1$s</string>
+    <string name="illu_push_desc">插图：手机上显示一条已用对勾确认的批准通知</string>
+    <string name="illu_access_desc">插图：浏览器中的网上银行；左侧菜单中的一个栏目打开子菜单，其中一项被突出显示</string>
+    <string name="illu_credentials_desc">插图：身份卡和钥匙，代表 Client ID 和 Client Secret</string>
+    <string name="illu_login_desc">插图：手机上有访问号码和隐藏 PIN 的输入框</string>
+    <string name="illu_secure_desc">插图：带锁的盾牌；访问数据以加密方式保存在手机上</string>
     <string name="overview_hints">提示</string>
     <string name="overview_hints_all">全部提示（%1$s）</string>
     <string name="export_positions_csv">证券持仓 (CSV)</string>

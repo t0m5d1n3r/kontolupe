@@ -181,6 +181,11 @@
     <string name="faq_a7">Без вашого блокування екрана ніхто не отримає доступу до збережених даних. Для надійності можна скинути або видалити клієнтські дані в онлайн-банкінгу в розділі «Entwicklerzugang» і за потреби змінити PIN.</string>
     <string name="faq_q8">Kontolupe платний? Куди повідомляти про помилки?</string>
     <string name="faq_a8">Kontolupe безкоштовний, без реклами та з відкритим кодом. Запитання й помилки можна повідомляти на сторінці проєкту: %1$s</string>
+    <string name="illu_push_desc">Ілюстрація: телефон зі сповіщенням про підтвердження та галочкою</string>
+    <string name="illu_access_desc">Ілюстрація: онлайн-банкінг у браузері; у меню ліворуч розділ відкриває підменю з виділеним пунктом</string>
+    <string name="illu_credentials_desc">Ілюстрація: посвідчення та ключ — символи client ID і client secret</string>
+    <string name="illu_login_desc">Ілюстрація: телефон із полями для номера доступу та прихованого PIN</string>
+    <string name="illu_secure_desc">Ілюстрація: щит із замком; дані доступу зберігаються на телефоні в зашифрованому вигляді</string>
     <string name="overview_hints">Сповіщення</string>
     <string name="overview_hints_all">Усі сповіщення (%1$s)</string>
     <string name="export_positions_csv">Склад портфеля (CSV)</string>

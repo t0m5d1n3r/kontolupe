@@ -49,6 +49,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.fragment.app.FragmentActivity
 import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.core.bank.ApiCredentials
@@ -95,6 +97,16 @@ private fun Hint(text: String) {
     ) {
         Text(text, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
     }
+}
+
+/** Eigene Illustration zum Schritt (passt sich hell/dunkel an); die Beschreibung lesen Bildschirmleser vor. */
+@Composable
+private fun Illustration(@DrawableRes image: Int, @StringRes description: Int) {
+    Image(
+        painterResource(image),
+        contentDescription = stringResource(description),
+        modifier = Modifier.fillMaxWidth().height(128.dp).padding(bottom = 16.dp),
+    )
 }
 
 @Composable
@@ -227,6 +239,7 @@ fun SetupWizard(
 
         when (step) {
             0 -> {
+                Illustration(R.drawable.illu_push, R.string.illu_push_desc)
                 Heading(stringResource(R.string.wizard_phototan_title))
                 Para(stringResource(R.string.wizard_phototan_text1))
                 Para(stringResource(R.string.wizard_phototan_text2))
@@ -238,6 +251,7 @@ fun SetupWizard(
                 if (!showPushHelp) TextButton(onClick = { showPushHelp = true }) { Text(stringResource(R.string.wizard_phototan_no)) }
             }
             1 -> {
+                Illustration(R.drawable.illu_dev_access, R.string.illu_access_desc)
                 Heading(stringResource(R.string.wizard_access_title))
                 Para(stringResource(R.string.wizard_access_intro))
                 Numbered(1, stringResource(R.string.wizard_access_step1))
@@ -248,6 +262,7 @@ fun SetupWizard(
                 NavRow(back = stringResource(R.string.action_back) to { step = 0 }, next = stringResource(R.string.action_next) to { step = 2 })
             }
             2 -> {
+                Illustration(R.drawable.illu_credentials, R.string.illu_credentials_desc)
                 Heading(stringResource(R.string.wizard_client_title))
                 Para(stringResource(R.string.wizard_client_text))
                 PlainField(stringResource(R.string.label_client_id), clientIdState, NoWhitespace, KeyboardType.Ascii)
@@ -260,6 +275,7 @@ fun SetupWizard(
                 )
             }
             3 -> {
+                Illustration(R.drawable.illu_login, R.string.illu_login_desc)
                 Heading(stringResource(R.string.wizard_login_title))
                 Para(stringResource(R.string.wizard_login_text))
                 PlainField(stringResource(R.string.label_zugangsnummer), zugangsnummerState, DigitsOnly, KeyboardType.Number)
@@ -272,6 +288,7 @@ fun SetupWizard(
                 )
             }
             else -> {
+                Illustration(R.drawable.illu_secure, R.string.illu_secure_desc)
                 Heading(stringResource(R.string.wizard_save_title))
                 if (!deviceSecure()) Hint(stringResource(R.string.wizard_save_no_lock))
                 Para(stringResource(R.string.wizard_save_text1))

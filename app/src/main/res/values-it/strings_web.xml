@@ -181,6 +181,11 @@
     <string name="faq_a7">Senza il blocco schermo nessuno può accedere ai dati salvati. Per sicurezza puoi reimpostare o eliminare le credenziali client nell’online banking in «Entwicklerzugang» e, se necessario, cambiare il PIN.</string>
     <string name="faq_q8">Kontolupe costa qualcosa? Dove segnalo i problemi?</string>
     <string name="faq_a8">Kontolupe è gratuito, senza pubblicità e open source. Puoi segnalare domande ed errori sulla pagina del progetto: %1$s</string>
+    <string name="illu_push_desc">Illustrazione: telefono con una notifica di autorizzazione confermata da una spunta</string>
+    <string name="illu_access_desc">Illustrazione: online banking nel browser; nel menu a sinistra una sezione apre un sottomenu con la voce evidenziata</string>
+    <string name="illu_credentials_desc">Illustrazione: tessera e chiave, che rappresentano client ID e client secret</string>
+    <string name="illu_login_desc">Illustrazione: telefono con i campi per numero di accesso e PIN nascosto</string>
+    <string name="illu_secure_desc">Illustrazione: scudo con lucchetto; i dati di accesso vengono salvati cifrati sul telefono</string>
     <string name="overview_hints">Avvisi</string>
     <string name="overview_hints_all">Tutti gli avvisi (%1$s)</string>
     <string name="export_positions_csv">Posizioni del deposito (CSV)</string>

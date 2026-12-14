@@ -181,6 +181,11 @@
     <string name="faq_a7">Sans votre verrouillage d’écran, personne ne peut accéder aux données enregistrées. Par sécurité, vous pouvez réinitialiser ou supprimer les identifiants client dans la banque en ligne sous « Entwicklerzugang » et, si nécessaire, changer votre PIN.</string>
     <string name="faq_q8">Kontolupe est-il payant ? Où signaler un problème ?</string>
     <string name="faq_a8">Kontolupe est gratuit, sans publicité et open source. Vous pouvez signaler questions et bugs sur la page du projet : %1$s</string>
+    <string name="illu_push_desc">Illustration : téléphone affichant une notification de validation confirmée par une coche</string>
+    <string name="illu_access_desc">Illustration : banque en ligne dans le navigateur ; dans le menu de gauche, une rubrique ouvre un sous-menu avec l’entrée mise en évidence</string>
+    <string name="illu_credentials_desc">Illustration : carte d’identité et clé, représentant le client ID et le client secret</string>
+    <string name="illu_login_desc">Illustration : téléphone avec des champs pour le numéro d’accès et le PIN masqué</string>
+    <string name="illu_secure_desc">Illustration : bouclier avec un cadenas ; les données d’accès sont stockées chiffrées sur le téléphone</string>
     <string name="overview_hints">Alertes</string>
     <string name="overview_hints_all">Toutes les alertes (%1$s)</string>
     <string name="export_positions_csv">Positions du portefeuille (CSV)</string>

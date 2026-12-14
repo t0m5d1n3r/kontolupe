@@ -181,6 +181,11 @@
     <string name="faq_a7">Without your screen lock, nobody can access the stored data. To be safe, you can reset or delete the client credentials in online banking under “Entwicklerzugang” and change your PIN if necessary.</string>
     <string name="faq_q8">Does Kontolupe cost anything? Where do I report problems?</string>
     <string name="faq_a8">Kontolupe is free, without ads and open source. You can report questions and bugs on the project page: %1$s</string>
+    <string name="illu_push_desc">Illustration: phone showing an approval notification that is confirmed with a tick</string>
+    <string name="illu_access_desc">Illustration: online banking in the browser; in the menu on the left, a section opens a submenu with the highlighted entry</string>
+    <string name="illu_credentials_desc">Illustration: ID card and key, standing for client ID and client secret</string>
+    <string name="illu_login_desc">Illustration: phone with fields for access number and hidden PIN</string>
+    <string name="illu_secure_desc">Illustration: shield with a lock; the access data is stored encrypted on the phone</string>
     <string name="overview_hints">Notices</string>
     <string name="overview_hints_all">All notices (%1$s)</string>
     <string name="export_positions_csv">Portfolio holdings (CSV)</string>

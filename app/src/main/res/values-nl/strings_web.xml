@@ -181,6 +181,11 @@
     <string name="faq_a7">Zonder je schermvergrendeling kan niemand bij de opgeslagen gegevens. Voor de zekerheid kun je in online bankieren onder ‘Entwicklerzugang’ de clientgegevens resetten of verwijderen en zo nodig je pincode wijzigen.</string>
     <string name="faq_q8">Kost Kontolupe iets? Waar meld ik fouten?</string>
     <string name="faq_a8">Kontolupe is gratis, zonder reclame en open source. Vragen en fouten meld je op de projectpagina: %1$s</string>
+    <string name="illu_push_desc">Afbeelding: telefoon met een goedkeuringsmelding die met een vinkje wordt bevestigd</string>
+    <string name="illu_access_desc">Afbeelding: online bankieren in de browser; in het menu links opent een onderdeel een submenu met het gemarkeerde item</string>
+    <string name="illu_credentials_desc">Afbeelding: identiteitskaart en sleutel, als symbool voor client-ID en client-secret</string>
+    <string name="illu_login_desc">Afbeelding: telefoon met velden voor toegangsnummer en verborgen pincode</string>
+    <string name="illu_secure_desc">Afbeelding: schild met slot; de toegangsgegevens worden versleuteld op de telefoon opgeslagen</string>
     <string name="overview_hints">Meldingen</string>
     <string name="overview_hints_all">Alle meldingen (%1$s)</string>
     <string name="export_positions_csv">Effectenportefeuille (CSV)</string>

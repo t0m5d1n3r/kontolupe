@@ -181,6 +181,11 @@
     <string name="faq_a7">Bez blokady ekranu nikt nie uzyska dostępu do zapisanych danych. Dla bezpieczeństwa możesz w bankowości internetowej w „Entwicklerzugang” zresetować lub usunąć dane klienta i w razie potrzeby zmienić PIN.</string>
     <string name="faq_q8">Czy Kontolupe coś kosztuje? Gdzie zgłaszać błędy?</string>
     <string name="faq_a8">Kontolupe jest darmowe, bez reklam i open source. Pytania i błędy możesz zgłaszać na stronie projektu: %1$s</string>
+    <string name="illu_push_desc">Ilustracja: telefon z powiadomieniem o zatwierdzeniu potwierdzonym znaczkiem</string>
+    <string name="illu_access_desc">Ilustracja: bankowość internetowa w przeglądarce; w menu po lewej sekcja otwiera podmenu z wyróżnioną pozycją</string>
+    <string name="illu_credentials_desc">Ilustracja: karta identyfikacyjna i klucz, symbolizujące client ID i client secret</string>
+    <string name="illu_login_desc">Ilustracja: telefon z polami na numer dostępu i ukryty PIN</string>
+    <string name="illu_secure_desc">Ilustracja: tarcza z kłódką; dane dostępowe są zapisywane w telefonie w postaci zaszyfrowanej</string>
     <string name="overview_hints">Powiadomienia</string>
     <string name="overview_hints_all">Wszystkie powiadomienia (%1$s)</string>
     <string name="export_positions_csv">Skład portfela (CSV)</string>

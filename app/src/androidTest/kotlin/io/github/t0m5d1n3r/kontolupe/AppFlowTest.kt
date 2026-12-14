@@ -269,8 +269,12 @@ class AppFlowTest {
     @Test
     fun wizardOnlyContinuesWithPlausibleInput() {
         click("Einrichten")
+        // Jeder Schritt hat eine eigene Illustration mit Beschreibung für Bildschirmleser
+        compose.onNodeWithContentDescription("Freigabe-Nachricht", substring = true).assertExists()
         click("Ja, ist eingerichtet")
+        compose.onNodeWithContentDescription("Online-Banking im Browser", substring = true).assertExists()
         click("Weiter")
+        compose.onNodeWithContentDescription("Client-ID und Client-Secret", substring = true).assertExists()
         compose.onNodeWithText("Weiter").assertIsNotEnabled()
         input("Client-ID", "User 12 3") // Leerzeichen werden entfernt
         input("Client-Secret", "geheim123")

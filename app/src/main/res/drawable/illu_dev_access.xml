@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eigene Illustration für den Einrichtungsassistenten (Farben: values/ und values-night/colors.xml). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp" android:height="120dp"
+    android:viewportWidth="240" android:viewportHeight="150">
+    <path android:fillColor="@color/illu_line" android:pathData="M30,12h180a10,10 0,0 1,10,10v106a10,10 0,0 1,-10,10h-180a10,10 0,0 1,-10,-10v-106a10,10 0,0 1,10,-10z" />
+    <path android:fillColor="@color/illu_surface" android:pathData="M29,30h182a4,4 0,0 1,4,4v95a4,4 0,0 1,-4,4h-182a4,4 0,0 1,-4,-4v-95a4,4 0,0 1,4,-4z" />
+    <path android:fillColor="@color/illu_line_soft" android:pathData="M30,21a3,3 0,1 1,6,0a3,3 0,1 1,-6,0z" />
+    <path android:fillColor="@color/illu_line_soft" android:pathData="M40,21a3,3 0,1 1,6,0a3,3 0,1 1,-6,0z" />
+    <path android:fillColor="@color/illu_line_soft" android:pathData="M50,21a3,3 0,1 1,6,0a3,3 0,1 1,-6,0z" />
+    <path android:fillColor="@color/illu_card" android:pathData="M68,17h112a4,4 0,0 1,4,4v0a4,4 0,0 1,-4,4h-112a4,4 0,0 1,-4,-4v0a4,4 0,0 1,4,-4z" />
+    <path android:fillColor="@color/illu_back" android:pathData="M34,36h52a4,4 0,0 1,4,4v84a4,4 0,0 1,-4,4h-52a4,4 0,0 1,-4,-4v-84a4,4 0,0 1,4,-4z" />
+    <path android:fillColor="@color/illu_line_soft" android:pathData="M38.5,44h35a2.5,2.5 0,0 1,2.5,2.5v0a2.5,2.5 0,0 1,-2.5,2.5h-35a2.5,2.5 0,0 1,-2.5,-2.5v0a2.5,2.5 0,0 1,2.5,-2.5z" />
+    <path android:fillColor="@color/illu_line_soft" android:pathData="M38.5,56h29a2.5,2.5 0,0 1,2.5,2.5v0a2.5,2.5 0,0 1,-2.5,2.5h-29a2.5,2.5 0,0 1,-2.5,-2.5v0a2.5,2.5 0,0 1,2.5,-2.5z" />
+    <path android:fillColor="@color/illu_accent" android:pathData="M37,66h46a4,4 0,0 1,4,4v5a4,4 0,0 1,-4,4h-46a4,4 0,0 1,-4,-4v-5a4,4 0,0 1,4,-4z" />
+    <path android:fillColor="@color/illu_on_accent" android:pathData="M40.5,70h31a2.5,2.5 0,0 1,2.5,2.5v0a2.5,2.5 0,0 1,-2.5,2.5h-31a2.5,2.5 0,0 1,-2.5,-2.5v0a2.5,2.5 0,0 1,2.5,-2.5z" />
+    <path android:fillColor="@color/illu_line_soft" android:pathData="M38.5,86h33a2.5,2.5 0,0 1,2.5,2.5v0a2.5,2.5 0,0 1,-2.5,2.5h-33a2.5,2.5 0,0 1,-2.5,-2.5v0a2.5,2.5 0,0 1,2.5,-2.5z" />
+    <path android:fillColor="@color/illu_line_soft" android:pathData="M38.5,98h25a2.5,2.5 0,0 1,2.5,2.5v0a2.5,2.5 0,0 1,-2.5,2.5h-25a2.5,2.5 0,0 1,-2.5,-2.5v0a2.5,2.5 0,0 1,2.5,-2.5z" />
+    <path android:strokeColor="@color/illu_accent" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M92,72h16" />
+    <path android:strokeColor="@color/illu_accent" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M102,66l6,6l-6,6" />
+    <path android:fillColor="@color/illu_card" android:pathData="M119,56h82a5,5 0,0 1,5,5v40a5,5 0,0 1,-5,5h-82a5,5 0,0 1,-5,-5v-40a5,5 0,0 1,5,-5z" />
+    <path android:fillColor="@color/illu_line_soft" android:pathData="M124.5,64h45a2.5,2.5 0,0 1,2.5,2.5v0a2.5,2.5 0,0 1,-2.5,2.5h-45a2.5,2.5 0,0 1,-2.5,-2.5v0a2.5,2.5 0,0 1,2.5,-2.5z" />
+    <path android:fillColor="@color/illu_ok" android:pathData="M123,76h74a4,4 0,0 1,4,4v5a4,4 0,0 1,-4,4h-74a4,4 0,0 1,-4,-4v-5a4,4 0,0 1,4,-4z" />
+    <path android:fillColor="@color/illu_on_ok" android:pathData="M127.5,80h41a2.5,2.5 0,0 1,2.5,2.5v0a2.5,2.5 0,0 1,-2.5,2.5h-41a2.5,2.5 0,0 1,-2.5,-2.5v0a2.5,2.5 0,0 1,2.5,-2.5z" />
+    <path android:fillColor="@color/illu_line_soft" android:pathData="M124.5,95h35a2.5,2.5 0,0 1,2.5,2.5v0a2.5,2.5 0,0 1,-2.5,2.5h-35a2.5,2.5 0,0 1,-2.5,-2.5v0a2.5,2.5 0,0 1,2.5,-2.5z" />
+    <path android:fillColor="@color/illu_line" android:pathData="M178,84l0,26l7,-6l5,11l5,-2l-5,-11l9,-1z" />
+</vector>

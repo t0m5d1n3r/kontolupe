@@ -181,6 +181,11 @@
     <string name="faq_a7">Sin su bloqueo de pantalla nadie puede acceder a los datos guardados. Por seguridad, puede restablecer o eliminar las credenciales de cliente en la banca online en «Entwicklerzugang» y, si es necesario, cambiar el PIN.</string>
     <string name="faq_q8">¿Kontolupe cuesta algo? ¿Dónde informo de errores?</string>
     <string name="faq_a8">Kontolupe es gratuito, sin publicidad y de código abierto. Puede comunicar preguntas y errores en la página del proyecto: %1$s</string>
+    <string name="illu_push_desc">Ilustración: móvil con una notificación de autorización confirmada con una marca de verificación</string>
+    <string name="illu_access_desc">Ilustración: banca online en el navegador; en el menú de la izquierda, una sección abre un submenú con la entrada resaltada</string>
+    <string name="illu_credentials_desc">Ilustración: tarjeta de identificación y llave, que representan el client ID y el client secret</string>
+    <string name="illu_login_desc">Ilustración: móvil con campos para el número de acceso y el PIN oculto</string>
+    <string name="illu_secure_desc">Ilustración: escudo con candado; los datos de acceso se guardan cifrados en el móvil</string>
     <string name="overview_hints">Avisos</string>
     <string name="overview_hints_all">Todos los avisos (%1$s)</string>
     <string name="export_positions_csv">Cartera de valores (CSV)</string>
