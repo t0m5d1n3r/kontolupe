@@ -147,6 +147,8 @@
     <string name="more_export_text">Share all loaded transactions or your portfolio holdings as a file, e.g. for Excel or for printing. You can export filtered transactions directly under “Transactions”.</string>
     <string name="export_tx_csv">Transactions (CSV)</string>
     <string name="export_tx_pdf">Transactions (PDF)</string>
+    <string name="overview_hints">Notices</string>
+    <string name="overview_hints_all">All notices (%1$s)</string>
     <string name="export_positions_csv">Portfolio holdings (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">30 %, max. €5,000</string>

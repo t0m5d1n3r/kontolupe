@@ -419,6 +419,16 @@ const NAMED = {
     en: 'Transactions (PDF)', de: 'Umsätze (PDF)', fr: 'Opérations (PDF)', es: 'Movimientos (PDF)', it: 'Movimenti (PDF)', nl: 'Transacties (PDF)',
     pl: 'Transakcje (PDF)', pt: 'Movimentos (PDF)', tr: 'Hareketler (PDF)', ru: 'Операции (PDF)', uk: 'Операції (PDF)', zh: '交易 (PDF)',
   },
+  // ---------------------------------------------------------------- Etappe 4: Übersicht
+  overview_hints: {
+    en: 'Notices', de: 'Hinweise', fr: 'Alertes', es: 'Avisos', it: 'Avvisi', nl: 'Meldingen', pl: 'Powiadomienia', pt: 'Avisos',
+    tr: 'Uyarılar', ru: 'Уведомления', uk: 'Сповіщення', zh: '提示',
+  },
+  overview_hints_all: {
+    en: 'All notices ({0})', de: 'Alle Hinweise ({0})', fr: 'Toutes les alertes ({0})', es: 'Todos los avisos ({0})', it: 'Tutti gli avvisi ({0})',
+    nl: 'Alle meldingen ({0})', pl: 'Wszystkie powiadomienia ({0})', pt: 'Todos os avisos ({0})', tr: 'Tüm uyarılar ({0})',
+    ru: 'Все уведомления ({0})', uk: 'Усі сповіщення ({0})', zh: '全部提示（{0}）',
+  },
   export_positions_csv: {
     en: 'Portfolio holdings (CSV)', de: 'Depotbestand (CSV)', fr: 'Positions du portefeuille (CSV)', es: 'Cartera de valores (CSV)',
     it: 'Posizioni del deposito (CSV)', nl: 'Effectenportefeuille (CSV)', pl: 'Skład portfela (CSV)', pt: 'Carteira de títulos (CSV)',

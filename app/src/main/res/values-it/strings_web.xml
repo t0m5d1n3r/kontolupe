@@ -147,6 +147,8 @@
     <string name="more_export_text">Condividi tutti i movimenti caricati o le posizioni del deposito come file, ad es. per Excel o da stampare. I movimenti filtrati si esportano direttamente da «Movimenti».</string>
     <string name="export_tx_csv">Movimenti (CSV)</string>
     <string name="export_tx_pdf">Movimenti (PDF)</string>
+    <string name="overview_hints">Avvisi</string>
+    <string name="overview_hints_all">Tutti gli avvisi (%1$s)</string>
     <string name="export_positions_csv">Posizioni del deposito (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">30 %, max. 5.000 €</string>

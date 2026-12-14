@@ -147,6 +147,8 @@
     <string name="more_export_text">Alle geladenen Umsätze oder den Depotbestand als Datei teilen, z. B. für Excel oder zum Ausdrucken. Gefilterte Umsätze exportierst du direkt unter „Umsätze“.</string>
     <string name="export_tx_csv">Umsätze (CSV)</string>
     <string name="export_tx_pdf">Umsätze (PDF)</string>
+    <string name="overview_hints">Hinweise</string>
+    <string name="overview_hints_all">Alle Hinweise (%1$s)</string>
     <string name="export_positions_csv">Depotbestand (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">30 %, max. 5.000 €</string>

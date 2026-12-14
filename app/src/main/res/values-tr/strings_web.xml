@@ -147,6 +147,8 @@
     <string name="more_export_text">Yüklenen tüm hareketleri veya portföyünüzü dosya olarak paylaşın, ör. Excel için ya da yazdırmak için. Filtrelenmiş hareketleri doğrudan “Hareketler” altında dışa aktarabilirsiniz.</string>
     <string name="export_tx_csv">Hareketler (CSV)</string>
     <string name="export_tx_pdf">Hareketler (PDF)</string>
+    <string name="overview_hints">Uyarılar</string>
+    <string name="overview_hints_all">Tüm uyarılar (%1$s)</string>
     <string name="export_positions_csv">Portföy (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">%30, en fazla 5.000 €</string>

@@ -147,6 +147,8 @@
     <string name="more_export_text">Deel alle geladen transacties of je effectenportefeuille als bestand, bijv. voor Excel of om af te drukken. Gefilterde transacties exporteer je direct onder ‘Transacties’.</string>
     <string name="export_tx_csv">Transacties (CSV)</string>
     <string name="export_tx_pdf">Transacties (PDF)</string>
+    <string name="overview_hints">Meldingen</string>
+    <string name="overview_hints_all">Alle meldingen (%1$s)</string>
     <string name="export_positions_csv">Effectenportefeuille (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">30 %, max. 5.000 €</string>

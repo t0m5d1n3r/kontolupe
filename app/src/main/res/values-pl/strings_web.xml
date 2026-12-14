@@ -147,6 +147,8 @@
     <string name="more_export_text">Udostępnij wszystkie wczytane transakcje lub skład portfela jako plik, np. do Excela lub do druku. Przefiltrowane transakcje wyeksportujesz bezpośrednio w „Transakcje”.</string>
     <string name="export_tx_csv">Transakcje (CSV)</string>
     <string name="export_tx_pdf">Transakcje (PDF)</string>
+    <string name="overview_hints">Powiadomienia</string>
+    <string name="overview_hints_all">Wszystkie powiadomienia (%1$s)</string>
     <string name="export_positions_csv">Skład portfela (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">30 %, maks. 5.000 €</string>

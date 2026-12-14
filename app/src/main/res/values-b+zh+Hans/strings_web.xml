@@ -147,6 +147,8 @@
     <string name="more_export_text">将所有已加载的交易或证券持仓以文件形式分享，例如用于 Excel 或打印。筛选后的交易可直接在“交易”中导出。</string>
     <string name="export_tx_csv">交易 (CSV)</string>
     <string name="export_tx_pdf">交易 (PDF)</string>
+    <string name="overview_hints">提示</string>
+    <string name="overview_hints_all">全部提示（%1$s）</string>
     <string name="export_positions_csv">证券持仓 (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">30 %，最高 5,000 €</string>

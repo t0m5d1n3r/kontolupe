@@ -147,6 +147,8 @@
     <string name="more_export_text">Partilhe todos os movimentos carregados ou a carteira de títulos como ficheiro, p. ex. para o Excel ou para imprimir. Os movimentos filtrados exportam-se diretamente em «Movimentos».</string>
     <string name="export_tx_csv">Movimentos (CSV)</string>
     <string name="export_tx_pdf">Movimentos (PDF)</string>
+    <string name="overview_hints">Avisos</string>
+    <string name="overview_hints_all">Todos os avisos (%1$s)</string>
     <string name="export_positions_csv">Carteira de títulos (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">30 %, máx. 5.000 €</string>

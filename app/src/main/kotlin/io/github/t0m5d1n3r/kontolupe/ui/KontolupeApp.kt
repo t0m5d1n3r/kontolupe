@@ -42,6 +42,7 @@ import io.github.t0m5d1n3r.kontolupe.ui.screens.DepotScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.MoreScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.OverviewScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.PlanningScreen
+import io.github.t0m5d1n3r.kontolupe.ui.screens.PlanningSection
 import io.github.t0m5d1n3r.kontolupe.ui.screens.PostboxScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.StatusCard
 import io.github.t0m5d1n3r.kontolupe.ui.screens.TaxScreen
@@ -104,6 +105,7 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
     // Auswahl aus der Planung (Radar, Kategorie); gilt, bis der Nutzer selbst den Reiter wechselt
     var txFilter by remember { mutableStateOf<TxFilter?>(null) }
     var page by rememberSaveable { mutableStateOf<MorePage?>(null) }
+    var planningSection by rememberSaveable { mutableStateOf(PlanningSection.CATEGORIES) }
     val subPage = page.takeIf { tab == Tab.MORE }
     // Verlauf für „Zurück“ (Handy-Taste und Pfeil oben): zuletzt besuchte Reiter/Unterseiten als "TAB" bzw. "TAB:PAGE"
     val history = rememberSaveable(saver = listSaver(save = { it.toList() }, restore = { it.toMutableStateList() })) {
@@ -173,8 +175,10 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
         val modifier = Modifier.padding(padding)
         when (tab) {
             Tab.OVERVIEW -> OverviewScreen(
-                snapshot, today,
+                snapshot, today, state.planning,
                 onShowAllTransactions = { go(Tab.TRANSACTIONS) },
+                onShowTransactions = { go(Tab.TRANSACTIONS, filter = it) },
+                onShowRadar = { planningSection = PlanningSection.RADAR; go(Tab.PLANNING) },
                 modifier = modifier,
                 header = { StatusCard(state, onConnect = vm::connect, onRefresh = vm::refresh) },
             )
@@ -190,6 +194,8 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                 snapshot, state.planning, today,
                 onChange = vm::updatePlanning,
                 onShowTransactions = { go(Tab.TRANSACTIONS, filter = it) },
+                section = planningSection,
+                onSection = { planningSection = it },
                 modifier = modifier,
             )
             Tab.DEPOT -> DepotScreen(snapshot, state.planning, today, onChange = vm::updatePlanning, modifier = modifier)

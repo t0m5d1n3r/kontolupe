@@ -173,6 +173,19 @@ class AppFlowTest {
     }
 
     @Test
+    fun demoOverviewShowsRadarHints() {
+        click("Erst einmal mit Beispieldaten ansehen")
+        waitFor("28.500,50", substring = true)
+        // Die Beispieldaten enthalten eine Preiserhöhung; der Hinweis steht schon auf der Übersicht
+        waitFor("Preiserhöhung", substring = true)
+        val show = compose.onAllNodes(hasText("Buchungen anzeigen") and hasClickAction())
+        scrollIfPossible(show[0])
+        show[0].performSemanticsAction(SemanticsActions.OnClick)
+        val chip = hasContentDescription("Alle Umsätze anzeigen", substring = true)
+        compose.waitUntil(10_000) { compose.onAllNodes(chip).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test
     fun demoDepotShowsIncomeCostsAndAllocation() {
         click("Erst einmal mit Beispieldaten ansehen")
         waitFor("28.500,50", substring = true)

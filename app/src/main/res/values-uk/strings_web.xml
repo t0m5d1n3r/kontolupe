@@ -147,6 +147,8 @@
     <string name="more_export_text">Поділитися всіма завантаженими операціями або складом портфеля у вигляді файлу, наприклад для Excel чи друку. Відфільтровані операції можна експортувати безпосередньо в розділі «Операції».</string>
     <string name="export_tx_csv">Операції (CSV)</string>
     <string name="export_tx_pdf">Операції (PDF)</string>
+    <string name="overview_hints">Сповіщення</string>
+    <string name="overview_hints_all">Усі сповіщення (%1$s)</string>
     <string name="export_positions_csv">Склад портфеля (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">30 %, макс. 5.000 €</string>

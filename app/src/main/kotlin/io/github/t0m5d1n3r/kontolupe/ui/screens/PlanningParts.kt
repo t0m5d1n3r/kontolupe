@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -87,7 +88,7 @@ internal fun LazyListScope.radarSection(r: PlanningReport, onShow: (TxFilter) ->
 }
 
 @Composable
-private fun RadarCard(a: RadarAlert, onShow: (TxFilter) -> Unit) {
+internal fun RadarCard(a: RadarAlert, onShow: (TxFilter) -> Unit) {
     val fmt = rememberFmt()
     val text = when (a.type) {
         RadarType.PRICE -> stringResource(R.string.radar_price, fmt.money(a.before), fmt.money(a.after), fmt.percent(a.changePct / 100, 1), fmt.money(a.perYear))
@@ -112,9 +113,10 @@ private fun RadarCard(a: RadarAlert, onShow: (TxFilter) -> Unit) {
     AppCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
             Row(verticalAlignment = Alignment.Top) {
+                // Nur Schmuck: der Text nennt die Art des Hinweises bereits (Bildschirmleser überspringen das Zeichen)
                 Text(
                     symbol,
-                    Modifier.width(28.dp),
+                    Modifier.width(28.dp).clearAndSetSemantics {},
                     style = MaterialTheme.typography.titleMedium,
                     color = if (warn) negativeColor() else MaterialTheme.colorScheme.primary,
                 )

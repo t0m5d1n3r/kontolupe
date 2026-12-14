@@ -16,7 +16,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.testTag
+import io.github.t0m5d1n3r.kontolupe.core.insights.Categorizer
+import io.github.t0m5d1n3r.kontolupe.core.insights.PlanningSettings
+import io.github.t0m5d1n3r.kontolupe.core.insights.RadarAlert
+import io.github.t0m5d1n3r.kontolupe.core.insights.RadarLevel
+import io.github.t0m5d1n3r.kontolupe.core.insights.radar
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -33,12 +43,21 @@ import kotlinx.datetime.LocalDate
 fun OverviewScreen(
     snapshot: Snapshot,
     today: LocalDate,
+    settings: PlanningSettings,
     onShowAllTransactions: () -> Unit,
+    onShowTransactions: (TxFilter) -> Unit,
+    onShowRadar: () -> Unit,
     modifier: Modifier = Modifier,
     header: @Composable () -> Unit = {},
 ) {
     val summary = remember(snapshot, today) { snapshot.summarize(today) }
     val fmt = rememberFmt()
+    // Hinweise aus dem Radar (Preiserhöhungen, Doppelabbuchungen …), im Hintergrund berechnet
+    val alerts by produceState(emptyList<RadarAlert>(), snapshot, settings.rules, today) {
+        value = withContext(Dispatchers.Default) {
+            radar(snapshot.transactions, today, Categorizer(settings.effectiveRules, snapshot.accounts.map { it.iban }))
+        }
+    }
 
     Column(
         modifier
@@ -58,6 +77,17 @@ fun OverviewScreen(
                 Spacer(Modifier.height(12.dp))
                 LabeledAmount(stringResource(R.string.overview_accounts), summary.cash)
                 LabeledAmount(stringResource(R.string.overview_depot), summary.depot)
+            }
+        }
+
+        if (alerts.isNotEmpty()) {
+            SectionTitle(stringResource(R.string.overview_hints))
+            // Warnungen zuerst, höchstens drei; der Rest steht in der Planung unter „Radar“
+            alerts.sortedBy { if (it.level == RadarLevel.WARN) 0 else 1 }.take(OVERVIEW_ALERTS).forEach { RadarCard(it, onShowTransactions) }
+            if (alerts.size > OVERVIEW_ALERTS) {
+                TextButton(onClick = onShowRadar, Modifier.testTag("overview-all-hints")) {
+                    Text(stringResource(R.string.overview_hints_all, alerts.size.toString()))
+                }
             }
         }
 
@@ -113,6 +143,8 @@ fun OverviewScreen(
         Spacer(Modifier.height(16.dp))
     }
 }
+
+private const val OVERVIEW_ALERTS = 3
 
 @Composable
 fun LabeledAmount(label: String, amount: Money, colored: Boolean = false, signed: Boolean = false) {

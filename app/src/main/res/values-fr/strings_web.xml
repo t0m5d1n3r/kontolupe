@@ -147,6 +147,8 @@
     <string name="more_export_text">Partager toutes les opérations chargées ou les positions du portefeuille sous forme de fichier, p. ex. pour Excel ou pour l’impression. Les opérations filtrées s’exportent directement depuis « Opérations ».</string>
     <string name="export_tx_csv">Opérations (CSV)</string>
     <string name="export_tx_pdf">Opérations (PDF)</string>
+    <string name="overview_hints">Alertes</string>
+    <string name="overview_hints_all">Toutes les alertes (%1$s)</string>
     <string name="export_positions_csv">Positions du portefeuille (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">30 %, 5 000 € max.</string>

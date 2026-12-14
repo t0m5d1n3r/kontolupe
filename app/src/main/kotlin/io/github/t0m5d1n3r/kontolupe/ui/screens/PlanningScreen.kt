@@ -82,9 +82,10 @@ fun PlanningScreen(
     today: LocalDate,
     onChange: PlanningChange,
     onShowTransactions: (TxFilter) -> Unit,
+    section: PlanningSection,
+    onSection: (PlanningSection) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var section by rememberSaveable { mutableStateOf(PlanningSection.CATEGORIES) }
     val report by produceState<PlanningReport?>(null, snapshot, settings, today) {
         value = withContext(Dispatchers.Default) { PlanningReport(snapshot, settings, today) }
     }
@@ -92,7 +93,7 @@ fun PlanningScreen(
     Column(modifier) {
         SecondaryScrollableTabRow(selectedTabIndex = section.ordinal, edgePadding = 8.dp) {
             PlanningSection.entries.forEach { s ->
-                Tab(selected = s == section, onClick = { section = s }, text = { Text(stringResource(s.label)) })
+                Tab(selected = s == section, onClick = { onSection(s) }, text = { Text(stringResource(s.label)) })
             }
         }
         val r = report

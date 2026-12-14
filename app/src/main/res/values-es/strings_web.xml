@@ -147,6 +147,8 @@
     <string name="more_export_text">Comparte todos los movimientos cargados o la cartera de valores como archivo, p. ej. para Excel o para imprimir. Los movimientos filtrados se exportan directamente en «Movimientos».</string>
     <string name="export_tx_csv">Movimientos (CSV)</string>
     <string name="export_tx_pdf">Movimientos (PDF)</string>
+    <string name="overview_hints">Avisos</string>
+    <string name="overview_hints_all">Todos los avisos (%1$s)</string>
     <string name="export_positions_csv">Cartera de valores (CSV)</string>
     <!-- Texte des Kerns (Steuerbereiche, Beleg-Checkliste, Regionen, Wertpapierarten) -->
     <string name="w_01bd1918" formatted="false">30 %, máx. 5.000 €</string>
