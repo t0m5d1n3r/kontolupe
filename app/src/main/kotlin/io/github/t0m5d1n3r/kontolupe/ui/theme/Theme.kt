@@ -8,12 +8,15 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import io.github.t0m5d1n3r.kontolupe.data.AppAppearance
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val Brand = Color(0xFF1F5FA8)
 
-private val LightColors = lightColorScheme(
+internal val LightColors = lightColorScheme(
     primary = Brand,
     primaryContainer = Color(0xFFD5E3FF),
     onPrimaryContainer = Color(0xFF001B3E),
@@ -21,7 +24,7 @@ private val LightColors = lightColorScheme(
     surface = Color(0xFFF8F9FC),
 )
 
-private val DarkColors = darkColorScheme(
+internal val DarkColors = darkColorScheme(
     primary = Color(0xFFA7C8FF),
     primaryContainer = Color(0xFF00468C),
     onPrimaryContainer = Color(0xFFD5E3FF),
@@ -40,16 +43,16 @@ object MoneyColors {
 }
 
 /**
- * Material 3 mit den Systemfarben des Handys (ab Android 12),
- * auf älteren Geräten mit dem Kontolupe-Blau.
+ * Material 3 mit den Systemfarben des Handys (ab Android 12, abschaltbar unter „Mehr → Darstellung“),
+ * sonst mit dem Kontolupe-Blau. Hell/dunkel folgt der Wahl in [AppAppearance] (über die Konfiguration).
  */
 @Composable
 fun KontolupeTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val dynamic by AppAppearance.dynamicColors(context).collectAsState()
     val colors = when {
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
+        dynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
         dark -> DarkColors
         else -> LightColors
     }

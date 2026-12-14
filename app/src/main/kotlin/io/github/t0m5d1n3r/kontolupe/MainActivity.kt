@@ -10,15 +10,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.fragment.app.FragmentActivity
+import io.github.t0m5d1n3r.kontolupe.data.AppAppearance
 import io.github.t0m5d1n3r.kontolupe.data.AppLanguage
 import io.github.t0m5d1n3r.kontolupe.ui.KontolupeRoot
 import io.github.t0m5d1n3r.kontolupe.ui.theme.KontolupeTheme
 
 /** FragmentActivity, weil die Entsperr-Abfrage (BiometricPrompt) sie voraussetzt. */
 class MainActivity : FragmentActivity() {
-    // Vor Android 13 setzt die App die gewählte Sprache selbst (ab 13 macht das das System)
+    // Vor Android 13 setzt die App die gewählte Sprache selbst, vor Android 12 den Hell-/Dunkelmodus (danach macht das das System)
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLanguage.wrap(newBase))
+        super.attachBaseContext(AppAppearance.wrap(AppLanguage.wrap(newBase)))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

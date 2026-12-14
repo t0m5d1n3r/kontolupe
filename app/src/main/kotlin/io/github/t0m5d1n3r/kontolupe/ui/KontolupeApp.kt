@@ -38,7 +38,9 @@ import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.Screen
 import io.github.t0m5d1n3r.kontolupe.UiState
 import io.github.t0m5d1n3r.kontolupe.core.model.Snapshot
+import io.github.t0m5d1n3r.kontolupe.ui.screens.AboutScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.DepotScreen
+import io.github.t0m5d1n3r.kontolupe.ui.screens.HelpScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.MoreScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.OverviewScreen
 import io.github.t0m5d1n3r.kontolupe.ui.screens.PlanningScreen
@@ -53,7 +55,12 @@ import io.github.t0m5d1n3r.kontolupe.ui.setup.SetupWizard
 import io.github.t0m5d1n3r.kontolupe.ui.setup.WelcomeScreen
 
 /** Unterseiten aus „Mehr“. */
-enum class MorePage(@StringRes val label: Int) { TAX(R.string.more_tax), POSTBOX(R.string.more_postbox) }
+enum class MorePage(@StringRes val label: Int) {
+    TAX(R.string.more_tax),
+    POSTBOX(R.string.more_postbox),
+    HELP(R.string.more_help),
+    ABOUT(R.string.more_about),
+}
 
 enum class Tab(@StringRes val label: Int, @DrawableRes val icon: Int) {
     OVERVIEW(R.string.tab_overview, R.drawable.ic_nav_overview),
@@ -202,6 +209,8 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
             Tab.MORE -> when (subPage) {
                 MorePage.TAX -> TaxScreen(state, vm, today, modifier)
                 MorePage.POSTBOX -> PostboxScreen(state, vm, modifier)
+                MorePage.HELP -> HelpScreen(modifier)
+                MorePage.ABOUT -> AboutScreen(modifier)
                 null -> MoreScreen(
                     state,
                     onDisconnect = vm::disconnect,
@@ -214,6 +223,8 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                     onOpenPostbox = { go(Tab.MORE, MorePage.POSTBOX) },
                     onExportTransactions = { format -> vm.transactionsFile(null, format, allLabel, resources) },
                     onExportPositions = vm::positionsFile,
+                    onOpenHelp = { go(Tab.MORE, MorePage.HELP) },
+                    onOpenAbout = { go(Tab.MORE, MorePage.ABOUT) },
                     modifier = modifier,
                 )
             }

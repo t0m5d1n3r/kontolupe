@@ -186,6 +186,39 @@ class AppFlowTest {
     }
 
     @Test
+    fun moreShowsHelpAboutAndAppearance() {
+        click("Erst einmal mit Beispieldaten ansehen")
+        waitFor("28.500,50", substring = true)
+        tab("Mehr")
+        compose.onNodeWithTag("open-help").performScrollTo().performClick()
+        // Die erste Antwort ist aufgeklappt, die übrigen klappen beim Antippen auf
+        waitFor("Die App liest nur", substring = true)
+        click("Was ist der TAN-Sperrschutz?")
+        waitFor("Kontolupe zählt mit", substring = true)
+        compose.onNodeWithTag("nav-back").performClick()
+        compose.onNodeWithTag("open-about").performScrollTo().performClick()
+        waitFor("Haftungsausschluss")
+        compose.onNodeWithText("keiner Verbindung zur comdirect bank AG", substring = true).assertExists()
+        click("Apache License 2.0")
+        waitFor("TERMS AND CONDITIONS", substring = true)
+        click("Schließen")
+        compose.onNodeWithTag("nav-back").performClick()
+        // Dunkles Design wählen (baut die Activity neu auf), danach zurück auf „Wie das System“
+        try {
+            compose.onNodeWithTag("theme-dark").performScrollTo().performClick()
+            compose.waitUntil(10_000) {
+                compose.onAllNodesWithTag("theme-dark").fetchSemanticsNodes().any { it.config.getOrNull(SemanticsProperties.Selected) == true }
+            }
+        } finally {
+            compose.waitUntil(10_000) { compose.onAllNodesWithTag("theme-system").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag("theme-system").performScrollTo().performClick()
+        }
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithTag("theme-system").fetchSemanticsNodes().any { it.config.getOrNull(SemanticsProperties.Selected) == true }
+        }
+    }
+
+    @Test
     fun demoDepotShowsIncomeCostsAndAllocation() {
         click("Erst einmal mit Beispieldaten ansehen")
         waitFor("28.500,50", substring = true)

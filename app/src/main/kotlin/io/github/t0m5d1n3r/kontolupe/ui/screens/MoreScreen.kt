@@ -2,44 +2,56 @@
 
 package io.github.t0m5d1n3r.kontolupe.ui.screens
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.platform.LocalContext
-import io.github.t0m5d1n3r.kontolupe.data.ExportFormat
-import io.github.t0m5d1n3r.kontolupe.data.SharedFiles
-import kotlinx.coroutines.launch
-import java.io.File
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.t0m5d1n3r.kontolupe.BuildConfig
 import io.github.t0m5d1n3r.kontolupe.Connection
-import io.github.t0m5d1n3r.kontolupe.R
-import io.github.t0m5d1n3r.kontolupe.UiState
 import io.github.t0m5d1n3r.kontolupe.core.bank.TanGuard
-import io.github.t0m5d1n3r.kontolupe.ui.LanguageButton
+import io.github.t0m5d1n3r.kontolupe.data.AppAppearance
+import io.github.t0m5d1n3r.kontolupe.data.ExportFormat
+import io.github.t0m5d1n3r.kontolupe.data.SharedFiles
+import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.ui.currentLanguageName
+import io.github.t0m5d1n3r.kontolupe.ui.LanguageButton
 import io.github.t0m5d1n3r.kontolupe.ui.rememberFmt
+import io.github.t0m5d1n3r.kontolupe.UiState
+import java.io.File
+import kotlinx.coroutines.launch
 
 @Composable
 fun MoreScreen(
@@ -54,6 +66,8 @@ fun MoreScreen(
     onOpenPostbox: () -> Unit,
     onExportTransactions: suspend (ExportFormat) -> File?,
     onExportPositions: suspend () -> File?,
+    onOpenHelp: () -> Unit,
+    onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var confirmReset by remember { mutableStateOf(false) }
@@ -137,8 +151,18 @@ fun MoreScreen(
             LanguageButton { onClick -> OutlinedButton(onClick = onClick) { Text(stringResource(R.string.more_language_change)) } }
         }
 
+        SectionTitle(stringResource(R.string.more_appearance))
+        AppearanceCard()
+
+        SectionTitle(stringResource(R.string.more_help))
+        InfoCard(stringResource(R.string.more_help_text)) {
+            OutlinedButton(onClick = onOpenHelp, Modifier.testTag("open-help")) { Text(stringResource(R.string.action_open)) }
+        }
+
         SectionTitle(stringResource(R.string.more_about))
-        InfoCard(stringResource(R.string.more_version, BuildConfig.VERSION_NAME) + "\n\n" + stringResource(R.string.more_about_text))
+        InfoCard(stringResource(R.string.more_version, BuildConfig.VERSION_NAME) + "\n\n" + stringResource(R.string.more_about_text)) {
+            OutlinedButton(onClick = onOpenAbout, Modifier.testTag("open-about")) { Text(stringResource(R.string.about_more)) }
+        }
         Spacer(Modifier.height(16.dp))
     }
 
@@ -159,6 +183,57 @@ fun MoreScreen(
             confirmButton = { TextButton(onClick = { confirmWipe = false; onWipe() }) { Text(stringResource(R.string.wipe_confirm)) } },
             dismissButton = { TextButton(onClick = { confirmWipe = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
+    }
+}
+
+/** Hell/dunkel/wie das System und (ab Android 12) Systemfarben an/aus. */
+@Composable
+private fun AppearanceCard() {
+    val activity = LocalActivity.current ?: return
+    val mode = remember { AppAppearance.mode(activity) }
+    val dynamic by AppAppearance.dynamicColors(activity).collectAsState()
+    AppCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(vertical = 8.dp)) {
+            Column(Modifier.selectableGroup()) {
+                listOf(
+                    AppAppearance.Mode.SYSTEM to R.string.theme_system,
+                    AppAppearance.Mode.LIGHT to R.string.theme_light,
+                    AppAppearance.Mode.DARK to R.string.theme_dark,
+                ).forEach { (m, label) ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .selectable(selected = m == mode, role = Role.RadioButton) { if (m != mode) AppAppearance.setMode(activity, m) }
+                            .padding(horizontal = 16.dp, vertical = 4.dp)
+                            .testTag("theme-${m.name.lowercase()}"),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = m == mode, onClick = null)
+                        Text(stringResource(label), Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+            if (AppAppearance.dynamicAvailable) {
+                HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .toggleable(value = dynamic, role = Role.Switch) { AppAppearance.setDynamicColors(activity, it) }
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text(stringResource(R.string.dynamic_colors), style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            stringResource(R.string.dynamic_colors_text),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = dynamic, onCheckedChange = null)
+                }
+            }
+        }
     }
 }
 
