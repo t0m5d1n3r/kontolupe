@@ -4,7 +4,7 @@ Alle nennenswerten Änderungen an Kontolupe. Versionsnummern nach [SemVer](https
 der `versionCode` der App steht in Klammern. Kurzfassungen für F-Droid liegen unter
 `fastlane/metadata/android/<Sprache>/changelogs/<versionCode>.txt`.
 
-## [0.5.0] (5) – unveröffentlicht
+## [0.5.0] (5) – 2026-12-14
 
 Erste öffentliche Version.
 
