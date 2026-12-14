@@ -2,7 +2,16 @@
 
 Kostenlose Open-Source-App für Android, die dein comdirect-Konto und -Depot übersichtlich zeigt: Kontostände, Umsätze, Depot, Budgets, Prognosen, Steuer-Übersicht und Postbox.
 
-> **Status: Etappe 3 (Depot & Steuern), noch nicht mit echtem Konto erprobt.** Einrichtungsassistent, Anmeldung per photoTAN-Push, Konten, Umsätze und Depotbestand; Zugangsdaten im Android Keystore, Schutz vor TAN-Sperre. Bereich **Planung**: Ausgaben und Einnahmen nach Kategorie (mit eigenen Regeln), Monatsbudgets, Abo- und Vertrags-Radar, Kontostand-Prognose und Sparziele. Ohne Einrichtung lässt sich die App mit erfundenen Demo-Daten ansehen.
+> **Status: Etappe 4 (Feinschliff), Depot/Steuern/Postbox noch nicht mit echtem Konto erprobt.** Einrichtungsassistent, Anmeldung per photoTAN-Push, Konten, Umsätze und Depotbestand; Zugangsdaten im Android Keystore, Schutz vor TAN-Sperre. Bereich **Planung**: Ausgaben und Einnahmen nach Kategorie (mit eigenen Regeln), Monatsbudgets, Abo- und Vertrags-Radar, Kontostand-Prognose und Sparziele. Ohne Einrichtung lässt sich die App mit erfundenen Demo-Daten ansehen.
+
+### Neu in Etappe 4
+
+- **Umsätze:** Suche (Name, Verwendungszweck, Betrag, IBAN, Kategorie), Filter nach Zeitraum, Konto, Kategorie und Richtung mit Summenzeile, Detailansicht je Buchung (Mandatsreferenz, Gläubiger-ID usw.) und **Kategorie ändern**: Die App schlägt einen Suchbegriff vor und legt daraus eine eigene Regel an, die auch künftige Umsätze zuordnet.
+- **Export:** angezeigte Umsätze als CSV (Excel) oder PDF, unter „Mehr“ außerdem alle Umsätze und der Depotbestand als CSV – jeweils über das Teilen-Menü.
+- **Übersicht:** die wichtigsten Hinweise aus dem Radar (Preiserhöhungen, Doppelabbuchungen …) direkt auf der Startseite.
+- **Mehr:** Design hell/dunkel/wie das System und Systemfarben (Material You) an/aus, **Hilfe & häufige Fragen** (offline), Über-Seite mit Datenschutz, Haftungsausschluss und Lizenzen.
+- **Einrichtungsassistent** mit eigenen Illustrationen (hell und dunkel, erzeugt von `tools/illustrations.mjs`).
+- **Barrierefreiheit:** Beträge bleiben auch bei 200 % Schrift vollständig lesbar, Überschriften und Zeilen für TalkBack aufbereitet, Kontraste der eigenen Farben automatisch geprüft. Lange Listen (getestet mit 5000 Buchungen) werden im Hintergrund berechnet.
 
 ### Neu in Etappe 3
 
