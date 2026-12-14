@@ -53,6 +53,7 @@ class ComdirectClient(
     private val pollIntervalMs: Long = 2_500,
     private val pushTimeoutMs: Long = 150_000,
     private val throttleMs: Long = 120,
+    private val retryDelayMs: Long = 800,
 ) {
     private class Tokens(val access: String, val refresh: String?, val expiresAt: Long)
 
@@ -189,7 +190,7 @@ class ComdirectClient(
         sleep(throttleMs) // comdirect erlaubt etwa 10 Anfragen pro Sekunde
         val token = validToken()
         val q = if (query.isEmpty()) "" else "?" + query.entries.joinToString("&") { urlEncode(it.key) + "=" + urlEncode(it.value) }
-        val r = raw("GET", API + path + q, token)
+        val r = readOnly { raw("GET", API + path + q, token) }
         if (r.status == 401) {
             tokens = null
             throw BankException.SessionExpired()
@@ -205,7 +206,7 @@ class ComdirectClient(
     suspend fun getBytes(path: String, accept: String, what: BankOperation): ByteArray {
         sleep(throttleMs)
         val token = validToken()
-        val r = raw("GET", API + path, token, extraHeaders = mapOf("Accept" to accept), binary = true)
+        val r = readOnly { raw("GET", API + path, token, extraHeaders = mapOf("Accept" to accept), binary = true) }
         if (r.status == 401) {
             tokens = null
             throw BankException.SessionExpired()
@@ -215,6 +216,19 @@ class ComdirectClient(
     }
 
     // ---------------------------------------------------------------- intern
+
+    /**
+     * Lesender Abruf mit genau einer Wiederholung bei Netzwerkfehlern. Typischer Fall: Während der Freigabe
+     * in der photoTAN-App lag Kontolupe im Hintergrund und Android hat die offene Verbindung gekappt –
+     * der erste Abruf danach scheitert, ein zweiter über eine neue Verbindung klappt. Gilt nur für GET
+     * (ändert nichts bei der Bank); Anmeldung und TAN-Schritte werden weiterhin nie wiederholt.
+     */
+    private suspend fun readOnly(request: suspend () -> HttpResponse): HttpResponse = try {
+        request()
+    } catch (_: BankException.Network) {
+        sleep(retryDelayMs)
+        request()
+    }
 
     private suspend fun validToken(): String {
         val t = tokens ?: throw BankException.NotLoggedIn()

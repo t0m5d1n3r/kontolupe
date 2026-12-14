@@ -1,0 +1,1 @@
+• Behoben: Nach der Freigabe in der photoTAN-App kam manchmal „Keine Verbindung zur comdirect“, obwohl die Anmeldung geklappt hatte.

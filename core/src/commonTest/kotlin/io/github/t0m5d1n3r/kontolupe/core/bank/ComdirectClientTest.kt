@@ -165,6 +165,48 @@ class ComdirectClientTest {
     }
 
     @Test
+    fun dataCallIsRetriedOnceAfterDroppedConnection() = runTest {
+        // Nach der Freigabe in der photoTAN-App ist die alte Verbindung oft gekappt
+        val bank = FakeBank()
+        val client = bank.client()
+        client.login(CREDS)
+        bank.dropNextRequests = 1
+        client.get("/banking/clients/user/v2/accounts/balances", what = BankOperation.ACCOUNTS)
+        assertEquals(2, bank.count("/accounts/balances"))
+        assertTrue(client.isLoggedIn)
+    }
+
+    @Test
+    fun dataCallGivesUpAfterSecondNetworkError() = runTest {
+        val bank = FakeBank()
+        val client = bank.client()
+        client.login(CREDS)
+        bank.dropNextRequests = 2
+        assertFailsWith<BankException.Network> { client.get("/banking/clients/user/v2/accounts/balances", what = BankOperation.ACCOUNTS) }
+        assertEquals(2, bank.count("/accounts/balances"))
+    }
+
+    @Test
+    fun loginStepsAreNeverRetried() = runTest {
+        // Ein Verbindungsfehler beim Anfordern der TAN darf keine zweite Challenge auslösen
+        val bank = FakeBank()
+        var validateCalls = 0
+        val client = ComdirectClient(
+            HttpTransport { req ->
+                if ("/validate" in req.url) {
+                    validateCalls++
+                    throw IllegalStateException("reset")
+                }
+                bank.transport.execute(req)
+            },
+            TanGuard(MemoryGuardStore()), clock = { bank.clock }, sleep = bank.sleep, throttleMs = 0,
+        )
+        assertFailsWith<BankException.Network> { client.login(CREDS) }
+        assertEquals(1, validateCalls)
+        assertFalse(client.isLoggedIn)
+    }
+
+    @Test
     fun logoutRevokesToken() = runTest {
         val bank = FakeBank()
         val client = bank.client()

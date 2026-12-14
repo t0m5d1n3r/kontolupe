@@ -4,6 +4,10 @@ Alle nennenswerten Änderungen an Kontolupe. Versionsnummern nach [SemVer](https
 der `versionCode` der App steht in Klammern. Kurzfassungen für F-Droid liegen unter
 `fastlane/metadata/android/<Sprache>/changelogs/<versionCode>.txt`.
 
+## [0.5.1] (6) – unveröffentlicht
+
+- Behoben: Nach der Freigabe in der photoTAN-App kam manchmal „Keine Verbindung zur comdirect“, obwohl die Anmeldung geklappt hatte. Lesende Abrufe werden nach einem Verbindungsabbruch jetzt einmal wiederholt; Anmeldung und TAN-Schritte weiterhin nie.
+
 ## [0.5.0] (5) – 2026-12-14
 
 Erste öffentliche Version.

@@ -24,8 +24,15 @@ class FakeBank {
 
     val sleep: suspend (Long) -> Unit = { clock += it }
 
+    /** So viele der nächsten Anfragen scheitern mit einem Verbindungsfehler (z. B. gekappte Verbindung nach App-Wechsel). */
+    var dropNextRequests = 0
+
     val transport = HttpTransport { req ->
         requests += req
+        if (dropNextRequests > 0) {
+            dropNextRequests--
+            throw IllegalStateException("connection reset")
+        }
         handle(req)
     }
 

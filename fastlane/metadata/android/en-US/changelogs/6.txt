@@ -1,0 +1,1 @@
+• Fixed: after approving in the photoTAN app, the app sometimes showed “No connection to comdirect” although the login had succeeded.
