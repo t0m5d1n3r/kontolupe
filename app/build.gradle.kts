@@ -3,6 +3,14 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Signierdaten für Releases: Umgebungsvariable hat Vorrang, sonst Gradle-Property gleichen Namens.
+// Nur wenn alle vier gesetzt sind, wird signiert.
+val releaseSigning: Map<String, String>? = listOf(
+    "KONTOLUPE_KEYSTORE", "KONTOLUPE_KEYSTORE_PASSWORD", "KONTOLUPE_KEY_ALIAS", "KONTOLUPE_KEY_PASSWORD",
+).associateWith { name ->
+    providers.environmentVariable(name).orElse(providers.gradleProperty(name)).orNull.orEmpty()
+}.takeIf { values -> values.values.all { it.isNotBlank() } }
+
 android {
     namespace = "io.github.t0m5d1n3r.kontolupe"
     // Compose 1.13 verlangt mindestens Android-API 37.1 zum Kompilieren
@@ -16,8 +24,8 @@ android {
         applicationId = "io.github.t0m5d1n3r.kontolupe"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.4.0"
+        versionCode = 5
+        versionName = "0.5.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -32,6 +40,20 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+        }
+        // Echte Releases: privater Schlüssel, nur aus Umgebungsvariablen oder Gradle-Properties
+        // (z. B. ~/.gradle/gradle.properties), nie aus dem Repo. Fehlt etwas, bleibt das Release-APK
+        // unsigniert – so baut F-Droid (signiert selbst bzw. vergleicht mit dem GitHub-APK).
+        if (releaseSigning != null) {
+            create("release") {
+                storeFile = file(releaseSigning.getValue("KONTOLUPE_KEYSTORE"))
+                storePassword = releaseSigning.getValue("KONTOLUPE_KEYSTORE_PASSWORD")
+                keyAlias = releaseSigning.getValue("KONTOLUPE_KEY_ALIAS")
+                keyPassword = releaseSigning.getValue("KONTOLUPE_KEY_PASSWORD")
+                enableV1Signing = false // minSdk 26: v2/v3 genügen
+                enableV2Signing = true
+                enableV3Signing = true
+            }
         }
     }
 
@@ -49,6 +71,9 @@ android {
             matchingFallbacks += "debug"
         }
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
+            // Reproduzierbar für F-Droid: keine Git-Infos (Commit, Pfade) im APK
+            vcsInfo.include = false
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

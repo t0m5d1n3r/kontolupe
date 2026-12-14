@@ -8,3 +8,12 @@ captures/
 .DS_Store
 *.apk
 *.aab
+
+# Signierschlüssel nie einchecken (Ausnahme: öffentlich bekannter Test-Schlüssel)
+*.jks
+*.keystore
+*.p12
+*.pfx
+!keystore/debug.jks
+keystore.properties
+*.b64
