@@ -223,13 +223,7 @@ class Categorizer(
         val typ = " ${t.typeText} ${t.typeKey} ".lowercase()
         val normH = normHay(hay)
         for (r in rules) {
-            if (r.dir == RuleDirection.IN && outgoing) continue
-            if (r.dir == RuleDirection.OUT && !outgoing) continue
-            for (w in r.words.split(',')) {
-                val m = TYP.matchEntire(w)
-                val found = if (m != null) hit(typ, m.groupValues[1]) else hit(hay, w.trimStart()) || hit(normH, w.trimStart())
-                if (found) return Classification(r.cat, CategorySource.RULE)
-            }
+            if (ruleHits(r, outgoing, hay, typ, normH)) return Classification(r.cat, CategorySource.RULE)
         }
         // eingebautes Händlerverzeichnis (nach den Regeln, vor der Schätzung)
         if (outgoing && (Categories.isCard(typ) || !Categories.looksLikePerson(t.counterparty))) {
@@ -244,8 +238,26 @@ class Categorizer(
     companion object {
         private val TYP = Regex("""^\s*typ:(.+)$""", RegexOption.IGNORE_CASE)
 
+        /** Passt [r] auf einen Umsatz? Gleiche Prüfung wie beim Kategorisieren (Richtung, Suchbegriffe, „typ:“). */
+        private fun ruleHits(r: CategoryRule, outgoing: Boolean, hay: String, typ: String, normH: String): Boolean {
+            if (r.dir == RuleDirection.IN && outgoing) return false
+            if (r.dir == RuleDirection.OUT && !outgoing) return false
+            for (w in r.words.split(',')) {
+                val m = TYP.matchEntire(w)
+                val found = if (m != null) hit(typ, m.groupValues[1]) else hit(hay, w.trimStart()) || hit(normH, w.trimStart())
+                if (found) return true
+            }
+            return false
+        }
+
+        /** Trifft die Regel [r] den Umsatz [t]? (Unabhängig davon, ob eine frühere Regel gewinnen würde.) */
+        fun ruleMatches(r: CategoryRule, t: Transaction): Boolean {
+            val hay = " ${t.counterparty} ${t.purpose} ".lowercase()
+            return ruleHits(r, t.amount.isNegative, hay, " ${t.typeText} ${t.typeKey} ".lowercase(), normHay(hay))
+        }
+
         // Zahlungsdienst-Präfixe („SUMUP *CAFE X“, „SQ *BAR“, „PAYPAL *SHOP“) entfernen, Trennzeichen zu Leerzeichen
-        private val PROCESSORS = jsRegex("""\b(sumup|sum up|sq|square|ztl|zettle|izettle|paypal|pp|lsp|stripe|crv|vr pay|vrpay|payone|adyen|mollie|klarna|google|apple pay|nayax|wpy|wl|ccv|concardis|nexi|unzer|sp|tst|dnh|gpay|amzn mktp)\s*\*\s*""")
+        internal val PROCESSORS =jsRegex("""\b(sumup|sum up|sq|square|ztl|zettle|izettle|paypal|pp|lsp|stripe|crv|vr pay|vrpay|payone|adyen|mollie|klarna|google|apple pay|nayax|wpy|wl|ccv|concardis|nexi|unzer|sp|tst|dnh|gpay|amzn mktp)\s*\*\s*""")
         private val SEPARATORS = Regex("""[._*#/\\|+]+""")
         private val SPACES2 = Regex("""\s{2,}""")
 

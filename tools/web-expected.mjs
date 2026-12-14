@@ -285,6 +285,36 @@ for (const y of [2026, 2025]) {
   out.push(')');
 }
 
+// ---------------- Etappe 4: Suchbegriff für Regeln aus einem Umsatz ----------------
+{
+  out.push('val webKeywords = mapOf(');
+  for (const t of tx) out.push(`    ${kq(t.reference)} to ${kq(S.suggestKeyword(t))},`);
+  out.push(')');
+  const kwCases = [
+    // name, Verwendungszweck, Betrag
+    ['PayPal (Europe) S.a r.l. et Cie, S.C.A.', 'PP.1234.PP . Ihr Einkauf bei Zalando SE, Artikel 4711', -49.9],
+    ['PayPal Europe', 'PP.5678.PP 1004567890123 Musikhaus Thomann Bestellung', -129],
+    ['Klarna Bank AB', 'Zahlung an Otto GmbH & Co KG. Rechnung 123', -80],
+    ['', 'REWE MARKT//BERLIN/DE 2026-11-02T10:12:13 KFN 1 VJ 1234', -23.45],
+    ['VISA Debitkarte', 'SUMUP *CAFE ROSA//HAMBURG/DE Kartenzahlung', -4.5],
+    ['', 'Kartenzahlung girocard 12.11.2026 Edeka Center Nr. 4711 sagt danke', -61.2],
+    ['SQ *BAR CENTRAL', 'Kartenverfügung', -12],
+    ['Stadtwerke Muster GmbH', 'Abschlag Strom Kd-Nr 123456', -79],
+    ['Hausverwaltung Schmidt e.V.', 'Miete', -1200],
+    ['A', 'x', -1],
+    ['Deutsche Telekom AG', 'Rechnung 01/2026', -39.95],
+    ['Max Mustermann', 'Danke fürs Essen', 25],
+    ['DB Vertrieb GmbH', 'Fahrkarte 2026-11-03', -59],
+    ['Amazon EU S.a.r.l.', 'AMZN Mktp DE*AB12CD', -19.99],
+  ];
+  out.push('val webKeywordCases = listOf(');
+  for (const [name, p, amount] of kwCases) {
+    const t = { amount: { value: String(amount) }, [amount < 0 ? 'creditor' : 'remitter']: { holderName: name }, remittanceInfo: p };
+    out.push(`    Triple(${kq(name)}, ${kq(p)}, ${kq(S.suggestKeyword(t))}),`);
+  }
+  out.push(')');
+}
+
 const header = `package io.github.t0m5d1n3r.kontolupe.core.insights
 
 // Erwartungswerte aus der Finance Console (app/public/shared.mjs, insights.mjs, automation.mjs), erzeugt mit
