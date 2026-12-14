@@ -8,7 +8,6 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -80,7 +79,7 @@ class AppFlowTest {
         waitFor("28.500,50", substring = true)
         tab("Umsätze")
         // Die Liste baut nur Sichtbares auf: hinscrollen statt nur suchen
-        compose.onNodeWithTag("tx-list").performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
+        scrollTransactionsTo("Hausverwaltung Schmidt")
         tab("Depot")
         compose.onNodeWithTag("depot-list").performScrollToNode(hasText("iShares Core MSCI World UCITS ETF"))
         tab("Mehr")
@@ -111,7 +110,7 @@ class AppFlowTest {
         compose.onNodeWithText("Mandatsreferenz").assertExists()
         compose.onNodeWithTag("tx-change-category").performClick()
         waitFor("Der Suchbegriff passt auf", substring = true)
-        compose.onNode(hasSetTextAction() and hasText("Kategorie", substring = true)).performTextReplacement("Testkategorie")
+        compose.onNodeWithTag("tx-assign-category").performTextReplacement("Testkategorie")
         compose.onNodeWithTag("tx-assign-save").performSemanticsAction(SemanticsActions.OnClick)
         // Die Liste zeigt die neue Kategorie; die Export-Auswahl lässt sich öffnen und abbrechen
         waitFor("Testkategorie", substring = true)
@@ -119,7 +118,7 @@ class AppFlowTest {
         waitFor("Umsätze exportieren")
         click("Abbrechen")
         compose.onNodeWithTag("tx-search").performTextReplacement("")
-        compose.onNodeWithTag("tx-list").performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
+        scrollTransactionsTo("Hausverwaltung Schmidt")
     }
 
     @Test
@@ -134,7 +133,7 @@ class AppFlowTest {
         // Handy-Taste: zurück zu den Umsätzen statt raus aus der App
         device.pressBack()
         compose.waitUntil(5_000) { compose.onAllNodesWithTag("depot-list").fetchSemanticsNodes().isEmpty() }
-        compose.onNodeWithTag("tx-list").performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
+        scrollTransactionsTo("Hausverwaltung Schmidt")
         // Pfeil oben: zurück zur Übersicht, danach kein Pfeil mehr
         compose.onNodeWithTag("nav-back").performClick()
         waitFor("28.500,50", substring = true)
@@ -166,7 +165,7 @@ class AppFlowTest {
         val chip = hasContentDescription("Alle Umsätze anzeigen", substring = true)
         compose.waitUntil(10_000) { compose.onAllNodes(chip).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(chip).performClick()
-        compose.onNodeWithTag("tx-list").performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
+        scrollTransactionsTo("Hausverwaltung Schmidt")
         tab("Planung")
         tab("Ziele")
         waitFor("Urlaub")
@@ -414,6 +413,26 @@ class AppFlowTest {
     }
 
     /** Scrollt hin, falls das Element in einem scrollbaren Bereich liegt. */
+    /**
+     * Umsatzliste bis zu einer Buchung scrollen. Kategorien und Filter rechnet die App im Hintergrund;
+     * bis dahin zeigt sie einen Ladehinweis. Deshalb erst auf Buchungszeilen warten und das Scrollen
+     * wiederholen, falls die Liste nach einer Filteränderung noch den vorigen Stand zeigt.
+     */
+    private fun scrollTransactionsTo(text: String) {
+        compose.waitUntil(15_000) {
+            compose.onAllNodesWithTag("tx-loading").fetchSemanticsNodes().isEmpty() &&
+                compose.onAllNodesWithTag("tx-row").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.waitUntil(15_000) {
+            try {
+                compose.onNodeWithTag("tx-list").performScrollToNode(hasText(text, substring = true))
+                true
+            } catch (_: AssertionError) {
+                false
+            }
+        }
+    }
+
     private fun scrollIfPossible(node: androidx.compose.ui.test.SemanticsNodeInteraction) {
         try {
             node.performScrollTo()

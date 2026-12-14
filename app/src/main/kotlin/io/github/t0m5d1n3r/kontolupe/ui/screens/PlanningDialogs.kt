@@ -97,7 +97,7 @@ private fun positive(text: String): Money? = parseAmount(text)?.takeIf { it.cent
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun CategoryField(options: List<String>, selected: String, onSelect: (String) -> Unit, editable: Boolean) {
+internal fun CategoryField(options: List<String>, selected: String, onSelect: (String) -> Unit, editable: Boolean, modifier: Modifier = Modifier) {
     var expanded by remember { mutableStateOf(false) }
     val labels = options.map { it to categoryLabel(it) }
     val selectedLabel = labels.firstOrNull { it.first == selected }?.second ?: selected
@@ -112,7 +112,7 @@ internal fun CategoryField(options: List<String>, selected: String, onSelect: (S
             singleLine = true,
             label = { Text(stringResource(R.string.rule_category)) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+            modifier = modifier.fillMaxWidth().padding(vertical = 4.dp)
                 .menuAnchor(if (editable) ExposedDropdownMenuAnchorType.PrimaryEditable else ExposedDropdownMenuAnchorType.PrimaryNotEditable),
         )
         if (shown.isNotEmpty()) {

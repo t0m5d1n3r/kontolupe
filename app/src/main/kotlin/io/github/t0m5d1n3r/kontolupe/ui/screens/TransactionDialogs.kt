@@ -133,7 +133,7 @@ internal fun AssignCategoryDialog(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Hint(stringResource(R.string.tx_assign_text))
-                CategoryField(known, cat, { cat = it }, editable = true)
+                CategoryField(known, cat, { cat = it }, editable = true, modifier = Modifier.testTag("tx-assign-category"))
                 OutlinedTextField(
                     value = word,
                     onValueChange = { word = it },

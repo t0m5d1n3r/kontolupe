@@ -221,7 +221,8 @@ fun TransactionsScreen(
         }
         val rows = result?.second
         if (rows == null) {
-            item(key = "loading") { Hint(stringResource(R.string.planning_loading)) }
+            // Bis Kategorien und Filter berechnet sind (Hintergrund), steht hier ein Ladehinweis
+            item(key = "loading") { Hint(stringResource(R.string.planning_loading), Modifier.testTag("tx-loading")) }
         } else {
             items(rows, key = { it.key }, contentType = { if (it is MonthHeader) 0 else 1 }) { row ->
                 when (row) {
@@ -235,7 +236,7 @@ fun TransactionsScreen(
                     is TxItem -> Column {
                         TransactionRow(
                             row.entry.tx,
-                            Modifier.clickable { selected = row.entry },
+                            Modifier.clickable { selected = row.entry }.testTag("tx-row"),
                             category = labels[row.entry.category] ?: row.entry.category,
                         )
                         HorizontalDivider()
