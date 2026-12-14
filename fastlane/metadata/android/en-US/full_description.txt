@@ -1,0 +1,41 @@
+Kontolupe shows your comdirect (Germany) current account, savings and securities portfolio clearly on your phone – free, without ads and without tracking.
+
+<b>Taxes and categories</b>
+<ul>
+<li><b>Tax overview:</b> payments grouped by German tax areas (e.g. childcare, donations, tradespeople) with the matching tax form section and totals, a receipt checklist based on your profile, capital income and exemption order</li>
+<li><b>Tax package:</b> ZIP with a PDF summary, CSV and the tax-relevant Postbox documents – for yourself or your tax advisor</li>
+<li><b>Categories:</b> income and spending are assigned automatically; create your own rules straight from a transaction</li>
+</ul>
+
+<b>Planning</b>
+<ul>
+<li>Monthly budgets per category</li>
+<li>Subscription and contract radar: price increases, duplicate debits, new subscriptions</li>
+<li>Balance forecast and savings goals</li>
+</ul>
+
+<b>Transactions, portfolio and Postbox</b>
+<ul>
+<li>Search and filter transactions, details for every booking, export as CSV or PDF</li>
+<li>Portfolio: profit/loss per position, dividend and interest calendar, estimated advance lump sum (Vorabpauschale), costs and allocation by type, region and sector</li>
+<li>Postbox: search, view and share bank documents</li>
+</ul>
+
+<b>Security</b>
+<ul>
+<li><b>Read-only:</b> Kontolupe cannot transfer money or trade securities.</li>
+<li><b>Your data stays on your phone:</b> stored encrypted, keys in the Android Keystore. The app only talks to the bank, never to a server of the developer.</li>
+<li><b>Approve as usual</b> with a push notification in the photoTAN app.</li>
+<li><b>TAN lockout protection:</b> the app requests TANs sparingly and stops in time before the bank could block your access.</li>
+<li>No Google services, no analytics, no ads. Data is excluded from Android backups.</li>
+</ul>
+
+<b>Requirements</b>
+A comdirect account with the free developer access to its REST API (client ID and client secret from online banking). A setup wizard in the app guides you step by step.
+
+Without setup you can explore everything in <b>demo mode</b> with made-up sample data.
+
+<b>Notes</b>
+Kontolupe is an unofficial app and is not affiliated with comdirect bank AG or Commerzbank AG. It depends on the bank's API, a non-free network service (hence the F-Droid anti-feature "NonFreeNet"). All calculations without guarantee; no tax or investment advice. The app is available in 12 languages.
+
+Source code (MIT license): https://github.com/t0m5d1n3r/kontolupe

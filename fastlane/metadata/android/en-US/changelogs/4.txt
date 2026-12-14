@@ -1,0 +1,6 @@
+• Transactions: search, filters with totals, details per booking, change category (creates your own rule)
+• Export as CSV or PDF
+• Radar hints on the overview
+• Light/dark/system theme and system colours
+• Help & FAQ, About page with privacy, disclaimer and licences
+• Better accessibility with large fonts and TalkBack

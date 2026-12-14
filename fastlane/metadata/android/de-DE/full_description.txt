@@ -1,0 +1,41 @@
+Kontolupe zeigt dir dein comdirect-Girokonto, Tagesgeld und Depot übersichtlich auf dem Handy – kostenlos, ohne Werbung und ohne Tracking.
+
+<b>Steuern und Kategorien</b>
+<ul>
+<li><b>Steuer-Übersicht:</b> Zahlungen nach steuerlichen Bereichen (z. B. Kinderbetreuung, Spenden, Handwerker) mit passender Anlage und Summe, Beleg-Checkliste mit Profil, Kapitalerträge und Freistellungsauftrag</li>
+<li><b>Steuer-Paket:</b> ZIP mit PDF-Übersicht, CSV und den steuerrelevanten Postbox-Dokumenten – zum Weitergeben an dich selbst oder deine Steuerberatung</li>
+<li><b>Kategorien:</b> Einnahmen und Ausgaben werden automatisch zugeordnet; eigene Regeln legst du direkt aus einer Buchung heraus an</li>
+</ul>
+
+<b>Planung</b>
+<ul>
+<li>Monatsbudgets je Kategorie</li>
+<li>Abo- und Vertrags-Radar: Preiserhöhungen, Doppelabbuchungen, neue Abos</li>
+<li>Kontostand-Prognose und Sparziele</li>
+</ul>
+
+<b>Umsätze, Depot und Postbox</b>
+<ul>
+<li>Umsätze durchsuchen und filtern, Details je Buchung, Export als CSV oder PDF</li>
+<li>Depot: Gewinn/Verlust je Position, Dividenden- und Zinskalender, geschätzte Vorabpauschale, Kosten und Aufteilung nach Art, Region und Branche</li>
+<li>Postbox: Dokumente durchsuchen, ansehen und teilen</li>
+</ul>
+
+<b>Sicherheit</b>
+<ul>
+<li><b>Nur lesen:</b> Kontolupe kann kein Geld überweisen und keine Wertpapiere handeln.</li>
+<li><b>Deine Daten bleiben auf deinem Handy:</b> verschlüsselt gespeichert, Schlüssel im Android Keystore. Die App spricht nur mit der Bank, nie mit einem Server des Entwicklers.</li>
+<li><b>Freigabe wie gewohnt</b> per Push in der photoTAN-App.</li>
+<li><b>TAN-Sperrschutz:</b> Die App fordert TANs sparsam an und hört rechtzeitig auf, bevor die Bank den Zugang sperren könnte.</li>
+<li>Keine Google-Dienste, keine Analyse, keine Werbung. Daten sind von Android-Sicherungen ausgeschlossen.</li>
+</ul>
+
+<b>Voraussetzung</b>
+Ein comdirect-Konto mit dem kostenlosen Entwicklerzugang zur REST-Schnittstelle (Client-ID und Client-Secret aus dem Online-Banking). Ein Assistent in der App führt dich Schritt für Schritt durch die Einrichtung.
+
+Ohne Einrichtung kannst du dir alles im <b>Demo-Modus</b> mit erfundenen Beispieldaten ansehen.
+
+<b>Hinweise</b>
+Kontolupe ist eine inoffizielle App und steht in keiner Verbindung zur comdirect bank AG oder Commerzbank AG. Die App braucht dafür die Programmierschnittstelle der Bank, einen nicht freien Netzwerkdienst (daher der F-Droid-Hinweis „NonFreeNet“). Alle Berechnungen ohne Gewähr, keine Steuer- oder Anlageberatung.
+
+Quelltext (MIT-Lizenz): https://github.com/t0m5d1n3r/kontolupe

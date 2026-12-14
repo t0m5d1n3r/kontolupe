@@ -1,0 +1,39 @@
+# Entwurf für fdroiddata (metadata/io.github.t0m5d1n3r.kontolupe.yml) – siehe fdroid/README.md.
+# Vor dem Merge Request: ALLOWED_SIGNING_KEY durch den SHA-256 des Release-Zertifikats ersetzen
+# und `commit:` auf den vollen Commit-Hash des Tags v0.5.0 setzen. Diese Kommentare entfernen.
+Categories:
+  - Money
+License: MIT
+AuthorName: t0m5d1n3r
+AuthorEmail: kontolupe@2csystems.de
+SourceCode: https://github.com/t0m5d1n3r/kontolupe
+IssueTracker: https://github.com/t0m5d1n3r/kontolupe/issues
+Changelog: https://github.com/t0m5d1n3r/kontolupe/blob/HEAD/CHANGELOG.md
+
+AutoName: Kontolupe
+
+RepoType: git
+Repo: https://github.com/t0m5d1n3r/kontolupe.git
+# Reproduzierbarer Build: F-Droid baut selbst, vergleicht mit dem GitHub-APK und veröffentlicht
+# bei Gleichheit das vom Entwickler signierte APK (gleiche Signatur wie auf GitHub).
+Binaries: https://github.com/t0m5d1n3r/kontolupe/releases/download/v%v/kontolupe-%v.apk
+
+Builds:
+  - versionName: 0.5.0
+    versionCode: 5
+    commit: v0.5.0
+    subdir: app
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: ALLOWED_SIGNING_KEY
+
+AntiFeatures:
+  NonFreeNet:
+    en-US: Depends on the comdirect REST API, a proprietary banking service.
+    de: Benötigt die comdirect REST-Schnittstelle, einen proprietären Dienst der Bank.
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.5.0
+CurrentVersionCode: 5

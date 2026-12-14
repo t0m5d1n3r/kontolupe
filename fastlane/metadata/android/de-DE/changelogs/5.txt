@@ -1,0 +1,4 @@
+Erste öffentliche Version.
+• Signierte APKs auf GitHub mit SHA-256-Prüfsumme, Vorbereitung für F-Droid
+• Datenschutzerklärung und Haftungsausschluss
+• Reproduzierbarer Build ohne Git- und Abhängigkeits-Metadaten im APK

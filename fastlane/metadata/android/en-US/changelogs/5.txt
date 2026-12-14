@@ -1,0 +1,4 @@
+First public release.
+• Signed APKs on GitHub with SHA-256 checksum, prepared for F-Droid
+• Privacy policy and disclaimer
+• Reproducible build without Git or dependency metadata in the APK

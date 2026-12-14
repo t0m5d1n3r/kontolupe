@@ -1,0 +1,6 @@
+• Umsätze: Suche, Filter mit Summenzeile, Details je Buchung, Kategorie ändern (legt eine eigene Regel an)
+• Export als CSV oder PDF
+• Radar-Hinweise auf der Übersicht
+• Design hell/dunkel/System und Systemfarben
+• Hilfe & häufige Fragen, Über-Seite mit Datenschutz, Haftungsausschluss und Lizenzen
+• Bessere Barrierefreiheit bei großer Schrift und mit TalkBack
