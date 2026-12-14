@@ -106,6 +106,9 @@ class StoreScreenshots {
         tab(res.getString(R.string.tab_more))
         compose.onNodeWithTag("open-tax").performSemanticsAction(SemanticsActions.OnClick)
         waitForTag("tax-list")
+        // Die Steuer-Auswertung läuft im Hintergrund: warten, bis der Ladehinweis weg ist
+        val loading = hasText(res.getString(R.string.planning_loading)) and hasAnyAncestor(hasTestTag("tax-list"))
+        compose.waitUntil(20_000) { compose.onAllNodes(loading).fetchSemanticsNodes().isEmpty() }
         shoot(dir, "5_tax")
 
         compose.onNodeWithTag("nav-back").performClick()
