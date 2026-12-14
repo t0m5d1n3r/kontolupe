@@ -472,6 +472,8 @@ class AppFlowTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val keyguard = context.getSystemService(android.app.KeyguardManager::class.java)
         device.wakeUp()
+        // Systemhinweise des Emulators (z. B. „System UI reagiert nicht“) würden Zurück-Taste und PIN-Abfrage verdecken
+        device.executeShellCommand("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS")
         repeat(3) {
             if (!keyguard.isKeyguardLocked) return
             device.executeShellCommand("wm dismiss-keyguard")
