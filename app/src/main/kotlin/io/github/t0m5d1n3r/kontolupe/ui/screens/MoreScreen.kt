@@ -1,5 +1,16 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package io.github.t0m5d1n3r.kontolupe.ui.screens
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import io.github.t0m5d1n3r.kontolupe.data.ExportFormat
+import io.github.t0m5d1n3r.kontolupe.data.SharedFiles
+import kotlinx.coroutines.launch
+import java.io.File
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,11 +52,19 @@ fun MoreScreen(
     onEndDemo: () -> Unit,
     onOpenTax: () -> Unit,
     onOpenPostbox: () -> Unit,
+    onExportTransactions: suspend (ExportFormat) -> File?,
+    onExportPositions: suspend () -> File?,
     modifier: Modifier = Modifier,
 ) {
     var confirmReset by remember { mutableStateOf(false) }
     var confirmWipe by remember { mutableStateOf(false) }
     val fmt = rememberFmt()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val shareTitle = stringResource(R.string.action_share)
+    fun share(mime: String, make: suspend () -> File?) {
+        scope.launch { make()?.let { SharedFiles.share(context, it, mime, shareTitle) } }
+    }
 
     Column(modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
         SectionTitle(stringResource(R.string.more_tax))
@@ -55,6 +74,27 @@ fun MoreScreen(
         SectionTitle(stringResource(R.string.more_postbox))
         InfoCard(stringResource(R.string.more_postbox_text)) {
             OutlinedButton(onClick = onOpenPostbox, Modifier.testTag("open-postbox")) { Text(stringResource(R.string.action_open)) }
+        }
+
+        SectionTitle(stringResource(R.string.more_export))
+        val snapshot = state.snapshot
+        val canExport = snapshot != null && !state.busy
+        InfoCard(stringResource(R.string.more_export_text)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = { share(ExportFormat.CSV.mime) { onExportTransactions(ExportFormat.CSV) } },
+                    enabled = canExport && snapshot.transactions.isNotEmpty(),
+                    modifier = Modifier.testTag("export-tx-csv"),
+                ) { Text(stringResource(R.string.export_tx_csv)) }
+                OutlinedButton(
+                    onClick = { share(ExportFormat.PDF.mime) { onExportTransactions(ExportFormat.PDF) } },
+                    enabled = canExport && snapshot.transactions.isNotEmpty(),
+                ) { Text(stringResource(R.string.export_tx_pdf)) }
+                OutlinedButton(
+                    onClick = { share(ExportFormat.CSV.mime, onExportPositions) },
+                    enabled = canExport && snapshot.positions.isNotEmpty(),
+                ) { Text(stringResource(R.string.export_positions_csv)) }
+            }
         }
 
         if (state.demo) {

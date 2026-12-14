@@ -1,8 +1,9 @@
 package io.github.t0m5d1n3r.kontolupe.ui
 
+import android.content.res.Resources
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalResources
 import io.github.t0m5d1n3r.kontolupe.R
 import io.github.t0m5d1n3r.kontolupe.core.insights.Categories
 import io.github.t0m5d1n3r.kontolupe.core.insights.Interval
@@ -66,14 +67,17 @@ private val CATEGORY_NAMES: Map<String, Int> = mapOf(
 
 /** Anzeigename einer Kategorie, z. B. „Sonstige Ausgaben · Kartenzahlung“ → „Other expenses · Card payment“. */
 @Composable
-fun categoryLabel(cat: String): String {
+fun categoryLabel(cat: String): String = LocalResources.current.categoryLabel(cat)
+
+/** Wie [categoryLabel], außerhalb der Oberfläche (Export, Vorberechnung im Hintergrund). */
+fun Resources.categoryLabel(cat: String): String {
     val parts = cat.split(Categories.KIND_SEPARATOR)
     val base = CATEGORY_NAMES[parts[0]]
     if (parts.size == 2 && base != null) {
         val kind = CATEGORY_NAMES[parts[1]]
-        if (kind != null) return stringResource(base) + Categories.KIND_SEPARATOR + stringResource(kind)
+        if (kind != null) return getString(base) + Categories.KIND_SEPARATOR + getString(kind)
     }
-    return CATEGORY_NAMES[cat]?.let { stringResource(it) } ?: cat
+    return CATEGORY_NAMES[cat]?.let { getString(it) } ?: cat
 }
 
 @StringRes

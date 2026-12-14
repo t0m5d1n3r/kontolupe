@@ -8,7 +8,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -20,6 +20,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -79,12 +80,46 @@ class AppFlowTest {
         waitFor("28.500,50", substring = true)
         tab("Umsätze")
         // Die Liste baut nur Sichtbares auf: hinscrollen statt nur suchen
-        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
+        compose.onNodeWithTag("tx-list").performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
         tab("Depot")
         compose.onNodeWithTag("depot-list").performScrollToNode(hasText("iShares Core MSCI World UCITS ETF"))
         tab("Mehr")
         click("Demo beenden")
         compose.onNodeWithText("Willkommen bei Kontolupe").assertExists()
+    }
+
+    @Test
+    fun demoTransactionsSearchFilterDetailAndCategoryRule() {
+        click("Erst einmal mit Beispieldaten ansehen")
+        waitFor("28.500,50", substring = true)
+        tab("Umsätze")
+        waitFor("Umsätze · Eingänge", substring = true)
+        // Zeitraum über die Auswahlliste, danach „Filter aufheben“
+        compose.onNodeWithTag("tx-period").performClick()
+        click("Letzte 30 Tage")
+        waitFor("Filter aufheben")
+        click("Filter aufheben")
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Filter aufheben")).fetchSemanticsNodes().isEmpty() }
+        // Suche: nur noch Netflix
+        compose.onNodeWithTag("tx-search").performTextInput("netflix")
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Hausverwaltung Schmidt", substring = true)).fetchSemanticsNodes().isEmpty() }
+        val netflix = hasText("Netflix International", substring = true) and hasClickAction()
+        compose.waitUntil(10_000) { compose.onAllNodes(netflix).fetchSemanticsNodes().isNotEmpty() }
+        // Details und „Kategorie ändern“ (legt eine eigene Regel an)
+        compose.onAllNodes(netflix)[0].performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("tx-detail").assertExists()
+        compose.onNodeWithText("Mandatsreferenz").assertExists()
+        compose.onNodeWithTag("tx-change-category").performClick()
+        waitFor("Der Suchbegriff passt auf", substring = true)
+        compose.onNode(hasSetTextAction() and hasText("Kategorie", substring = true)).performTextReplacement("Testkategorie")
+        compose.onNodeWithTag("tx-assign-save").performSemanticsAction(SemanticsActions.OnClick)
+        // Die Liste zeigt die neue Kategorie; die Export-Auswahl lässt sich öffnen und abbrechen
+        waitFor("Testkategorie", substring = true)
+        compose.onNodeWithTag("tx-export").performClick()
+        waitFor("Umsätze exportieren")
+        click("Abbrechen")
+        compose.onNodeWithTag("tx-search").performTextReplacement("")
+        compose.onNodeWithTag("tx-list").performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
     }
 
     @Test
@@ -99,7 +134,7 @@ class AppFlowTest {
         // Handy-Taste: zurück zu den Umsätzen statt raus aus der App
         device.pressBack()
         compose.waitUntil(5_000) { compose.onAllNodesWithTag("depot-list").fetchSemanticsNodes().isEmpty() }
-        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
+        compose.onNodeWithTag("tx-list").performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
         // Pfeil oben: zurück zur Übersicht, danach kein Pfeil mehr
         compose.onNodeWithTag("nav-back").performClick()
         waitFor("28.500,50", substring = true)
@@ -131,7 +166,7 @@ class AppFlowTest {
         val chip = hasContentDescription("Alle Umsätze anzeigen", substring = true)
         compose.waitUntil(10_000) { compose.onAllNodes(chip).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(chip).performClick()
-        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
+        compose.onNodeWithTag("tx-list").performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
         tab("Planung")
         tab("Ziele")
         waitFor("Urlaub")

@@ -13,6 +13,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -57,19 +59,28 @@ fun AppCard(modifier: Modifier = Modifier, content: @Composable androidx.compose
 fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        modifier = modifier.padding(top = 20.dp, bottom = 8.dp),
+        // Überschrift für Bildschirmleser (TalkBack springt von Überschrift zu Überschrift)
+        modifier = modifier.padding(top = 20.dp, bottom = 8.dp).semantics { heading() },
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.SemiBold,
     )
 }
 
+/**
+ * Eine Buchung: Gegenpartei, darunter Datum und Verwendungszweck (oder mit [category] die Kategorie).
+ * Für Bildschirmleser eine Einheit.
+ */
 @Composable
-fun TransactionRow(tx: Transaction, modifier: Modifier = Modifier) {
-    Row(modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+fun TransactionRow(tx: Transaction, modifier: Modifier = Modifier, category: String? = null) {
+    Row(modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
             val fallback = stringResource(R.string.transaction_fallback)
             val title = tx.counterparty.ifBlank { tx.purpose.ifBlank { fallback } }
-            val detail = if (tx.counterparty.isBlank()) "" else " · ${tx.purpose}"
+            val detail = when {
+                category != null -> " · $category"
+                tx.counterparty.isBlank() -> ""
+                else -> " · ${tx.purpose}"
+            }
             Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 (if (tx.pending) stringResource(R.string.transaction_pending) else rememberFmt().date(tx.bookingDate)) + detail,

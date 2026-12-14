@@ -58,11 +58,12 @@ fun totals(txs: List<Transaction>): TxTotals {
  * Buchungen schnell bleibt. Einmal je Datenstand und Regeln im Hintergrund erstellen.
  */
 class TxIndex(transactions: List<Transaction>, val categorizer: Categorizer) {
-    class Entry(val tx: Transaction, val category: String, val source: CategorySource, internal val text: String)
+    /** [position]: Stelle in der Liste aller Umsätze; eindeutig und stabil je Datenstand (Schlüssel für Listen). */
+    class Entry(val tx: Transaction, val category: String, val source: CategorySource, val position: Int, internal val text: String)
 
-    val entries: List<Entry> = transactions.map { t ->
+    val entries: List<Entry> = transactions.mapIndexed { i, t ->
         val c = categorizer.classify(t)
-        Entry(t, c.cat, c.source, searchText(t, c.cat))
+        Entry(t, c.cat, c.source, i, searchText(t, c.cat))
     }
 
     /** Vorkommende Kategorien mit Anzahl, häufigste zuerst. */

@@ -25,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -133,6 +134,8 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
     BackHandler(enabled = canGoBack) { back() }
     val snapshot = state.snapshot ?: EMPTY
     val today = remember { vm.today() }
+    val resources = LocalResources.current
+    val allLabel = stringResource(R.string.period_all)
 
     Scaffold(
         topBar = {
@@ -175,7 +178,14 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                 modifier = modifier,
                 header = { StatusCard(state, onConnect = vm::connect, onRefresh = vm::refresh) },
             )
-            Tab.TRANSACTIONS -> TransactionsScreen(snapshot.transactions, modifier, txFilter, onClearFilter = { txFilter = null })
+            Tab.TRANSACTIONS -> TransactionsScreen(
+                snapshot, state.planning, today,
+                onChange = vm::updatePlanning,
+                onExport = { entries, format, description -> vm.transactionsFile(entries, format, description, resources) },
+                modifier = modifier,
+                filter = txFilter,
+                onClearFilter = { txFilter = null },
+            )
             Tab.PLANNING -> PlanningScreen(
                 snapshot, state.planning, today,
                 onChange = vm::updatePlanning,
@@ -196,6 +206,8 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                     onEndDemo = vm::endDemo,
                     onOpenTax = { go(Tab.MORE, MorePage.TAX) },
                     onOpenPostbox = { go(Tab.MORE, MorePage.POSTBOX) },
+                    onExportTransactions = { format -> vm.transactionsFile(null, format, allLabel, resources) },
+                    onExportPositions = vm::positionsFile,
                     modifier = modifier,
                 )
             }

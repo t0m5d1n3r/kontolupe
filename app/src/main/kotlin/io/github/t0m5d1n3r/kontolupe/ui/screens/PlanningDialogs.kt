@@ -97,7 +97,7 @@ private fun positive(text: String): Money? = parseAmount(text)?.takeIf { it.cent
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun CategoryField(options: List<String>, selected: String, onSelect: (String) -> Unit, editable: Boolean) {
+internal fun CategoryField(options: List<String>, selected: String, onSelect: (String) -> Unit, editable: Boolean) {
     var expanded by remember { mutableStateOf(false) }
     val labels = options.map { it to categoryLabel(it) }
     val selectedLabel = labels.firstOrNull { it.first == selected }?.second ?: selected

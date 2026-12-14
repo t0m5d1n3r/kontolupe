@@ -17,20 +17,26 @@ import io.github.t0m5d1n3r.kontolupe.core.bank.PostboxFetcher
 import io.github.t0m5d1n3r.kontolupe.core.bank.SnapshotFetcher
 import io.github.t0m5d1n3r.kontolupe.core.bank.TanGuard
 import io.github.t0m5d1n3r.kontolupe.core.demo.DemoData
+import io.github.t0m5d1n3r.kontolupe.core.insights.Categorizer
 import io.github.t0m5d1n3r.kontolupe.core.insights.Goal
 import io.github.t0m5d1n3r.kontolupe.core.insights.PlanningSettings
 import io.github.t0m5d1n3r.kontolupe.core.insights.TaxReport
+import io.github.t0m5d1n3r.kontolupe.core.insights.TxIndex
 import io.github.t0m5d1n3r.kontolupe.core.insights.docFileName
+import io.github.t0m5d1n3r.kontolupe.core.insights.positionsCsv
 import io.github.t0m5d1n3r.kontolupe.core.insights.taxDocuments
+import io.github.t0m5d1n3r.kontolupe.core.insights.transactionsCsv
 import io.github.t0m5d1n3r.kontolupe.core.model.Money
 import io.github.t0m5d1n3r.kontolupe.core.model.PostboxDocument
 import io.github.t0m5d1n3r.kontolupe.core.model.Snapshot
 import io.github.t0m5d1n3r.kontolupe.core.storage.PlanningCodec
 import io.github.t0m5d1n3r.kontolupe.core.storage.SnapshotCodec
 import io.github.t0m5d1n3r.kontolupe.data.DemoDocuments
+import io.github.t0m5d1n3r.kontolupe.data.ExportFormat
 import io.github.t0m5d1n3r.kontolupe.data.PrefsGuardStore
 import io.github.t0m5d1n3r.kontolupe.data.SharedFiles
 import io.github.t0m5d1n3r.kontolupe.data.TaxPack
+import io.github.t0m5d1n3r.kontolupe.data.TransactionsPdf
 import io.github.t0m5d1n3r.kontolupe.data.Vault
 import io.github.t0m5d1n3r.kontolupe.ui.UiText
 import io.github.t0m5d1n3r.kontolupe.ui.toUiText
@@ -389,6 +395,34 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val settings = _state.value.planning
         val csv = withContext(Dispatchers.Default) { TaxReport(snapshot, settings, year).csv() }
         withContext(Dispatchers.IO) { SharedFiles.write(getApplication(), TaxPack(res).csvName(year), csv.encodeToByteArray()) }
+    }
+
+    /**
+     * Umsätze als CSV (Excel) oder PDF zum Teilen. [entries]: die angezeigte Auswahl, null = alle geladenen Umsätze.
+     * [description] beschreibt die Auswahl im PDF.
+     */
+    suspend fun transactionsFile(entries: List<TxIndex.Entry>?, format: ExportFormat, description: String, res: Resources): File? = busy {
+        val snapshot = _state.value.snapshot ?: return@busy null
+        val settings = _state.value.planning
+        val today = today()
+        val bytes = withContext(Dispatchers.Default) {
+            val list = entries ?: TxIndex(snapshot.transactions, Categorizer(settings.effectiveRules, snapshot.accounts.map { it.iban })).entries
+            when (format) {
+                ExportFormat.CSV -> {
+                    val cats = list.associate { it.tx to it.category }
+                    transactionsCsv(list.map { it.tx }, snapshot.accounts) { cats[it].orEmpty() }.encodeToByteArray()
+                }
+                ExportFormat.PDF -> TransactionsPdf(res).build(list, snapshot.accounts, description, today)
+            }
+        }
+        withContext(Dispatchers.IO) { SharedFiles.write(getApplication(), TransactionsPdf(res).fileName(today, format), bytes) }
+    }
+
+    /** Depotbestand als CSV (Excel). */
+    suspend fun positionsFile(): File? = busy {
+        val snapshot = _state.value.snapshot ?: return@busy null
+        val csv = withContext(Dispatchers.Default) { positionsCsv(snapshot.positions) }
+        withContext(Dispatchers.IO) { SharedFiles.write(getApplication(), "Depotbestand_${today()}.csv", csv.encodeToByteArray()) }
     }
 
     /**

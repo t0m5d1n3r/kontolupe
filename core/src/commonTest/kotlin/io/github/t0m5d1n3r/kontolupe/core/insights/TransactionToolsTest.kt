@@ -193,7 +193,7 @@ class TransactionToolsTest {
         }
         val planning = measureTime {
             val r = PlanningReport(io.github.t0m5d1n3r.kontolupe.core.model.Snapshot(WebDemoData.accounts(), emptyList(), many), PlanningSettings(), today)
-            r.radar.size + r.budgets.size + r.forecast.points.size
+            check(r.radar.size + r.budgets.size + r.forecast.points.size >= 0)
         }
         println("5000 Buchungen: Index $build, 20 Suchen $search ($hits Treffer), Planung $planning")
         assertEquals(5000, index.entries.size)
