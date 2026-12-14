@@ -14,9 +14,9 @@ Repo: https://github.com/t0m5d1n3r/kontolupe.git
 Binaries: https://github.com/t0m5d1n3r/kontolupe/releases/download/v%v/kontolupe-%v.apk
 
 Builds:
-  - versionName: 0.5.0
-    versionCode: 5
-    commit: 573fba034fe16636c598c98aa3be590239f6a480
+  - versionName: 0.5.1
+    versionCode: 6
+    commit: 940139defa807591141b9d364c866f0aba1d9f22
     subdir: app
     gradle:
       - yes
@@ -30,5 +30,5 @@ AntiFeatures:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.5.0
-CurrentVersionCode: 5
+CurrentVersion: 0.5.1
+CurrentVersionCode: 6
