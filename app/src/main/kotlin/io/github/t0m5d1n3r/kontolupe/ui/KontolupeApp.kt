@@ -17,11 +17,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -100,7 +104,33 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
     var txFilter by remember { mutableStateOf<TxFilter?>(null) }
     var page by rememberSaveable { mutableStateOf<MorePage?>(null) }
     val subPage = page.takeIf { tab == Tab.MORE }
-    BackHandler(enabled = subPage != null) { page = null }
+    // Verlauf für „Zurück“ (Handy-Taste und Pfeil oben): zuletzt besuchte Reiter/Unterseiten als "TAB" bzw. "TAB:PAGE"
+    val history = rememberSaveable(saver = listSaver(save = { it.toList() }, restore = { it.toMutableStateList() })) {
+        mutableStateListOf<String>()
+    }
+    fun key(t: Tab, p: MorePage?) = if (t == Tab.MORE && p != null) "${t.name}:${p.name}" else t.name
+    fun go(t: Tab, p: MorePage? = null, filter: TxFilter? = null) {
+        val from = key(tab, subPage)
+        if (from != key(t, p)) {
+            history.add(from)
+            if (history.size > 30) history.removeAt(0)
+        }
+        tab = t; page = p; txFilter = filter
+    }
+    val canGoBack = history.isNotEmpty() || tab != Tab.OVERVIEW || subPage != null
+    fun back() {
+        val prev = history.removeLastOrNull()
+        if (prev == null) {
+            tab = Tab.OVERVIEW; page = null
+        } else {
+            val parts = prev.split(':')
+            tab = Tab.valueOf(parts[0])
+            page = parts.getOrNull(1)?.let { MorePage.valueOf(it) }
+        }
+        txFilter = null
+    }
+    // Erst wenn kein Verlauf mehr da ist und die Übersicht offen ist, verlässt „Zurück“ die App
+    BackHandler(enabled = canGoBack) { back() }
     val snapshot = state.snapshot ?: EMPTY
     val today = remember { vm.today() }
 
@@ -109,15 +139,15 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
             TopAppBar(
                 title = { Text(stringResource(subPage?.label ?: if (tab == Tab.OVERVIEW) R.string.app_name else tab.label)) },
                 navigationIcon = {
-                    if (subPage != null) {
-                        IconButton(onClick = { page = null }) {
+                    if (canGoBack) {
+                        IconButton(onClick = { back() }, modifier = Modifier.testTag("nav-back")) {
                             Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.action_back))
                         }
                     }
                 },
                 actions = {
                     if (state.demo) {
-                        AssistChip(onClick = { tab = Tab.MORE }, label = { Text(stringResource(R.string.chip_demo)) }, modifier = Modifier.padding(end = 12.dp))
+                        AssistChip(onClick = { go(Tab.MORE) }, label = { Text(stringResource(R.string.chip_demo)) }, modifier = Modifier.padding(end = 12.dp))
                     } else if (BuildEnvironment.TEST_BANK) {
                         AssistChip(onClick = {}, label = { Text(stringResource(R.string.chip_test_bank)) }, modifier = Modifier.padding(end = 12.dp))
                     }
@@ -129,7 +159,7 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                 Tab.entries.forEach { t ->
                     NavigationBarItem(
                         selected = t == tab,
-                        onClick = { tab = t; txFilter = null; page = null },
+                        onClick = { go(t) },
                         icon = { Icon(painterResource(t.icon), contentDescription = null) },
                         label = { Text(stringResource(t.label)) },
                     )
@@ -141,7 +171,7 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
         when (tab) {
             Tab.OVERVIEW -> OverviewScreen(
                 snapshot, today,
-                onShowAllTransactions = { txFilter = null; tab = Tab.TRANSACTIONS },
+                onShowAllTransactions = { go(Tab.TRANSACTIONS) },
                 modifier = modifier,
                 header = { StatusCard(state, onConnect = vm::connect, onRefresh = vm::refresh) },
             )
@@ -149,7 +179,7 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
             Tab.PLANNING -> PlanningScreen(
                 snapshot, state.planning, today,
                 onChange = vm::updatePlanning,
-                onShowTransactions = { txFilter = it; tab = Tab.TRANSACTIONS },
+                onShowTransactions = { go(Tab.TRANSACTIONS, filter = it) },
                 modifier = modifier,
             )
             Tab.DEPOT -> DepotScreen(snapshot, state.planning, today, onChange = vm::updatePlanning, modifier = modifier)
@@ -164,8 +194,8 @@ private fun MainScreen(state: UiState, vm: AppViewModel) {
                     onChangeCredentials = vm::changeCredentials,
                     onWipe = vm::wipeAll,
                     onEndDemo = vm::endDemo,
-                    onOpenTax = { page = MorePage.TAX },
-                    onOpenPostbox = { page = MorePage.POSTBOX },
+                    onOpenTax = { go(Tab.MORE, MorePage.TAX) },
+                    onOpenPostbox = { go(Tab.MORE, MorePage.POSTBOX) },
                     modifier = modifier,
                 )
             }

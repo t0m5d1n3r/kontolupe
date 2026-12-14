@@ -12,6 +12,7 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -84,6 +85,32 @@ class AppFlowTest {
         tab("Mehr")
         click("Demo beenden")
         compose.onNodeWithText("Willkommen bei Kontolupe").assertExists()
+    }
+
+    @Test
+    fun backKeyWalksHistoryBeforeLeavingApp() {
+        click("Erst einmal mit Beispieldaten ansehen")
+        waitFor("28.500,50", substring = true)
+        // Übersicht ist der Start: kein Pfeil
+        check(compose.onAllNodesWithTag("nav-back").fetchSemanticsNodes().isEmpty())
+        tab("Umsätze")
+        tab("Depot")
+        compose.onNodeWithTag("depot-list").assertExists()
+        // Handy-Taste: zurück zu den Umsätzen statt raus aus der App
+        device.pressBack()
+        compose.waitUntil(5_000) { compose.onAllNodesWithTag("depot-list").fetchSemanticsNodes().isEmpty() }
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Hausverwaltung Schmidt", substring = true))
+        // Pfeil oben: zurück zur Übersicht, danach kein Pfeil mehr
+        compose.onNodeWithTag("nav-back").performClick()
+        waitFor("28.500,50", substring = true)
+        compose.waitUntil(5_000) { compose.onAllNodesWithTag("nav-back").fetchSemanticsNodes().isEmpty() }
+        // Erst jetzt verlässt „Zurück“ die App
+        device.pressBack()
+        val left = (1..20).any {
+            Thread.sleep(250)
+            scenario?.state?.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) == false
+        }
+        check(left) { "App hätte nach Zurück auf der Übersicht verlassen werden sollen" }
     }
 
     @Test
